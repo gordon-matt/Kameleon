@@ -9,9 +9,7 @@ public sealed record ThemeDescriptor
     /// </summary>
     public required string Id { get; init; }
 
-    /// <summary>
-    /// Gets or sets the name.
-    /// </summary>
+    /// <summary>The name shown to administrators.</summary>
     public required string Name { get; init; }
 
     /// <summary>
@@ -20,14 +18,10 @@ public sealed record ThemeDescriptor
     /// </summary>
     public string Version { get; init; } = "1.0.0";
 
-    /// <summary>
-    /// Gets or sets the description.
-    /// </summary>
+    /// <summary>What the theme is for. <see langword="null"/> when the theme does not say.</summary>
     public string? Description { get; init; }
 
-    /// <summary>
-    /// Gets or sets the author.
-    /// </summary>
+    /// <summary>Who wrote the theme. <see langword="null"/> when the theme does not say.</summary>
     public string? Author { get; init; }
 
     /// <summary>An asset path, relative to the theme's assets, of an image shown on the admin screens.</summary>
@@ -42,8 +36,6 @@ public sealed record ThemeDescriptor
     /// <summary>The layout used when nobody has chosen one. Null means the first in <see cref="ITheme.Layouts"/>.</summary>
     public string? DefaultLayoutId { get; init; }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether this instance is supports right to left.
-    /// </summary>
+    /// <summary><see langword="true"/> when the theme can render right to left.</summary>
     public bool SupportsRightToLeft { get; init; }
 }

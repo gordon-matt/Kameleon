@@ -1,18 +1,16 @@
 namespace Kameleon.Models;
 
-/// <summary>
-/// Represents the theme summary DTO.
-/// </summary>
-/// <param name="Id">The identifier.</param>
-/// <param name="Name">The name.</param>
-/// <param name="Version">The version.</param>
-/// <param name="Description">The description.</param>
-/// <param name="Author">The author.</param>
-/// <param name="Kind">The kind.</param>
-/// <param name="PreviewImageUrl">The preview image URL.</param>
-/// <param name="Layouts">The layouts.</param>
-/// <param name="DefaultLayoutId">The default layout identifier.</param>
-/// <param name="SupportsRightToLeft">The supports right to left.</param>
+/// <summary>A theme as the admin screens show it, without its component types.</summary>
+/// <param name="Id">The theme id.</param>
+/// <param name="Name">The name shown to administrators.</param>
+/// <param name="Version">The registered version.</param>
+/// <param name="Description">What the theme is for.</param>
+/// <param name="Author">Who wrote the theme.</param>
+/// <param name="Kind">Whether the theme is compiled code or a folder of files.</param>
+/// <param name="PreviewImageUrl">The preview image, or <see langword="null"/> when the theme has none.</param>
+/// <param name="Layouts">The layouts. Empty for a static theme.</param>
+/// <param name="DefaultLayoutId">The layout used when nobody has chosen one, or <see langword="null"/> for a static theme.</param>
+/// <param name="SupportsRightToLeft"><see langword="true"/> when the theme can render right to left.</param>
 public sealed record ThemeSummaryDto(
     string Id,
     string Name,
@@ -25,11 +23,9 @@ public sealed record ThemeSummaryDto(
     string? DefaultLayoutId,
     bool SupportsRightToLeft)
 {
-    /// <summary>
-    /// Creates a value from the value.
-    /// </summary>
-    /// <param name="theme">The theme.</param>
-    /// <returns>The theme summary.</returns>
+    /// <summary>Copies the fields the admin screens show. Component types are left behind.</summary>
+    /// <param name="theme">A registered theme.</param>
+    /// <returns>The summary.</returns>
     public static ThemeSummaryDto From(ThemeInfo theme) => new(
         theme.Id,
         theme.Name,
@@ -43,15 +39,18 @@ public sealed record ThemeSummaryDto(
         theme.SupportsRightToLeft);
 }
 
-/// <summary>
-/// Represents the theme layout DTO.
-/// </summary>
-/// <param name="Id">The identifier.</param>
-/// <param name="Name">The name.</param>
-/// <param name="Description">The description.</param>
+/// <summary>One layout as the admin screens show it.</summary>
+/// <param name="Id">The layout id.</param>
+/// <param name="Name">The name shown to administrators.</param>
+/// <param name="Description">Optional text shown with the layout.</param>
 public sealed record ThemeLayoutDto(string Id, string Name, string? Description);
 
 /// <summary>A theme the current tenant may use, with the tenant's choices about it.</summary>
+/// <param name="Theme">The theme summary.</param>
+/// <param name="IsEnabled"><see langword="true"/> when the tenant offers it, or when it is the current default.</param>
+/// <param name="IsDefault"><see langword="true"/> when visitors see this theme unless they have chosen another.</param>
+/// <param name="SettingDefinitions">The settings the theme declares.</param>
+/// <param name="Settings">The theme's defaults with this tenant's saved values on top.</param>
 public sealed record TenantThemeDto(
     ThemeSummaryDto Theme,
     bool IsEnabled,
@@ -59,10 +58,16 @@ public sealed record TenantThemeDto(
     IReadOnlyList<ThemeSettingDefinition> SettingDefinitions,
     IReadOnlyDictionary<string, string> Settings);
 
+/// <summary>The current tenant's themes and the choices an administrator has saved.</summary>
+/// <param name="DefaultThemeId">The tenant's default, or the application default when the tenant has not chosen one.</param>
+/// <param name="DefaultLayoutId">The layout stored with that theme. <see langword="null"/> uses the theme's own default.</param>
+/// <param name="AllowUserOverride"><see langword="true"/> when signed-in users may choose their own theme.</param>
 /// <param name="DefaultIsUnavailable">
 /// The saved default is no longer installed or available, so visitors see the fallback theme. The saved value
 /// is kept in case the theme comes back; choosing another default clears the warning.
 /// </param>
+/// <param name="FallbackThemeId">The application fallback, or <see langword="null"/> when none is configured.</param>
+/// <param name="Themes">The themes this tenant may use, default first and then by name.</param>
 public sealed record TenantThemesDto(
     string? DefaultThemeId,
     string? DefaultLayoutId,
@@ -71,14 +76,12 @@ public sealed record TenantThemesDto(
     string? FallbackThemeId,
     IReadOnlyList<TenantThemeDto> Themes);
 
-/// <summary>
-/// Represents the catalog theme DTO.
-/// </summary>
-/// <param name="Theme">The theme.</param>
-/// <param name="IsEnabled">The is enabled.</param>
-/// <param name="Availability">The availability.</param>
-/// <param name="IsFallback">The is fallback.</param>
-/// <param name="Source">The source.</param>
+/// <summary>One installed theme and the application-wide decision about it.</summary>
+/// <param name="Theme">The theme summary.</param>
+/// <param name="IsEnabled"><see langword="false"/> takes the theme away from every tenant. A theme with no stored row is enabled.</param>
+/// <param name="Availability">Which tenants may use it. A theme with no stored row uses the configured default.</param>
+/// <param name="IsFallback"><see langword="true"/> when this is <see cref="KameleonOptions.FallbackThemeId"/>.</param>
+/// <param name="Source">The assembly or folder the theme came from.</param>
 public sealed record CatalogThemeDto(
     ThemeSummaryDto Theme,
     bool IsEnabled,
@@ -86,50 +89,46 @@ public sealed record CatalogThemeDto(
     bool IsFallback,
     string Source);
 
-/// <param name="CanGrantPerTenant">False when the host has not registered an <c>IThemeTenantDirectory</c>.</param>
+/// <summary>The installed themes, the ones that failed to register, and whether grants can be edited per tenant.</summary>
+/// <param name="Themes">The installed themes.</param>
+/// <param name="Errors">Themes that were found but not registered, and why.</param>
+/// <param name="CanGrantPerTenant"><see langword="false"/> when the host has not registered an <see cref="IThemeTenantDirectory"/>.</param>
 public sealed record ThemeCatalogDto(
     IReadOnlyList<CatalogThemeDto> Themes,
     IReadOnlyList<ThemeCatalogError> Errors,
     bool CanGrantPerTenant);
 
-/// <summary>
-/// Represents the theme tenant grant DTO.
-/// </summary>
-/// <param name="TenantId">The tenant identifier.</param>
-/// <param name="TenantName">The tenant name.</param>
-/// <param name="IsGranted">The is granted.</param>
+/// <summary>One tenant and whether it was granted a theme.</summary>
+/// <param name="TenantId">The tenant key.</param>
+/// <param name="TenantName">The name shown in the grant list.</param>
+/// <param name="IsGranted"><see langword="true"/> when an application administrator granted the theme.</param>
 public sealed record ThemeTenantGrantDto(string TenantId, string TenantName, bool IsGranted);
 
+/// <summary>The themes a signed-in user may choose in the current tenant.</summary>
 /// <param name="CanChoose">The tenant allows a choice, the user is signed in, and there is more than one theme to pick.</param>
-/// <param name="SelectedThemeId">The user's saved choice, or null when they follow the default.</param>
+/// <param name="SelectedThemeId">The user's saved choice, or <see langword="null"/> when they follow the default. A choice that is no longer offered is reported as <see langword="null"/>.</param>
+/// <param name="DefaultThemeId">The theme visitors see when they have not chosen one.</param>
+/// <param name="Themes">The themes the tenant offers.</param>
 public sealed record UserThemeChoicesDto(
     bool CanChoose,
     string? SelectedThemeId,
     string? DefaultThemeId,
     IReadOnlyList<ThemeSummaryDto> Themes);
 
-/// <summary>
-/// Represents the set default theme request.
-/// </summary>
+/// <summary>The theme and layout to make the tenant's default.</summary>
 public sealed record SetDefaultThemeRequest
 {
-    /// <summary>
-    /// Gets or sets the theme identifier.
-    /// </summary>
+    /// <summary>The theme id. It must be available to the current tenant.</summary>
     public string ThemeId { get; init; } = string.Empty;
 
     /// <summary>Null uses the theme's own default layout.</summary>
     public string? LayoutId { get; init; }
 }
 
-/// <summary>
-/// Represents the save theme settings request.
-/// </summary>
+/// <summary>The values to store for one theme in the current tenant.</summary>
 public sealed record SaveThemeSettingsRequest
 {
-    /// <summary>
-    /// Gets or sets the theme identifier.
-    /// </summary>
+    /// <summary>The theme id. It must be available to the current tenant.</summary>
     public string ThemeId { get; init; } = string.Empty;
 
     /// <summary>An empty or null value returns that setting to the theme's default.</summary>

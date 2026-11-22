@@ -19,9 +19,7 @@ public partial class KameleonLayout
     private Type LayoutType =>
         context?.Layout?.ComponentType ?? Options.Value.HostLayout ?? typeof(KameleonDefaultLayout);
 
-    /// <summary>
-    /// Releases the resources used by this instance.
-    /// </summary>
+    /// <summary>Stops swapping the layout when the theme changes.</summary>
     public void Dispose() => State.Changed -= OnThemeChanged;
 
     /// <inheritdoc/>

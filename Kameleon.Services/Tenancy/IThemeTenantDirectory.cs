@@ -6,13 +6,12 @@ namespace Kameleon.Tenancy;
 /// </summary>
 public interface IThemeTenantDirectory
 {
-    /// <summary>
-    /// Lists the value.
-    /// </summary>
-    /// <param name="cancellationToken">A token that can be used to cancel the operation.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the theme tenants.</returns>
+    /// <summary>Lists the host's tenants.</summary>
+    /// <param name="cancellationToken">Cancels the host's tenant query.</param>
+    /// <returns>The tenants. An empty list means there is nobody to grant a theme to.</returns>
     Task<IReadOnlyList<ThemeTenant>> ListAsync(CancellationToken cancellationToken = default);
 }
 
 /// <param name="Id">The same key <see cref="IThemeTenantProvider.GetTenantId"/> returns for that tenant.</param>
+/// <param name="Name">The name shown when granting the theme.</param>
 public sealed record ThemeTenant(string Id, string Name);

@@ -6,19 +6,13 @@ namespace Kameleon;
 /// </summary>
 public sealed class KameleonOptions
 {
-    /// <summary>
-    /// The section name constant.
-    /// </summary>
+    /// <summary>The configuration section name, <c>Kameleon</c>.</summary>
     public const string SectionName = "Kameleon";
 
-    /// <summary>
-    /// The default asset request path constant.
-    /// </summary>
+    /// <summary>The asset prefix used when <see cref="AssetRequestPath"/> is blank. The value is <c>/themes</c>.</summary>
     public const string DefaultAssetRequestPath = "/themes";
 
-    /// <summary>
-    /// The default admin path constant.
-    /// </summary>
+    /// <summary>The admin path the shipped pages answer. The value is <c>/admin/themes</c>.</summary>
     public const string DefaultAdminPath = "/admin/themes";
 
     /// <summary>
@@ -108,12 +102,11 @@ public sealed class KameleonOptions
     /// </summary>
     public IDictionary<string, IList<Type>> RegionContent { get; } = new Dictionary<string, IList<Type>>(StringComparer.Ordinal);
 
-    /// <summary>
-    /// Adds the region content.
-    /// </summary>
-    /// <typeparam name="TComponent">The type of the component.</typeparam>
-    /// <param name="region">The region.</param>
-    /// <returns>The region content.</returns>
+    /// <summary>Shows <typeparamref name="TComponent"/> in a region when the page supplies nothing for it.</summary>
+    /// <typeparam name="TComponent">The component. A second registration of the same type in the same region is ignored.</typeparam>
+    /// <param name="region">A name from <see cref="ThemeRegions"/>, or one a theme documents.</param>
+    /// <returns>The same options.</returns>
+    /// <exception cref="ArgumentException"><paramref name="region"/> is <see langword="null"/> or whitespace.</exception>
     public KameleonOptions AddRegionContent<TComponent>(string region)
         where TComponent : Microsoft.AspNetCore.Components.IComponent
     {

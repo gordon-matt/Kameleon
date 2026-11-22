@@ -1,8 +1,6 @@
 namespace Kameleon.Data.Sqlite;
 
-/// <summary>
-/// Represents the kameleon database context.
-/// </summary>
+/// <summary>The SQLite context. Tables are prefixed with <c>Kameleon_</c> because SQLite has no schema.</summary>
 public sealed class KameleonDbContext(DbContextOptions<KameleonDbContext> options) : KameleonDbContextBase(options)
 {
     /// <inheritdoc/>

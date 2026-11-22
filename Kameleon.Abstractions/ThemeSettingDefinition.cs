@@ -9,22 +9,16 @@ public sealed record ThemeSettingDefinition
     /// <summary>Lowercase letters, digits and single hyphens. Read it back with <see cref="ThemeContext.Setting"/>.</summary>
     public required string Key { get; init; }
 
-    /// <summary>
-    /// Gets or sets the name.
-    /// </summary>
+    /// <summary>The label shown to administrators.</summary>
     public required string Name { get; init; }
 
-    /// <summary>
-    /// Gets or sets the kind.
-    /// </summary>
+    /// <summary>What kind of value is stored. The default is <see cref="ThemeSettingKind.Text"/>.</summary>
     public ThemeSettingKind Kind { get; init; } = ThemeSettingKind.Text;
 
     /// <summary>Used until an administrator saves a value. Must itself be valid for <see cref="Kind"/>.</summary>
     public string? DefaultValue { get; init; }
 
-    /// <summary>
-    /// Gets or sets the description.
-    /// </summary>
+    /// <summary>Help text shown with the setting. <see langword="null"/> when the theme does not explain it.</summary>
     public string? Description { get; init; }
 
     /// <summary>The allowed values of a <see cref="ThemeSettingKind.Choice"/> setting.</summary>
@@ -41,9 +35,7 @@ public sealed record ThemeSettingDefinition
     public int MaxLength { get; init; } = 256;
 }
 
-/// <summary>
-/// Specifies the theme setting kind.
-/// </summary>
+/// <summary>The kind of value a theme setting stores.</summary>
 public enum ThemeSettingKind
 {
     /// <summary>Plain text. Razor encodes it when rendered.</summary>

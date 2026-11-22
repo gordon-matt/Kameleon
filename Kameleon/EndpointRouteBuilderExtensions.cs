@@ -4,9 +4,7 @@ using Microsoft.Net.Http.Headers;
 
 namespace Kameleon;
 
-/// <summary>
-/// Provides extension methods for endpoint route builders.
-/// </summary>
+/// <summary>Serves the files of static themes.</summary>
 public static class EndpointRouteBuilderExtensions
 {
     private static readonly FileExtensionContentTypeProvider ContentTypes = new();
@@ -17,6 +15,13 @@ public static class EndpointRouteBuilderExtensions
         /// Serves the assets of static themes under <see cref="KameleonOptions.AssetRequestPath"/>. Compiled
         /// themes need nothing here: their files are served with the rest of the application's static assets.
         /// </summary>
+        /// <returns>The asset route. A missing theme, a path that leaves the theme folder, an unknown file type, or <c>theme.json</c> answers 404.</returns>
+        /// <remarks>
+        /// Only files inside the folder of a theme in the catalog are served, and only types with a known content
+        /// type, so a theme folder cannot be used to read anything else on the server. The version is part of the
+        /// address: a request for the current version is cached for good, any other is not cached at all.
+        /// The response sets <c>X-Content-Type-Options</c> to <c>nosniff</c> and allows range requests.
+        /// </remarks>
         public IEndpointConventionBuilder MapKameleon()
         {
             var options = endpoints.ServiceProvider.GetRequiredService<IOptions<KameleonOptions>>().Value;

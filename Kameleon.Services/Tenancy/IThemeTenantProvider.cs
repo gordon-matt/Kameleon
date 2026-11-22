@@ -16,9 +16,7 @@ public interface IThemeTenantProvider
 /// <summary>The default for a single-tenant site: every request belongs to one tenant.</summary>
 public sealed class SingleTenantThemeTenantProvider : IThemeTenantProvider
 {
-    /// <summary>
-    /// Gets the tenant identifier.
-    /// </summary>
-    /// <returns>The tenant identifier.</returns>
+    /// <summary>The single-tenant key, which is an empty string.</summary>
+    /// <returns>An empty string.</returns>
     public string GetTenantId() => string.Empty;
 }

@@ -4,9 +4,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Kameleon;
 
-/// <summary>
-/// Provides extension methods for kameleon service collections.
-/// </summary>
+/// <summary>Registers the theme engine without its screens.</summary>
 public static class KameleonServiceCollectionExtensions
 {
     extension(IServiceCollection services)
@@ -16,6 +14,13 @@ public static class KameleonServiceCollectionExtensions
         /// of the <c>Kameleon.Data.*</c> packages is added. Most hosts call <c>AddKameleon</c> from the
         /// <c>Kameleon</c> package instead, which calls this.
         /// </summary>
+        /// <param name="configure">Sets the options. <see langword="null"/> keeps the defaults. A blank asset or admin path becomes the default, and any other path is given a leading slash.</param>
+        /// <returns>The same service collection. A tenant provider, authorization check, or store the host already registered is left in place.</returns>
+        /// <remarks>
+        /// <see cref="KameleonOptions.FallbackThemeId"/>, <see cref="KameleonOptions.DefaultThemeId"/>, and
+        /// <see cref="KameleonOptions.EnabledThemes"/> must be theme ids. <see cref="KameleonOptions.HostLayout"/> and
+        /// <see cref="KameleonOptions.AdminLayout"/> must be layout components. Those checks run when the host starts.
+        /// </remarks>
         public IServiceCollection AddKameleonServices(Action<KameleonOptions>? configure = null)
         {
             services.AddOptions<KameleonOptions>()

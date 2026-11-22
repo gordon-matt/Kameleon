@@ -6,36 +6,24 @@ namespace Kameleon.Data.Entities;
 /// </summary>
 public class UserThemePreference : BaseEntity<int>
 {
-    /// <summary>
-    /// Gets or sets the tenant identifier.
-    /// </summary>
+    /// <summary>The tenant key. Together with <see cref="UserId"/> it is unique.</summary>
     public string TenantId { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Gets or sets the user identifier.
-    /// </summary>
+    /// <summary>The user id. Together with <see cref="TenantId"/> it is unique.</summary>
     public string UserId { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Gets or sets the theme identifier.
-    /// </summary>
+    /// <summary>The theme the user chose in this tenant.</summary>
     public string ThemeId { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Gets or sets the updated at utc.
-    /// </summary>
+    /// <summary>When the choice was last written, stored and read as UTC.</summary>
     public DateTime UpdatedAtUtc { get; set; }
 }
 
-/// <summary>
-/// Represents the user theme preference map.
-/// </summary>
+/// <summary>Maps a user choice to <see cref="Constants.Tables.UserPreferences"/> with a unique tenant and user pair.</summary>
 public sealed class UserThemePreferenceMap : IEntityTypeConfiguration<UserThemePreference>
 {
-    /// <summary>
-    /// Configures the value.
-    /// </summary>
-    /// <param name="builder">The builder.</param>
+    /// <summary>Maps the tenant and user as a unique pair and stores the update time as UTC.</summary>
+    /// <param name="builder">The entity builder.</param>
     public void Configure(EntityTypeBuilder<UserThemePreference> builder)
     {
         builder.ToTable(Constants.Tables.UserPreferences);

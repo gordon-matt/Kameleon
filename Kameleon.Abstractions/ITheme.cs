@@ -7,9 +7,7 @@ namespace Kameleon;
 /// </summary>
 public interface ITheme
 {
-    /// <summary>
-    /// Gets the descriptor.
-    /// </summary>
+    /// <summary>The theme's id, name, assets, and default layout.</summary>
     ThemeDescriptor Descriptor { get; }
 
     /// <summary>
@@ -19,7 +17,7 @@ public interface ITheme
     IReadOnlyList<ThemeLayoutDescriptor> Layouts { get; }
 
     /// <summary>
-    /// Replacements for components the host renders through <see cref="ThemeView"/>, keyed by the view name
+    /// Replacements for components the host renders through <see cref="Components.ThemeView"/>, keyed by the view name
     /// the host documents. A theme cannot replace anything the host does not render that way.
     /// </summary>
     IReadOnlyDictionary<string, Type> Views => ReadOnlyDictionary<string, Type>.Empty;

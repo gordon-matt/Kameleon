@@ -6,39 +6,27 @@ namespace Kameleon.Data.Entities;
 /// </summary>
 public class ThemeCatalogEntry : BaseEntity<int>
 {
-    /// <summary>
-    /// Gets or sets the theme identifier.
-    /// </summary>
+    /// <summary>The theme id. One row per id.</summary>
     public string ThemeId { get; set; } = string.Empty;
 
     /// <summary>False takes the theme away from every tenant without uninstalling it.</summary>
     public bool IsEnabled { get; set; } = true;
 
-    /// <summary>
-    /// Gets or sets the availability.
-    /// </summary>
+    /// <summary>Which tenants may use the theme. A new row stores the enum default, which is every tenant.</summary>
     public ThemeAvailability Availability { get; set; }
 
-    /// <summary>
-    /// Gets or sets the updated at utc.
-    /// </summary>
+    /// <summary>When the row was last written, stored and read as UTC.</summary>
     public DateTime UpdatedAtUtc { get; set; }
 
-    /// <summary>
-    /// Gets or sets the updated by.
-    /// </summary>
+    /// <summary>The user id written with the last change. <see langword="null"/> when nobody was signed in.</summary>
     public string? UpdatedBy { get; set; }
 }
 
-/// <summary>
-/// Represents the theme catalog entry map.
-/// </summary>
+/// <summary>Maps a catalog entry to <see cref="Constants.Tables.CatalogEntries"/> with a unique theme id.</summary>
 public sealed class ThemeCatalogEntryMap : IEntityTypeConfiguration<ThemeCatalogEntry>
 {
-    /// <summary>
-    /// Configures the value.
-    /// </summary>
-    /// <param name="builder">The builder.</param>
+    /// <summary>Maps the theme id as a unique non-Unicode key and stores the update time as UTC.</summary>
+    /// <param name="builder">The entity builder.</param>
     public void Configure(EntityTypeBuilder<ThemeCatalogEntry> builder)
     {
         builder.ToTable(Constants.Tables.CatalogEntries);

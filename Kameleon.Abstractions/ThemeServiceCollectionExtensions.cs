@@ -2,9 +2,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Kameleon;
 
-/// <summary>
-/// Provides extension methods for theme service collections.
-/// </summary>
+/// <summary>Registers a compiled theme without taking a dependency on the rest of Kameleon.</summary>
 public static class ThemeServiceCollectionExtensions
 {
     extension(IServiceCollection services)
@@ -14,6 +12,8 @@ public static class ThemeServiceCollectionExtensions
         /// carries it, can register itself without referencing the rest of Kameleon. Registering a theme does
         /// not make it available to any tenant; that is an administrator's decision.
         /// </summary>
+        /// <typeparam name="TTheme">The theme type. A second registration of the same type is ignored.</typeparam>
+        /// <returns>The same service collection.</returns>
         public IServiceCollection AddKameleonTheme<TTheme>()
             where TTheme : class, ITheme
         {

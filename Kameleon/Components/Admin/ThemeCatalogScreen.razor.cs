@@ -15,9 +15,7 @@ public partial class ThemeCatalogScreen
     private CatalogThemeDto? granting;
     private IReadOnlyList<ThemeTenantGrantDto>? grants;
 
-    /// <summary>
-    /// Gets or sets the title.
-    /// </summary>
+    /// <summary>The heading shown above the catalog. The default is Theme catalog.</summary>
     [Parameter]
     public string Title { get; set; } = "Theme catalog";
 

@@ -13,15 +13,11 @@ public sealed class RegionContent : ComponentBase, IDisposable
     [Parameter, EditorRequired]
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>
-    /// Gets or sets the child content.
-    /// </summary>
+    /// <summary>The markup placed in the region. <see langword="null"/> removes this page's content from the region.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
-    /// <summary>
-    /// Releases the resources used by this instance.
-    /// </summary>
+    /// <summary>Removes this page's content from the region.</summary>
     public void Dispose() => Registry?.Remove(this);
 
     /// <inheritdoc/>

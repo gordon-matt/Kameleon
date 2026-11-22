@@ -1,8 +1,6 @@
 namespace Kameleon;
 
-/// <summary>
-/// Provides constants.
-/// </summary>
+/// <summary>Table names, column lengths, and provider keys shared by every database package.</summary>
 public static class Constants
 {
     /// <summary>
@@ -25,67 +23,48 @@ public static class Constants
     /// </summary>
     public static class Tables
     {
-        /// <summary>
-        /// The catalog entries constant.
-        /// </summary>
+        /// <summary>The catalog table. The value is <c>CatalogEntries</c>.</summary>
         public const string CatalogEntries = "CatalogEntries";
-        /// <summary>
-        /// The tenant settings constant.
-        /// </summary>
+
+        /// <summary>The tenant default table. The value is <c>TenantSettings</c>.</summary>
         public const string TenantSettings = "TenantSettings";
-        /// <summary>
-        /// The tenant themes constant.
-        /// </summary>
+
+        /// <summary>The per-tenant theme table. The value is <c>TenantThemes</c>.</summary>
         public const string TenantThemes = "TenantThemes";
-        /// <summary>
-        /// The user preferences constant.
-        /// </summary>
+
+        /// <summary>The user choice table. The value is <c>UserPreferences</c>.</summary>
         public const string UserPreferences = "UserPreferences";
     }
 
-    /// <summary>
-    /// Provides max lengths.
-    /// </summary>
+    /// <summary>Column lengths used by the entity maps.</summary>
     public static class MaxLengths
     {
-        /// <summary>
-        /// The layout identifier constant.
-        /// </summary>
+        /// <summary>The longest layout id. The value is 64.</summary>
         public const int LayoutId = 64;
 
         /// <summary>Wide enough for a GUID or a host name, and short enough to lead every composite index.</summary>
         public const int TenantId = 64;
 
-        /// <summary>
-        /// The theme identifier constant.
-        /// </summary>
+        /// <summary>The longest theme id. The value is 64, the same limit the catalog accepts.</summary>
         public const int ThemeId = 64;
-        /// <summary>
-        /// The user identifier constant.
-        /// </summary>
+
+        /// <summary>The longest user id stored on a row. The value is 128.</summary>
         public const int UserId = 128;
     }
 
-    /// <summary>
-    /// Provides database providers.
-    /// </summary>
+    /// <summary>The values <see cref="Data.IKameleonDbContextFactory.ProviderName"/> returns.</summary>
     public static class DatabaseProviders
     {
-        /// <summary>
-        /// The my SQL constant.
-        /// </summary>
+        /// <summary>The MySQL provider name. The value is <c>MySql</c>.</summary>
         public const string MySql = "MySql";
-        /// <summary>
-        /// The npgsql constant.
-        /// </summary>
+
+        /// <summary>The PostgreSQL provider name. The value is <c>Npgsql</c>.</summary>
         public const string Npgsql = "Npgsql";
-        /// <summary>
-        /// The sqlite constant.
-        /// </summary>
+
+        /// <summary>The SQLite provider name. The value is <c>Sqlite</c>.</summary>
         public const string Sqlite = "Sqlite";
-        /// <summary>
-        /// The SQL server constant.
-        /// </summary>
+
+        /// <summary>The SQL Server provider name. The value is <c>SqlServer</c>.</summary>
         public const string SqlServer = "SqlServer";
     }
 }

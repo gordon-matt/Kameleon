@@ -16,9 +16,7 @@ public partial class ThemeSettingsScreen
     private Dictionary<string, string?> values = new(StringComparer.Ordinal);
     private IReadOnlyList<ValidationError> errors = [];
 
-    /// <summary>
-    /// Gets or sets the title.
-    /// </summary>
+    /// <summary>The heading shown above the tenant's themes. The default is Themes.</summary>
     [Parameter]
     public string Title { get; set; } = "Themes";
 

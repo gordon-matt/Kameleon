@@ -14,9 +14,7 @@ public partial class ThemeHead : IDisposable
     [Inject]
     private ThemeState State { get; set; } = default!;
 
-    /// <summary>
-    /// Releases the resources used by this instance.
-    /// </summary>
+    /// <summary>Stops replacing the assets when the theme changes.</summary>
     public void Dispose() => State.Changed -= OnThemeChanged;
 
     /// <inheritdoc/>

@@ -2,9 +2,7 @@ using System.Text;
 
 namespace Kameleon.Resolution;
 
-/// <summary>
-/// Provides theme styles.
-/// </summary>
+/// <summary>Turns a theme's colour settings into a stylesheet.</summary>
 public static class ThemeStyles
 {
     /// <summary>
@@ -12,6 +10,8 @@ public static class ThemeStyles
     /// are none. Only colour values are emitted, and each is checked again here, because the result is written
     /// into a style element without encoding.
     /// </summary>
+    /// <param name="context">The resolved theme. A context with no theme returns <see langword="null"/>.</param>
+    /// <returns>The rule, or <see langword="null"/> when no colour setting has a custom property and a valid colour.</returns>
     public static string? BuildRootVariables(ThemeContext context)
     {
         if (context.Theme is null)

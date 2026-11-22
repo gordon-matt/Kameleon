@@ -11,15 +11,11 @@ public partial class ThemePicker
     private UserThemeChoicesDto? choices;
     private bool saving;
 
-    /// <summary>
-    /// Gets or sets the label.
-    /// </summary>
+    /// <summary>The text shown beside the picker. The default is Theme.</summary>
     [Parameter]
     public string Label { get; set; } = "Theme";
 
-    /// <summary>
-    /// Gets or sets the class.
-    /// </summary>
+    /// <summary>A CSS class added to the picker. <see langword="null"/> adds none.</summary>
     [Parameter]
     public string? Class { get; set; }
 

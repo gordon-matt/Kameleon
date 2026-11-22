@@ -35,9 +35,7 @@ public abstract class ThemeLayoutBase : LayoutComponentBase, IDisposable
         return base.SetParametersAsync(ParameterView.Empty);
     }
 
-    /// <summary>
-    /// Releases the resources used by this instance.
-    /// </summary>
+    /// <summary>Stops listening for region changes and calls <see cref="Dispose(bool)"/>.</summary>
     public void Dispose()
     {
         Unsubscribe();
@@ -51,17 +49,13 @@ public abstract class ThemeLayoutBase : LayoutComponentBase, IDisposable
     /// <inheritdoc cref="ThemeInfo.Asset"/>
     protected string Asset(string path) => Theme.Asset(path);
 
-    /// <summary>
-    /// Gets the setting.
-    /// </summary>
-    /// <param name="key">The key.</param>
-    /// <returns>The setting.</returns>
+    /// <summary>The current value of a theme setting.</summary>
+    /// <param name="key">The setting key. The lookup is case-sensitive.</param>
+    /// <returns>The value, or <see langword="null"/> when the theme has no setting by that key.</returns>
     protected string? Setting(string key) => Theme.Setting(key);
 
-    /// <summary>
-    /// Releases the resources used by this instance.
-    /// </summary>
-    /// <param name="disposing">The disposing.</param>
+    /// <summary>Called by <see cref="Dispose()"/>. A derived layout overrides it to release its own resources.</summary>
+    /// <param name="disposing"><see langword="true"/>. This class has no finalizer.</param>
     protected virtual void Dispose(bool disposing)
     {
     }

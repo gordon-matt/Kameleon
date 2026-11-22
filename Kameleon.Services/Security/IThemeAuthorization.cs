@@ -8,12 +8,18 @@ namespace Kameleon.Security;
 public interface IThemeAuthorization
 {
     /// <summary>May see the current tenant's theme settings.</summary>
+    /// <param name="cancellationToken">Accepted for the service signature. The shipped policy check does not observe it.</param>
+    /// <returns><see langword="true"/> when the current user may view the tenant's themes.</returns>
     Task<bool> CanViewAsync(CancellationToken cancellationToken = default);
 
     /// <summary>May change the current tenant's theme settings.</summary>
+    /// <param name="cancellationToken">Accepted for the service signature. The shipped policy check does not observe it.</param>
+    /// <returns><see langword="true"/> when the current user may change the tenant's themes.</returns>
     Task<bool> CanManageAsync(CancellationToken cancellationToken = default);
 
     /// <summary>May change application-wide settings and grant themes to any tenant.</summary>
+    /// <param name="cancellationToken">Accepted for the service signature. The shipped policy check does not observe it.</param>
+    /// <returns><see langword="true"/> when the current user may manage the catalog.</returns>
     Task<bool> CanManageCatalogAsync(CancellationToken cancellationToken = default);
 }
 

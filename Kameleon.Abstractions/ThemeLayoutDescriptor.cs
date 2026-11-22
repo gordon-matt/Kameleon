@@ -5,12 +5,10 @@ namespace Kameleon;
 /// <param name="Name">Shown to administrators.</param>
 /// <param name="ComponentType">
 /// A <see cref="LayoutComponentBase"/>. It receives the page as <c>Body</c> and the current
-/// <see cref="ThemeContext"/> as a cascading value; <see cref="ThemeLayoutBase"/> wires both up.
+/// <see cref="ThemeContext"/> as a cascading value; <see cref="Components.ThemeLayoutBase"/> wires both up.
 /// </param>
 public sealed record ThemeLayoutDescriptor(string Id, string Name, Type ComponentType)
 {
-    /// <summary>
-    /// Gets or sets the description.
-    /// </summary>
+    /// <summary>Optional text shown with the layout. <see langword="null"/> when the theme does not describe it.</summary>
     public string? Description { get; init; }
 }

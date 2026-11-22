@@ -6,24 +6,16 @@ namespace Kameleon.Data;
 /// </summary>
 public abstract class KameleonDbContextBase(DbContextOptions options) : DbContext(options)
 {
-    /// <summary>
-    /// Gets the catalog entries.
-    /// </summary>
+    /// <summary>Application-wide enable and availability rows.</summary>
     public DbSet<ThemeCatalogEntry> CatalogEntries => Set<ThemeCatalogEntry>();
 
-    /// <summary>
-    /// Gets the tenant settings.
-    /// </summary>
+    /// <summary>One row per tenant for the default theme, layout, and user-choice flag.</summary>
     public DbSet<TenantThemeSettings> TenantSettings => Set<TenantThemeSettings>();
 
-    /// <summary>
-    /// Gets the tenant themes.
-    /// </summary>
+    /// <summary>One row per tenant and theme for the grant, enabled flag, and setting values.</summary>
     public DbSet<TenantTheme> TenantThemes => Set<TenantTheme>();
 
-    /// <summary>
-    /// Gets the user preferences.
-    /// </summary>
+    /// <summary>One row per user and tenant for the user's chosen theme.</summary>
     public DbSet<UserThemePreference> UserPreferences => Set<UserThemePreference>();
 
     /// <summary>

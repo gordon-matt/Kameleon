@@ -3,9 +3,7 @@ namespace Kameleon.Data.Entities;
 /// <summary>One row per tenant. A tenant with no row uses the defaults in the application's options.</summary>
 public class TenantThemeSettings : BaseEntity<int>
 {
-    /// <summary>
-    /// Gets or sets the tenant identifier.
-    /// </summary>
+    /// <summary>The tenant key. One row per tenant.</summary>
     public string TenantId { get; set; } = string.Empty;
 
     /// <summary>
@@ -17,31 +15,21 @@ public class TenantThemeSettings : BaseEntity<int>
     /// <summary>A layout of <see cref="DefaultThemeId"/>. Null means that theme's default layout.</summary>
     public string? DefaultLayoutId { get; set; }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether this instance is allow user override.
-    /// </summary>
+    /// <summary><see langword="true"/> when signed-in users in this tenant may choose their own theme.</summary>
     public bool AllowUserOverride { get; set; }
 
-    /// <summary>
-    /// Gets or sets the updated at utc.
-    /// </summary>
+    /// <summary>When the row was last written, stored and read as UTC.</summary>
     public DateTime UpdatedAtUtc { get; set; }
 
-    /// <summary>
-    /// Gets or sets the updated by.
-    /// </summary>
+    /// <summary>The user id written with the last change. <see langword="null"/> when nobody was signed in.</summary>
     public string? UpdatedBy { get; set; }
 }
 
-/// <summary>
-/// Represents the tenant theme settings map.
-/// </summary>
+/// <summary>Maps a tenant's default to <see cref="Constants.Tables.TenantSettings"/> with a unique tenant id.</summary>
 public sealed class TenantThemeSettingsMap : IEntityTypeConfiguration<TenantThemeSettings>
 {
-    /// <summary>
-    /// Configures the value.
-    /// </summary>
-    /// <param name="builder">The builder.</param>
+    /// <summary>Maps the tenant id as a unique key and stores the update time as UTC.</summary>
+    /// <param name="builder">The entity builder.</param>
     public void Configure(EntityTypeBuilder<TenantThemeSettings> builder)
     {
         builder.ToTable(Constants.Tables.TenantSettings);

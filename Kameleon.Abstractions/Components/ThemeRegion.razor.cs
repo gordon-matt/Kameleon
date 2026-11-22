@@ -11,9 +11,7 @@ public partial class ThemeRegion : IDisposable
     [CascadingParameter]
     private ThemeRegionRegistry? Registry { get; set; }
 
-    /// <summary>
-    /// Gets or sets the name.
-    /// </summary>
+    /// <summary>A name from <see cref="ThemeRegions"/>, or one this theme documents. The match is case-sensitive.</summary>
     [Parameter, EditorRequired]
     public string Name { get; set; } = string.Empty;
 
@@ -66,9 +64,7 @@ public partial class ThemeRegion : IDisposable
         }
     }
 
-    /// <summary>
-    /// Releases the resources used by this instance.
-    /// </summary>
+    /// <summary>Stops listening for changes to this region's content.</summary>
     public void Dispose()
     {
         if (subscribed is not null)

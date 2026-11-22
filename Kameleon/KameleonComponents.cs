@@ -2,9 +2,7 @@ using System.Reflection;
 
 namespace Kameleon;
 
-/// <summary>
-/// Provides kameleon components.
-/// </summary>
+/// <summary>The assembly that contains the theme screens.</summary>
 public static class KameleonComponents
 {
     /// <summary>
