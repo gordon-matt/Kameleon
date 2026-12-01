@@ -1,3 +1,5 @@
+using Kameleon.Localization;
+
 namespace Kameleon.Demo.Themes.Atlas;
 
 /// <summary>A dashboard-style theme: navigation down the left, dense content, its own article cards.</summary>
@@ -8,7 +10,7 @@ public sealed class AtlasTheme : ITheme
         Id = "atlas",
         Name = "Atlas",
         Version = "1.0.0",
-        Description = "A compact theme with navigation down the left and its own article cards.",
+        Description = KameleonStrings.Sample.AtlasDescription,
         Author = "Kameleon samples",
         PreviewImage = "atlas/preview.svg",
         Stylesheets = ["atlas/atlas.css"],
@@ -16,7 +18,7 @@ public sealed class AtlasTheme : ITheme
 
     public IReadOnlyList<ThemeLayoutDescriptor> Layouts { get; } =
     [
-        new("default", "Side navigation", typeof(AtlasLayout)),
+        new("default", KameleonStrings.Sample.SideNavigation, typeof(AtlasLayout)),
     ];
 
     public IReadOnlyDictionary<string, Type> Views { get; } = new Dictionary<string, Type>
@@ -29,7 +31,7 @@ public sealed class AtlasTheme : ITheme
         new()
         {
             Key = "accent",
-            Name = "Accent colour",
+            Name = KameleonStrings.Sample.AccentColour,
             Kind = ThemeSettingKind.Color,
             DefaultValue = "#c2410c",
             CssVariable = "--atlas-accent",
@@ -37,10 +39,10 @@ public sealed class AtlasTheme : ITheme
         new()
         {
             Key = "density",
-            Name = "Density",
+            Name = KameleonStrings.Sample.Density,
             Kind = ThemeSettingKind.Choice,
-            Choices = ["comfortable", "compact"],
-            DefaultValue = "comfortable",
+            Choices = [KameleonStrings.Sample.Comfortable, KameleonStrings.Sample.Compact],
+            DefaultValue = KameleonStrings.Sample.Comfortable,
         },
     ];
 }

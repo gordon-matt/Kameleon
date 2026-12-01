@@ -305,64 +305,61 @@ public static class KameleonStrings
         public const string Url = Prefix + "Errors.Url";
     }
 
-    /// <summary>
-    /// Text written into the sample themes. Each value is the English sentence, and that sentence is the catalog key.
-    /// The admin looks the sentence up, so the sample translates without a key stored in the theme.
-    /// </summary>
+    /// <summary>Text the sample themes show. The themes store these keys.</summary>
     public static class Sample
     {
-        /// <summary>Sample theme text <c>Accent colour</c>.</summary>
-        public const string AccentColour = "Accent colour";
+        /// <summary>Catalog key <c>Kameleon/Sample.AccentColour</c>.</summary>
+        public const string AccentColour = Prefix + "Sample.AccentColour";
 
-        /// <summary>Sample theme text <c>Full-width content</c>.</summary>
-        public const string FullWidthContent = "Full-width content";
+        /// <summary>Catalog key <c>Kameleon/Sample.FullWidthContent</c>.</summary>
+        public const string FullWidthContent = Prefix + "Sample.FullWidthContent";
 
-        /// <summary>Sample theme text <c>Use container-fluid instead of a fixed-width container.</c>.</summary>
-        public const string FullWidthContentHelp = "Use container-fluid instead of a fixed-width container.";
+        /// <summary>Catalog key <c>Kameleon/Sample.FullWidthContentHelp</c>.</summary>
+        public const string FullWidthContentHelp = Prefix + "Sample.FullWidthContentHelp";
 
-        /// <summary>Sample theme text <c>The navbar and the links.</c>.</summary>
-        public const string NavbarAndLinks = "The navbar and the links.";
+        /// <summary>Catalog key <c>Kameleon/Sample.NavbarAndLinks</c>.</summary>
+        public const string NavbarAndLinks = Prefix + "Sample.NavbarAndLinks";
 
-        /// <summary>Sample theme text <c>Density</c>.</summary>
-        public const string Density = "Density";
+        /// <summary>Catalog key <c>Kameleon/Sample.Density</c>.</summary>
+        public const string Density = Prefix + "Sample.Density";
 
-        /// <summary>Sample theme text <c>comfortable</c>.</summary>
-        public const string Comfortable = "comfortable";
+        /// <summary>Catalog key <c>Kameleon/Sample.Comfortable</c>.</summary>
+        public const string Comfortable = Prefix + "Sample.Comfortable";
 
-        /// <summary>Sample theme text <c>compact</c>.</summary>
-        public const string Compact = "compact";
+        /// <summary>Catalog key <c>Kameleon/Sample.Compact</c>.</summary>
+        public const string Compact = Prefix + "Sample.Compact";
 
-        /// <summary>Sample theme text <c>Tagline</c>.</summary>
-        public const string Tagline = "Tagline";
+        /// <summary>Catalog key <c>Kameleon/Sample.Tagline</c>.</summary>
+        public const string Tagline = Prefix + "Sample.Tagline";
 
-        /// <summary>Sample theme text <c>Shown under the site name.</c>.</summary>
-        public const string TaglineHelp = "Shown under the site name.";
+        /// <summary>Catalog key <c>Kameleon/Sample.TaglineHelp</c>.</summary>
+        public const string TaglineHelp = Prefix + "Sample.TaglineHelp";
 
-        /// <summary>Sample theme text <c>Rounded corners</c>.</summary>
-        public const string RoundedCorners = "Rounded corners";
+        /// <summary>Catalog key <c>Kameleon/Sample.RoundedCorners</c>.</summary>
+        public const string RoundedCorners = Prefix + "Sample.RoundedCorners";
 
-        /// <summary>Sample theme text <c>Side navigation</c>.</summary>
-        public const string SideNavigation = "Side navigation";
+        /// <summary>Catalog key <c>Kameleon/Sample.SideNavigation</c>.</summary>
+        public const string SideNavigation = Prefix + "Sample.SideNavigation";
 
-        /// <summary>Sample theme text <c>With sidebar</c>.</summary>
-        public const string WithSidebar = "With sidebar";
+        /// <summary>Catalog key <c>Kameleon/Sample.WithSidebar</c>.</summary>
+        public const string WithSidebar = Prefix + "Sample.WithSidebar";
 
-        /// <summary>Sample theme text <c>Full width</c>.</summary>
-        public const string FullWidth = "Full width";
+        /// <summary>Catalog key <c>Kameleon/Sample.FullWidth</c>.</summary>
+        public const string FullWidth = Prefix + "Sample.FullWidth";
 
-        /// <summary>Sample theme text <c>Navbar and sidebar</c>.</summary>
-        public const string NavbarAndSidebar = "Navbar and sidebar";
+        /// <summary>Catalog key <c>Kameleon/Sample.NavbarAndSidebar</c>.</summary>
+        public const string NavbarAndSidebar = Prefix + "Sample.NavbarAndSidebar";
 
-        /// <summary>Sample theme text for the Atlas description.</summary>
-        public const string AtlasDescription = "A compact theme with navigation down the left and its own article cards.";
+        /// <summary>Catalog key <c>Kameleon/Sample.AtlasDescription</c>.</summary>
+        public const string AtlasDescription = Prefix + "Sample.AtlasDescription";
 
-        /// <summary>Sample theme text for the Aurora description.</summary>
-        public const string AuroraDescription = "An airy editorial theme with a top header and a sidebar on the right.";
+        /// <summary>Catalog key <c>Kameleon/Sample.AuroraDescription</c>.</summary>
+        public const string AuroraDescription = Prefix + "Sample.AuroraDescription";
 
-        /// <summary>Sample theme text for the Bootstrap description.</summary>
-        public const string BootstrapDescription = "A Bootstrap 5 theme: navbar, hero, card sidebar and the standard grid.";
+        /// <summary>Catalog key <c>Kameleon/Sample.BootstrapDescription</c>.</summary>
+        public const string BootstrapDescription = Prefix + "Sample.BootstrapDescription";
 
-        /// <summary>Sample theme text for the Harbour description.</summary>
-        public const string HarbourDescription = "A calm navy theme that restyles the site's own layout. No code, just CSS.";
+        /// <summary>Catalog key <c>Kameleon/Sample.HarbourDescription</c>.</summary>
+        public const string HarbourDescription = Prefix + "Sample.HarbourDescription";
     }
 }

@@ -1,6 +1,6 @@
 @inherits ThemeLayoutBase
 
-<div class="atlas is-@(Setting("density") ?? "comfortable")">
+<div class="atlas is-@(Density())">
     <aside class="atlas-rail">
         <a class="atlas-brand" href="">
             <ThemeRegion Name="@ThemeRegions.Header">Kameleon</ThemeRegion>
@@ -35,3 +35,11 @@
     </div>
     <ThemeRegion Name="@ThemeRegions.Overlay" />
 </div>
+
+@code {
+    private string Density()
+    {
+        string? value = Setting("density");
+        return value is "compact" or KameleonStrings.Sample.Compact ? "compact" : "comfortable";
+    }
+}

@@ -13,7 +13,6 @@
 	<ItemGroup>
 		<PackageReference Include="Ardalis.Result" />
 		<PackageReference Include="Heroicsoft.NetForge.Abstractions" />
-		<PackageReference Include="Localize.Core" />
 	</ItemGroup>
 
 	<ItemGroup>

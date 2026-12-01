@@ -1,3 +1,5 @@
+using Kameleon.Localization;
+
 namespace Kameleon.Demo.Themes.Bootstrap;
 
 /// <summary>
@@ -12,7 +14,7 @@ public sealed class BootstrapTheme : ITheme
         Id = "bootstrap",
         Name = "Bootstrap",
         Version = "1.0.0",
-        Description = "A Bootstrap 5 theme: navbar, hero, card sidebar and the standard grid.",
+        Description = KameleonStrings.Sample.BootstrapDescription,
         Author = "Kameleon samples",
         PreviewImage = "bootstrap/preview.svg",
         Stylesheets = ["bootstrap/bootstrap-theme.css"],
@@ -22,7 +24,7 @@ public sealed class BootstrapTheme : ITheme
 
     public IReadOnlyList<ThemeLayoutDescriptor> Layouts { get; } =
     [
-        new("default", "Navbar and sidebar", typeof(BootstrapLayout)) { Description = "Content in a Bootstrap grid, with a card sidebar when the page has one." },
+        new("default", KameleonStrings.Sample.NavbarAndSidebar, typeof(BootstrapLayout)) { Description = "Content in a Bootstrap grid, with a card sidebar when the page has one." },
     ];
 
     public IReadOnlyList<ThemeSettingDefinition> Settings { get; } =
@@ -30,8 +32,8 @@ public sealed class BootstrapTheme : ITheme
         new()
         {
             Key = "accent",
-            Name = "Accent colour",
-            Description = "The navbar and the links.",
+            Name = KameleonStrings.Sample.AccentColour,
+            Description = KameleonStrings.Sample.NavbarAndLinks,
             Kind = ThemeSettingKind.Color,
             DefaultValue = "#0d6efd",
             CssVariable = "--bsx-accent",
@@ -39,8 +41,8 @@ public sealed class BootstrapTheme : ITheme
         new()
         {
             Key = "fluid",
-            Name = "Full-width content",
-            Description = "Use container-fluid instead of a fixed-width container.",
+            Name = KameleonStrings.Sample.FullWidthContent,
+            Description = KameleonStrings.Sample.FullWidthContentHelp,
             Kind = ThemeSettingKind.Boolean,
             DefaultValue = "false",
         },

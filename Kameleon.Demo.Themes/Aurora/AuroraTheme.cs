@@ -1,3 +1,5 @@
+using Kameleon.Localization;
+
 namespace Kameleon.Demo.Themes.Aurora;
 
 /// <summary>A light editorial theme: a header across the top, a sidebar on the right.</summary>
@@ -8,7 +10,7 @@ public sealed class AuroraTheme : ITheme
         Id = "aurora",
         Name = "Aurora",
         Version = "1.0.0",
-        Description = "An airy editorial theme with a top header and a sidebar on the right.",
+        Description = KameleonStrings.Sample.AuroraDescription,
         Author = "Kameleon samples",
         PreviewImage = "aurora/preview.svg",
         Stylesheets = ["aurora/aurora.css"],
@@ -17,8 +19,8 @@ public sealed class AuroraTheme : ITheme
 
     public IReadOnlyList<ThemeLayoutDescriptor> Layouts { get; } =
     [
-        new("default", "With sidebar", typeof(AuroraLayout)) { Description = "Content with the sidebar on the right." },
-        new("full-width", "Full width", typeof(AuroraFullWidthLayout)) { Description = "Content across the whole page, no sidebar." },
+        new("default", KameleonStrings.Sample.WithSidebar, typeof(AuroraLayout)) { Description = "Content with the sidebar on the right." },
+        new("full-width", KameleonStrings.Sample.FullWidth, typeof(AuroraFullWidthLayout)) { Description = "Content across the whole page, no sidebar." },
     ];
 
     public IReadOnlyList<ThemeSettingDefinition> Settings { get; } =
@@ -26,7 +28,7 @@ public sealed class AuroraTheme : ITheme
         new()
         {
             Key = "accent",
-            Name = "Accent colour",
+            Name = KameleonStrings.Sample.AccentColour,
             Kind = ThemeSettingKind.Color,
             DefaultValue = "#0f766e",
             CssVariable = "--aurora-accent",
@@ -34,15 +36,15 @@ public sealed class AuroraTheme : ITheme
         new()
         {
             Key = "tagline",
-            Name = "Tagline",
+            Name = KameleonStrings.Sample.Tagline,
             DefaultValue = "Notes from the studio",
-            Description = "Shown under the site name.",
+            Description = KameleonStrings.Sample.TaglineHelp,
             MaxLength = 80,
         },
         new()
         {
             Key = "rounded",
-            Name = "Rounded corners",
+            Name = KameleonStrings.Sample.RoundedCorners,
             Kind = ThemeSettingKind.Boolean,
             DefaultValue = "true",
         },
