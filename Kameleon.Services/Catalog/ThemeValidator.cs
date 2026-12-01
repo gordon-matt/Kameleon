@@ -78,25 +78,9 @@ internal static partial class ThemeValidator
     /// A relative path made of ordinary file name characters, so it cannot leave the theme's folder, name another
     /// scheme or carry markup. A compiled theme may also link an absolute <c>https</c> address.
     /// </summary>
-    internal static bool IsSafeAssetPath(string? path, bool allowHttps)
-    {
-        if (string.IsNullOrWhiteSpace(path) || path.Length > MaxAssetPathLength)
-        {
-            return false;
-        }
-
-        if (allowHttps && path.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-        {
-            return Uri.TryCreate(path, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps && !path.Any(char.IsWhiteSpace);
-        }
-
-        if (!AssetPathPattern().IsMatch(path))
-        {
-            return false;
-        }
-
-        return path.Split('/').All(segment => segment.Length > 0 && segment != "." && segment != "..");
-    }
+    internal static bool IsSafeAssetPath(string? path, bool allowHttps) => !string.IsNullOrWhiteSpace(path) && path.Length <= MaxAssetPathLength && (allowHttps && path.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+            ? Uri.TryCreate(path, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps && !path.Any(char.IsWhiteSpace)
+            : AssetPathPattern().IsMatch(path) && path.Split('/').All(segment => segment.Length > 0 && segment != "." && segment != ".."));
 
     private static void ValidateLayouts(ThemeCandidate candidate, List<string> errors)
     {

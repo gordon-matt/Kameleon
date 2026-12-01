@@ -9,7 +9,7 @@ public sealed record ThemeDescriptor
     /// </summary>
     public required string Id { get; init; }
 
-    /// <summary>The name shown to administrators.</summary>
+    /// <summary>The name shown to administrators. The admin looks this text up, so a shipped translation replaces it.</summary>
     public required string Name { get; init; }
 
     /// <summary>
@@ -18,7 +18,7 @@ public sealed record ThemeDescriptor
     /// </summary>
     public string Version { get; init; } = "1.0.0";
 
-    /// <summary>What the theme is for. <see langword="null"/> when the theme does not say.</summary>
+    /// <summary>What the theme is for. The admin looks this text up. <see langword="null"/> when the theme does not say.</summary>
     public string? Description { get; init; }
 
     /// <summary>Who wrote the theme. <see langword="null"/> when the theme does not say.</summary>

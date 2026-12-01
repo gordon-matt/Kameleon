@@ -1,16 +1,16 @@
-<PageHeader Title="@Title" Icon="palette" Description="Every installed theme. Turn a theme off for everyone, or make it available only to the sites you choose.">
+<PageHeader Title="@Heading" Icon="palette" Description="@T[KameleonStrings.Catalog.Description]">
     <Actions>
-        <button type="button" class="nf-button" disabled="@busy" @onclick="ReloadAsync"><Icon Name="refresh" Size="16" /> Reload themes</button>
+        <button type="button" class="nf-button" disabled="@busy" @onclick="ReloadAsync"><Icon Name="refresh" Size="16" /> @T[KameleonStrings.Catalog.Reload]</button>
     </Actions>
 </PageHeader>
 
 @if (data is null && loadError is null)
 {
-    <p class="nf-muted">Loading themes…</p>
+    <p class="nf-muted">@T[KameleonStrings.Catalog.Loading]</p>
 }
 else if (loadError is not null)
 {
-    <EmptyState Icon="alert" Title="The themes could not be loaded" Description="@loadError" />
+    <EmptyState Icon="alert" Title="@T[KameleonStrings.Catalog.CouldNotLoad]" Description="@loadError" />
 }
 else
 {
@@ -19,7 +19,7 @@ else
         <div class="km-callout is-warning" role="status">
             <Icon Name="warning" Size="18" />
             <div>
-                <strong>@(data.Errors.Count == 1 ? "One theme was not loaded" : $"{data.Errors.Count} themes were not loaded")</strong>
+                <strong>@(data.Errors.Count == 1 ? T[KameleonStrings.Catalog.OneNotLoaded] : T[KameleonStrings.Catalog.ManyNotLoaded, data.Errors.Count])</strong>
                 <ul class="km-errors">
                     @foreach (var error in data.Errors)
                     {
@@ -32,18 +32,18 @@ else
 
     @if (data.Themes.Count == 0)
     {
-        <EmptyState Icon="palette" Title="No themes installed" Description="Register a compiled theme or add a folder with a theme.json to the themes folder." />
+        <EmptyState Icon="palette" Title="@T[KameleonStrings.Catalog.NoThemes]" Description="@T[KameleonStrings.Catalog.NoThemesBody]" />
     }
     else
     {
         <Table>
             <thead>
                 <tr>
-                    <th>Theme</th>
-                    <th>Kind</th>
-                    <th>Available to</th>
-                    <th>Enabled</th>
-                    <th class="nf-cell-actions"><span class="nf-sr-only">Actions</span></th>
+                    <th>@T[KameleonStrings.Catalog.Theme]</th>
+                    <th>@T[KameleonStrings.Catalog.Kind]</th>
+                    <th>@T[KameleonStrings.Catalog.AvailableTo]</th>
+                    <th>@T[KameleonStrings.Catalog.Enabled]</th>
+                    <th class="nf-cell-actions"><span class="nf-sr-only">@T[KameleonStrings.Catalog.Actions]</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -55,29 +55,29 @@ else
                                 @item.Theme.Name
                                 @if (item.IsFallback)
                                 {
-                                    <span class="nf-badge nf-badge-info">Fallback</span>
+                                    <span class="nf-badge nf-badge-info">@T[KameleonStrings.Catalog.Fallback]</span>
                                 }
                             </div>
                             <div class="nf-row-subtitle nf-muted nf-small">@item.Theme.Id · @item.Theme.Version · @item.Source</div>
                         </td>
-                        <td>@(item.Theme.Kind == ThemeKind.Compiled ? "Compiled" : "Static")</td>
+                        <td>@(item.Theme.Kind == ThemeKind.Compiled ? T[KameleonStrings.Catalog.Compiled] : T[KameleonStrings.Catalog.Static])</td>
                         <td>
-                            <select class="nf-select" aria-label="@($"Who can use {item.Theme.Name}")" disabled="@busy"
+                            <select class="nf-select" aria-label="@T[KameleonStrings.Catalog.WhoCanUse, item.Theme.Name]" disabled="@busy"
                                     value="@item.Availability" @onchange="args => SetAvailabilityAsync(item, args)">
-                                <option value="@ThemeAvailability.AllTenants">Every site</option>
-                                <option value="@ThemeAvailability.SelectedTenants">Selected sites</option>
+                                <option value="@ThemeAvailability.AllTenants">@T[KameleonStrings.Catalog.EverySite]</option>
+                                <option value="@ThemeAvailability.SelectedTenants">@T[KameleonStrings.Catalog.SelectedSites]</option>
                             </select>
                         </td>
                         <td>
                             <Switch Value="@item.IsEnabled" ValueChanged="enabled => SetEnabledAsync(item, enabled)"
-                                    Disabled="@(busy || item.IsFallback)" Label="@(item.IsEnabled ? "On" : "Off")" />
+                                    Disabled="@(busy || item.IsFallback)" Label="@(item.IsEnabled ? T[KameleonStrings.Catalog.On] : T[KameleonStrings.Catalog.Off])" />
                         </td>
                         <td class="nf-cell-actions">
                             @if (item.Availability == ThemeAvailability.SelectedTenants && data.CanGrantPerTenant)
                             {
                                 <div class="nf-row-actions">
                                     <button type="button" class="nf-button nf-button-sm" disabled="@busy" @onclick="() => OpenGrantsAsync(item)">
-                                        <Icon Name="people" Size="14" /> Sites
+                                        <Icon Name="people" Size="14" /> @T[KameleonStrings.Catalog.Sites]
                                     </button>
                                 </div>
                             }
@@ -89,19 +89,19 @@ else
 
         @if (!data.CanGrantPerTenant && data.Themes.Any(theme => theme.Availability == ThemeAvailability.SelectedTenants))
         {
-            <p class="nf-hint">Choosing sites needs a list of them: register an <span class="nf-code">IThemeTenantDirectory</span>.</p>
+            <p class="nf-hint">@T[KameleonStrings.Catalog.NeedsDirectory]</p>
         }
     }
 }
 
-<Drawer Title="@($"Sites that can use {granting?.Theme.Name}")" Open="@(granting is not null)" Scrim="true" Width="420px" OnClose="CloseGrants">
+<Drawer Title="@T[KameleonStrings.Catalog.Drawer, granting?.Theme.Name ?? ""]" Open="@(granting is not null)" Scrim="true" Width="420px" OnClose="CloseGrants">
     @if (grants is null)
     {
-        <p class="nf-muted">Loading sites…</p>
+        <p class="nf-muted">@T[KameleonStrings.Catalog.LoadingSites]</p>
     }
     else if (grants.Count == 0)
     {
-        <EmptyState Icon="people" Title="No sites" Description="There are no sites to grant this theme to." />
+        <EmptyState Icon="people" Title="@T[KameleonStrings.Catalog.NoSites]" Description="@T[KameleonStrings.Catalog.NoSitesBody]" />
     }
     else
     {

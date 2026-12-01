@@ -9,7 +9,7 @@ public sealed record ThemeSettingDefinition
     /// <summary>Lowercase letters, digits and single hyphens. Read it back with <see cref="ThemeContext.Setting"/>.</summary>
     public required string Key { get; init; }
 
-    /// <summary>The label shown to administrators.</summary>
+    /// <summary>The label shown to administrators. The admin looks this text up, so a shipped translation replaces it.</summary>
     public required string Name { get; init; }
 
     /// <summary>What kind of value is stored. The default is <see cref="ThemeSettingKind.Text"/>.</summary>
@@ -18,7 +18,7 @@ public sealed record ThemeSettingDefinition
     /// <summary>Used until an administrator saves a value. Must itself be valid for <see cref="Kind"/>.</summary>
     public string? DefaultValue { get; init; }
 
-    /// <summary>Help text shown with the setting. <see langword="null"/> when the theme does not explain it.</summary>
+    /// <summary>Help text shown with the setting. The admin looks this text up. <see langword="null"/> when the theme does not explain it.</summary>
     public string? Description { get; init; }
 
     /// <summary>The allowed values of a <see cref="ThemeSettingKind.Choice"/> setting.</summary>

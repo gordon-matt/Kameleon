@@ -22,10 +22,7 @@ public sealed class ThemeValidatorTests
     };
 
     [Fact]
-    public void Validate_ValidCompiledTheme_ReturnsNoErrors()
-    {
-        Assert.Empty(ThemeValidator.Validate(Compiled(), new KameleonOptions()));
-    }
+    public void Validate_ValidCompiledTheme_ReturnsNoErrors() => Assert.Empty(ThemeValidator.Validate(Compiled(), new KameleonOptions()));
 
     [Theory]
     [InlineData("Upper")]
@@ -81,10 +78,7 @@ public sealed class ThemeValidatorTests
     }
 
     [Fact]
-    public void Validate_CompiledThemeWithoutLayouts_ReturnsError()
-    {
-        Assert.NotEmpty(ThemeValidator.Validate(Compiled(layouts: []), new KameleonOptions()));
-    }
+    public void Validate_CompiledThemeWithoutLayouts_ReturnsError() => Assert.NotEmpty(ThemeValidator.Validate(Compiled(layouts: []), new KameleonOptions()));
 
     [Fact]
     public void Validate_DefaultLayoutThatDoesNotExist_ReturnsError()

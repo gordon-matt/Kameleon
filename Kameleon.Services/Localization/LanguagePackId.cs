@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Indonesian text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackId : ILanguagePack
+{
+    /// <summary>The Indonesian strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "id";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Tema",
+        [KameleonStrings.Nav.SiteThemes] = "Tema situs",
+        [KameleonStrings.Nav.Catalog] = "Katalog tema",
+        [KameleonStrings.Nav.Primary] = "Utama",
+
+        [KameleonStrings.Picker.Theme] = "Tema",
+        [KameleonStrings.Picker.SiteDefault] = "Bawaan situs",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Bawaan situs ({0})",
+
+        [KameleonStrings.Settings.Description] = "Pilih tema yang dilihat pengunjung, tema yang ditawarkan, dan pengaturan setiap tema.",
+        [KameleonStrings.Settings.Loading] = "Memuat tema…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Tema tidak dapat dimuat",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Tema bawaan tidak lagi tersedia.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Pengunjung melihat {0} sampai bawaan lain dipilih.",
+        [KameleonStrings.Settings.BuiltIn] = "tata letak bawaan situs",
+        [KameleonStrings.Settings.AllowChoice] = "Izinkan pengguna yang masuk memilih temanya sendiri",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Mereka dapat memilih tema apa pun yang diaktifkan di bawah. Pengunjung yang belum memilih melihat bawaan.",
+        [KameleonStrings.Settings.NoThemes] = "Tidak ada tema yang tersedia",
+        [KameleonStrings.Settings.NoThemesBody] = "Belum ada tema terpasang yang tersedia untuk situs ini.",
+        [KameleonStrings.Settings.Default] = "Bawaan",
+        [KameleonStrings.Settings.Version] = "Versi {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Hanya gaya",
+        [KameleonStrings.Settings.Layout] = "Tata letak",
+        [KameleonStrings.Settings.ThemeDefault] = "Bawaan tema ({0})",
+        [KameleonStrings.Settings.None] = "tidak ada",
+        [KameleonStrings.Settings.Offered] = "Ditawarkan kepada pengunjung",
+        [KameleonStrings.Settings.MakeDefault] = "Jadikan bawaan",
+        [KameleonStrings.Settings.SettingsButton] = "Pengaturan",
+        [KameleonStrings.Settings.PickColor] = "Pilih {0}",
+        [KameleonStrings.Settings.Reset] = "Atur ulang ke bawaan",
+        [KameleonStrings.Settings.Cancel] = "Batal",
+        [KameleonStrings.Settings.Save] = "Simpan",
+        [KameleonStrings.Settings.Saving] = "Menyimpan…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Pengguna kini dapat memilih tema mereka sendiri.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Semua orang kini melihat tema bawaan.",
+        [KameleonStrings.Settings.NowOffered] = "{0} kini ditawarkan.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} tidak lagi ditawarkan.",
+        [KameleonStrings.Settings.NowDefault] = "{0} kini menjadi tema bawaan.",
+        [KameleonStrings.Settings.LayoutChanged] = "Tata letak diubah.",
+        [KameleonStrings.Settings.SavedSettings] = "Pengaturan {0} disimpan.",
+        [KameleonStrings.Settings.Drawer] = "Pengaturan {0}",
+
+        [KameleonStrings.Catalog.Description] = "Setiap tema yang terpasang. Nonaktifkan tema untuk semua orang, atau sediakan hanya untuk situs yang Anda pilih.",
+        [KameleonStrings.Catalog.Reload] = "Muat ulang tema",
+        [KameleonStrings.Catalog.Loading] = "Memuat tema…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Tema tidak dapat dimuat",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Satu tema tidak dimuat",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} tema tidak dimuat",
+        [KameleonStrings.Catalog.NoThemes] = "Tidak ada tema terpasang",
+        [KameleonStrings.Catalog.NoThemesBody] = "Daftarkan tema terkompilasi atau tambahkan folder berisi theme.json ke folder tema.",
+        [KameleonStrings.Catalog.Theme] = "Tema",
+        [KameleonStrings.Catalog.Kind] = "Jenis",
+        [KameleonStrings.Catalog.AvailableTo] = "Tersedia untuk",
+        [KameleonStrings.Catalog.Enabled] = "Diaktifkan",
+        [KameleonStrings.Catalog.Actions] = "Tindakan",
+        [KameleonStrings.Catalog.Fallback] = "Cadangan",
+        [KameleonStrings.Catalog.Compiled] = "Terkompilasi",
+        [KameleonStrings.Catalog.Static] = "Statis",
+        [KameleonStrings.Catalog.WhoCanUse] = "Siapa yang dapat menggunakan {0}",
+        [KameleonStrings.Catalog.EverySite] = "Setiap situs",
+        [KameleonStrings.Catalog.SelectedSites] = "Situs terpilih",
+        [KameleonStrings.Catalog.On] = "Aktif",
+        [KameleonStrings.Catalog.Off] = "Nonaktif",
+        [KameleonStrings.Catalog.Sites] = "Situs",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Memilih situs memerlukan daftar situs: daftarkan IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Memuat situs…",
+        [KameleonStrings.Catalog.NoSites] = "Tidak ada situs",
+        [KameleonStrings.Catalog.NoSitesBody] = "Tidak ada situs yang dapat diberi tema ini.",
+        [KameleonStrings.Catalog.Drawer] = "Situs yang dapat menggunakan {0}",
+        [KameleonStrings.Catalog.Reloaded] = "Tema dimuat ulang.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} diaktifkan.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} dinonaktifkan untuk setiap situs.",
+        [KameleonStrings.Catalog.ChangedWho] = "Mengubah siapa yang dapat menggunakan {0}.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Pengaturan tema tidak dapat dimuat.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Katalog tema tidak dapat dimuat.",
+        [KameleonStrings.Errors.NoLayout] = "{0} tidak memiliki tata letak dengan nama itu.",
+        [KameleonStrings.Errors.IsDefault] = "{0} adalah tema bawaan. Pilih bawaan lain sebelum menonaktifkannya.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Pengaturan tidak dapat disimpan.",
+        [KameleonStrings.Errors.NotAvailable] = "Tema {0} tidak tersedia untuk situs ini.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Pengaturan tema tidak dapat disimpan.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Penyewa tidak dapat dimuat.",
+        [KameleonStrings.Errors.NotInstalled] = "Tema {0} tidak terpasang.",
+        [KameleonStrings.Errors.TenantNotFound] = "Penyewa {0} tidak ditemukan.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Perubahan tidak dapat disimpan.",
+        [KameleonStrings.Errors.IsFallback] = "{0} adalah tema cadangan dan tidak dapat dinonaktifkan.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Ketersediaan tidak diketahui.",
+        [KameleonStrings.Errors.NotOffered] = "Tema itu tidak ditawarkan di situs ini.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Tema Anda tidak dapat disimpan.",
+        [KameleonStrings.Errors.NoSetting] = "Tema ini tidak memiliki pengaturan dengan nama itu.",
+        [KameleonStrings.Errors.MaxLength] = "{0} paling banyak {1} karakter.",
+        [KameleonStrings.Errors.NoControl] = "{0} tidak boleh berisi pemisah baris atau karakter kontrol.",
+        [KameleonStrings.Errors.Hex] = "{0} harus berupa warna heksadesimal seperti #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} harus bernilai true atau false.",
+        [KameleonStrings.Errors.Choice] = "{0} harus berupa salah satu dari: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} harus berupa jalur yang diawali / atau alamat http maupun https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Warna aksen",
+        [KameleonStrings.Sample.FullWidthContent] = "Konten lebar penuh",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Gunakan container-fluid, bukan wadah berlebar tetap.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar dan tautan.",
+        [KameleonStrings.Sample.Density] = "Kepadatan",
+        [KameleonStrings.Sample.Comfortable] = "nyaman",
+        [KameleonStrings.Sample.Compact] = "ringkas",
+        [KameleonStrings.Sample.Tagline] = "Slogan",
+        [KameleonStrings.Sample.TaglineHelp] = "Ditampilkan di bawah nama situs.",
+        [KameleonStrings.Sample.RoundedCorners] = "Sudut membulat",
+        [KameleonStrings.Sample.SideNavigation] = "Navigasi samping",
+        [KameleonStrings.Sample.WithSidebar] = "Dengan bilah sisi",
+        [KameleonStrings.Sample.FullWidth] = "Lebar penuh",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar dan bilah sisi",
+        [KameleonStrings.Sample.AtlasDescription] = "Tema ringkas dengan navigasi di kiri dan kartu artikelnya sendiri.",
+        [KameleonStrings.Sample.AuroraDescription] = "Tema editorial yang lapang, dengan header di atas dan bilah sisi di kanan.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Tema Bootstrap 5: navbar, hero, bilah sisi dalam kartu, dan kisi standar.",
+        [KameleonStrings.Sample.HarbourDescription] = "Tema biru navy yang tenang, yang menata ulang tata letak situs sendiri. Tanpa kode, hanya CSS.",
+    };
+}

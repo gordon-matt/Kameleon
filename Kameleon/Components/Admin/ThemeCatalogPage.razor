@@ -2,7 +2,7 @@
 @attribute [Authorize(Policy = KameleonPolicies.ManageCatalog)]
 @layout KameleonAdminLayout
 
-<PageTitle>Theme catalog</PageTitle>
+<PageTitle>@T[KameleonStrings.Nav.Catalog]</PageTitle>
 
 @if (isDefaultPath)
 {

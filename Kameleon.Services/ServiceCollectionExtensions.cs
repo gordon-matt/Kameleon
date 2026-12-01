@@ -23,6 +23,7 @@ public static class KameleonServiceCollectionExtensions
         /// </remarks>
         public IServiceCollection AddKameleonServices(Action<KameleonOptions>? configure = null)
         {
+            services.AddLocalize(isLibrary: true);
             services.AddOptions<KameleonOptions>()
                 .Configure(options => configure?.Invoke(options))
                 .PostConfigure(options =>

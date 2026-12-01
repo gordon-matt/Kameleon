@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Arabic text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackAr : ILanguagePack
+{
+    /// <summary>The Arabic strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ar";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "السمات",
+        [KameleonStrings.Nav.SiteThemes] = "سمات الموقع",
+        [KameleonStrings.Nav.Catalog] = "كتالوج السمات",
+        [KameleonStrings.Nav.Primary] = "أساسي",
+
+        [KameleonStrings.Picker.Theme] = "السمة",
+        [KameleonStrings.Picker.SiteDefault] = "افتراضي الموقع",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "افتراضي الموقع ({0})",
+
+        [KameleonStrings.Settings.Description] = "اختر السمة التي يراها الزوار، والسمات المعروضة، وإعدادات كل سمة.",
+        [KameleonStrings.Settings.Loading] = "جارٍ تحميل السمات…",
+        [KameleonStrings.Settings.CouldNotLoad] = "تعذر تحميل السمات",
+        [KameleonStrings.Settings.DefaultUnavailable] = "لم تعد السمة الافتراضية متاحة.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "يرى الزوار {0} إلى أن يتم اختيار افتراضي آخر.",
+        [KameleonStrings.Settings.BuiltIn] = "التخطيط المضمّن للموقع",
+        [KameleonStrings.Settings.AllowChoice] = "السماح للمستخدمين الذين سجّلوا الدخول باختيار سمتهم",
+        [KameleonStrings.Settings.AllowChoiceBody] = "يمكنهم اختيار أي سمة مفعّلة أدناه. ويرى الزوار الذين لم يختاروا السمة الافتراضية.",
+        [KameleonStrings.Settings.NoThemes] = "لا توجد سمات متاحة",
+        [KameleonStrings.Settings.NoThemesBody] = "لا توجد سمة مثبّتة متاحة لهذا الموقع بعد.",
+        [KameleonStrings.Settings.Default] = "افتراضي",
+        [KameleonStrings.Settings.Version] = "الإصدار {0}",
+        [KameleonStrings.Settings.StylesOnly] = "أنماط فقط",
+        [KameleonStrings.Settings.Layout] = "التخطيط",
+        [KameleonStrings.Settings.ThemeDefault] = "افتراضي السمة ({0})",
+        [KameleonStrings.Settings.None] = "بلا",
+        [KameleonStrings.Settings.Offered] = "معروضة للزوار",
+        [KameleonStrings.Settings.MakeDefault] = "تعيين كافتراضي",
+        [KameleonStrings.Settings.SettingsButton] = "الإعدادات",
+        [KameleonStrings.Settings.PickColor] = "اختيار {0}",
+        [KameleonStrings.Settings.Reset] = "إعادة التعيين إلى الافتراضي",
+        [KameleonStrings.Settings.Cancel] = "إلغاء",
+        [KameleonStrings.Settings.Save] = "حفظ",
+        [KameleonStrings.Settings.Saving] = "جارٍ الحفظ…",
+        [KameleonStrings.Settings.UsersCanChoose] = "يمكن للمستخدمين الآن اختيار سمتهم.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "يرى الجميع الآن السمة الافتراضية.",
+        [KameleonStrings.Settings.NowOffered] = "أصبحت {0} معروضة.",
+        [KameleonStrings.Settings.NoLongerOffered] = "لم تعد {0} معروضة.",
+        [KameleonStrings.Settings.NowDefault] = "أصبحت {0} السمة الافتراضية.",
+        [KameleonStrings.Settings.LayoutChanged] = "تم تغيير التخطيط.",
+        [KameleonStrings.Settings.SavedSettings] = "تم حفظ إعدادات {0}.",
+        [KameleonStrings.Settings.Drawer] = "إعدادات {0}",
+
+        [KameleonStrings.Catalog.Description] = "كل سمة مثبّتة. أوقف سمة عن الجميع، أو اجعلها متاحة فقط للمواقع التي تختارها.",
+        [KameleonStrings.Catalog.Reload] = "إعادة تحميل السمات",
+        [KameleonStrings.Catalog.Loading] = "جارٍ تحميل السمات…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "تعذر تحميل السمات",
+        [KameleonStrings.Catalog.OneNotLoaded] = "لم يتم تحميل سمة واحدة",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "لم يتم تحميل {0} من السمات",
+        [KameleonStrings.Catalog.NoThemes] = "لا توجد سمات مثبّتة",
+        [KameleonStrings.Catalog.NoThemesBody] = "سجّل سمة مجمّعة أو أضف مجلدًا يحتوي على theme.json إلى مجلد السمات.",
+        [KameleonStrings.Catalog.Theme] = "السمة",
+        [KameleonStrings.Catalog.Kind] = "النوع",
+        [KameleonStrings.Catalog.AvailableTo] = "متاحة لـ",
+        [KameleonStrings.Catalog.Enabled] = "مفعّلة",
+        [KameleonStrings.Catalog.Actions] = "الإجراءات",
+        [KameleonStrings.Catalog.Fallback] = "احتياطية",
+        [KameleonStrings.Catalog.Compiled] = "مجمّعة",
+        [KameleonStrings.Catalog.Static] = "ثابتة",
+        [KameleonStrings.Catalog.WhoCanUse] = "من يمكنه استخدام {0}",
+        [KameleonStrings.Catalog.EverySite] = "كل موقع",
+        [KameleonStrings.Catalog.SelectedSites] = "مواقع محددة",
+        [KameleonStrings.Catalog.On] = "تشغيل",
+        [KameleonStrings.Catalog.Off] = "إيقاف",
+        [KameleonStrings.Catalog.Sites] = "المواقع",
+        [KameleonStrings.Catalog.NeedsDirectory] = "يتطلب اختيار المواقع قائمة بها: سجّل IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "جارٍ تحميل المواقع…",
+        [KameleonStrings.Catalog.NoSites] = "لا توجد مواقع",
+        [KameleonStrings.Catalog.NoSitesBody] = "لا توجد مواقع لمنح هذه السمة لها.",
+        [KameleonStrings.Catalog.Drawer] = "المواقع التي يمكنها استخدام {0}",
+        [KameleonStrings.Catalog.Reloaded] = "تمت إعادة تحميل السمات.",
+        [KameleonStrings.Catalog.NowEnabled] = "تم تفعيل {0}.",
+        [KameleonStrings.Catalog.NowDisabled] = "تم تعطيل {0} لكل موقع.",
+        [KameleonStrings.Catalog.ChangedWho] = "تم تغيير من يمكنه استخدام {0}.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "تعذر تحميل إعدادات السمة.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "تعذر تحميل كتالوج السمات.",
+        [KameleonStrings.Errors.NoLayout] = "لا يوجد في {0} تخطيط بهذا الاسم.",
+        [KameleonStrings.Errors.IsDefault] = "{0} هي السمة الافتراضية. اختر افتراضيًا آخر قبل إيقافها.",
+        [KameleonStrings.Errors.SettingNotSaved] = "تعذر حفظ الإعداد.",
+        [KameleonStrings.Errors.NotAvailable] = "السمة {0} غير متاحة لهذا الموقع.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "تعذر حفظ إعدادات السمة.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "تعذر تحميل المستأجرين.",
+        [KameleonStrings.Errors.NotInstalled] = "السمة {0} غير مثبّتة.",
+        [KameleonStrings.Errors.TenantNotFound] = "لم يتم العثور على المستأجر {0}.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "تعذر حفظ التغيير.",
+        [KameleonStrings.Errors.IsFallback] = "{0} هي السمة الاحتياطية ولا يمكن تعطيلها.",
+        [KameleonStrings.Errors.UnknownAvailability] = "توفّر غير معروف.",
+        [KameleonStrings.Errors.NotOffered] = "هذه السمة غير معروضة على هذا الموقع.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "تعذر حفظ سمتك.",
+        [KameleonStrings.Errors.NoSetting] = "لا يوجد في هذه السمة إعداد بهذا الاسم.",
+        [KameleonStrings.Errors.MaxLength] = "يجب ألا يتجاوز {0} {1} حرفًا.",
+        [KameleonStrings.Errors.NoControl] = "لا يمكن أن يحتوي {0} على فواصل أسطر أو أحرف تحكم.",
+        [KameleonStrings.Errors.Hex] = "يجب أن يكون {0} لونًا سداسيًا مثل #0f766e.",
+        [KameleonStrings.Errors.Bool] = "يجب أن يكون {0} بالقيمة true أو false.",
+        [KameleonStrings.Errors.Choice] = "يجب أن يكون {0} أحد القيم التالية: {1}.",
+        [KameleonStrings.Errors.Url] = "يجب أن يكون {0} مسارًا يبدأ بـ / أو عنوان http أو https.",
+
+        [KameleonStrings.Sample.AccentColour] = "لون التمييز",
+        [KameleonStrings.Sample.FullWidthContent] = "محتوى بعرض الصفحة",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "استخدم container-fluid بدل حاوية ذات عرض ثابت.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "شريط navbar والروابط.",
+        [KameleonStrings.Sample.Density] = "الكثافة",
+        [KameleonStrings.Sample.Comfortable] = "مريح",
+        [KameleonStrings.Sample.Compact] = "مضغوط",
+        [KameleonStrings.Sample.Tagline] = "الشعار",
+        [KameleonStrings.Sample.TaglineHelp] = "يظهر تحت اسم الموقع.",
+        [KameleonStrings.Sample.RoundedCorners] = "زوايا دائرية",
+        [KameleonStrings.Sample.SideNavigation] = "تنقل جانبي",
+        [KameleonStrings.Sample.WithSidebar] = "مع شريط جانبي",
+        [KameleonStrings.Sample.FullWidth] = "عرض كامل",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar وشريط جانبي",
+        [KameleonStrings.Sample.AtlasDescription] = "سمة مدمجة بتنقل على اليسار وبطاقات مقالات خاصة بها.",
+        [KameleonStrings.Sample.AuroraDescription] = "سمة تحريرية رحبة بترويسة علوية وشريط جانبي على اليمين.",
+        [KameleonStrings.Sample.BootstrapDescription] = "سمة Bootstrap 5: navbar وhero وشريط جانبي داخل بطاقة والشبكة القياسية.",
+        [KameleonStrings.Sample.HarbourDescription] = "سمة كحلية هادئة تعيد تنسيق تخطيط الموقع نفسه. بلا كود، CSS فقط.",
+    };
+}

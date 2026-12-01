@@ -6,7 +6,7 @@ namespace Kameleon.Catalog;
 /// </summary>
 public interface IThemeCatalog
 {
-        /// <summary>
+    /// <summary>
     /// The registered themes, ordered by name. When two candidates share an id, the higher version is kept.
     /// A compiled theme wins over a static theme of the same version, and otherwise the source name decides.
     /// </summary>

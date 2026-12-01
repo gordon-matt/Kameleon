@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Turkish text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackTr : ILanguagePack
+{
+    /// <summary>The Turkish strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "tr";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Temalar",
+        [KameleonStrings.Nav.SiteThemes] = "Site temaları",
+        [KameleonStrings.Nav.Catalog] = "Tema kataloğu",
+        [KameleonStrings.Nav.Primary] = "Birincil",
+
+        [KameleonStrings.Picker.Theme] = "Tema",
+        [KameleonStrings.Picker.SiteDefault] = "Site varsayılanı",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Site varsayılanı ({0})",
+
+        [KameleonStrings.Settings.Description] = "Ziyaretçilerin göreceği temayı, sunulan temaları ve her temanın ayarlarını seçin.",
+        [KameleonStrings.Settings.Loading] = "Temalar yükleniyor…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Temalar yüklenemedi",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Varsayılan tema artık kullanılamıyor.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Başka bir varsayılan seçilene kadar ziyaretçiler {0} görür.",
+        [KameleonStrings.Settings.BuiltIn] = "sitenin yerleşik düzeni",
+        [KameleonStrings.Settings.AllowChoice] = "Oturum açmış kullanıcıların kendi temalarını seçmesine izin ver",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Aşağıda açılan herhangi bir temayı seçebilirler. Seçim yapmayan ziyaretçiler varsayılanı görür.",
+        [KameleonStrings.Settings.NoThemes] = "Kullanılabilir tema yok",
+        [KameleonStrings.Settings.NoThemesBody] = "Bu site için henüz kullanılabilir yüklü bir tema yok.",
+        [KameleonStrings.Settings.Default] = "Varsayılan",
+        [KameleonStrings.Settings.Version] = "Sürüm {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Yalnızca stiller",
+        [KameleonStrings.Settings.Layout] = "Düzen",
+        [KameleonStrings.Settings.ThemeDefault] = "Tema varsayılanı ({0})",
+        [KameleonStrings.Settings.None] = "yok",
+        [KameleonStrings.Settings.Offered] = "Ziyaretçilere sunuluyor",
+        [KameleonStrings.Settings.MakeDefault] = "Varsayılan yap",
+        [KameleonStrings.Settings.SettingsButton] = "Ayarlar",
+        [KameleonStrings.Settings.PickColor] = "{0} seç",
+        [KameleonStrings.Settings.Reset] = "Varsayılanlara sıfırla",
+        [KameleonStrings.Settings.Cancel] = "İptal",
+        [KameleonStrings.Settings.Save] = "Kaydet",
+        [KameleonStrings.Settings.Saving] = "Kaydediliyor…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Kullanıcılar artık kendi temalarını seçebilir.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Artık herkes varsayılan temayı görüyor.",
+        [KameleonStrings.Settings.NowOffered] = "{0} artık sunuluyor.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} artık sunulmuyor.",
+        [KameleonStrings.Settings.NowDefault] = "{0} artık varsayılan tema.",
+        [KameleonStrings.Settings.LayoutChanged] = "Düzen değiştirildi.",
+        [KameleonStrings.Settings.SavedSettings] = "{0} ayarları kaydedildi.",
+        [KameleonStrings.Settings.Drawer] = "{0} ayarları",
+
+        [KameleonStrings.Catalog.Description] = "Yüklü her tema. Bir temayı herkes için kapatın veya yalnızca seçtiğiniz sitelerde kullanılabilir yapın.",
+        [KameleonStrings.Catalog.Reload] = "Temaları yeniden yükle",
+        [KameleonStrings.Catalog.Loading] = "Temalar yükleniyor…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Temalar yüklenemedi",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Bir tema yüklenmedi",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} tema yüklenmedi",
+        [KameleonStrings.Catalog.NoThemes] = "Yüklü tema yok",
+        [KameleonStrings.Catalog.NoThemesBody] = "Derlenmiş bir tema tanımlayın veya tema klasörüne theme.json içeren bir klasör ekleyin.",
+        [KameleonStrings.Catalog.Theme] = "Tema",
+        [KameleonStrings.Catalog.Kind] = "Tür",
+        [KameleonStrings.Catalog.AvailableTo] = "Kullanabilenler",
+        [KameleonStrings.Catalog.Enabled] = "Etkin",
+        [KameleonStrings.Catalog.Actions] = "Eylemler",
+        [KameleonStrings.Catalog.Fallback] = "Yedek",
+        [KameleonStrings.Catalog.Compiled] = "Derlenmiş",
+        [KameleonStrings.Catalog.Static] = "Statik",
+        [KameleonStrings.Catalog.WhoCanUse] = "{0} öğesini kimler kullanabilir",
+        [KameleonStrings.Catalog.EverySite] = "Her site",
+        [KameleonStrings.Catalog.SelectedSites] = "Seçilen siteler",
+        [KameleonStrings.Catalog.On] = "Açık",
+        [KameleonStrings.Catalog.Off] = "Kapalı",
+        [KameleonStrings.Catalog.Sites] = "Siteler",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Site seçmek için bir liste gerekir: bir IThemeTenantDirectory kaydedin.",
+        [KameleonStrings.Catalog.LoadingSites] = "Siteler yükleniyor…",
+        [KameleonStrings.Catalog.NoSites] = "Site yok",
+        [KameleonStrings.Catalog.NoSitesBody] = "Bu temanın verilebileceği site yok.",
+        [KameleonStrings.Catalog.Drawer] = "{0} öğesini kullanabilen siteler",
+        [KameleonStrings.Catalog.Reloaded] = "Temalar yeniden yüklendi.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} etkin.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} her site için devre dışı.",
+        [KameleonStrings.Catalog.ChangedWho] = "{0} öğesini kullanabilecekler değiştirildi.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Tema ayarları yüklenemedi.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Tema kataloğu yüklenemedi.",
+        [KameleonStrings.Errors.NoLayout] = "{0} içinde bu ada sahip bir düzen yok.",
+        [KameleonStrings.Errors.IsDefault] = "{0} varsayılan temadır. Kapatmadan önce başka bir varsayılan seçin.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Ayar kaydedilemedi.",
+        [KameleonStrings.Errors.NotAvailable] = "{0} teması bu site için kullanılamıyor.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Tema ayarları kaydedilemedi.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Kiracılar yüklenemedi.",
+        [KameleonStrings.Errors.NotInstalled] = "{0} teması yüklü değil.",
+        [KameleonStrings.Errors.TenantNotFound] = "{0} kiracısı bulunamadı.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Değişiklik kaydedilemedi.",
+        [KameleonStrings.Errors.IsFallback] = "{0} yedek temadır ve devre dışı bırakılamaz.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Bilinmeyen kullanılabilirlik.",
+        [KameleonStrings.Errors.NotOffered] = "Bu tema bu sitede sunulmuyor.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Temanız kaydedilemedi.",
+        [KameleonStrings.Errors.NoSetting] = "Bu temada bu ada sahip bir ayar yok.",
+        [KameleonStrings.Errors.MaxLength] = "{0} en fazla {1} karakter olabilir.",
+        [KameleonStrings.Errors.NoControl] = "{0} satır sonu veya denetim karakteri içeremez.",
+        [KameleonStrings.Errors.Hex] = "{0}, #0f766e gibi onaltılık bir renk olmalıdır.",
+        [KameleonStrings.Errors.Bool] = "{0} true veya false olmalıdır.",
+        [KameleonStrings.Errors.Choice] = "{0} şunlardan biri olmalıdır: {1}.",
+        [KameleonStrings.Errors.Url] = "{0}, / ile başlayan bir yol veya bir http ya da https adresi olmalıdır.",
+
+        [KameleonStrings.Sample.AccentColour] = "Vurgu rengi",
+        [KameleonStrings.Sample.FullWidthContent] = "Tam genişlikte içerik",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Sabit genişlikli bir kapsayıcı yerine container-fluid kullanın.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar ve bağlantılar.",
+        [KameleonStrings.Sample.Density] = "Yoğunluk",
+        [KameleonStrings.Sample.Comfortable] = "rahat",
+        [KameleonStrings.Sample.Compact] = "sıkışık",
+        [KameleonStrings.Sample.Tagline] = "Slogan",
+        [KameleonStrings.Sample.TaglineHelp] = "Site adının altında gösterilir.",
+        [KameleonStrings.Sample.RoundedCorners] = "Yuvarlatılmış köşeler",
+        [KameleonStrings.Sample.SideNavigation] = "Yan gezinti",
+        [KameleonStrings.Sample.WithSidebar] = "Kenar çubuğuyla",
+        [KameleonStrings.Sample.FullWidth] = "Tam genişlik",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar ve kenar çubuğu",
+        [KameleonStrings.Sample.AtlasDescription] = "Solda gezinti ve kendi makale kartları olan sıkışık bir tema.",
+        [KameleonStrings.Sample.AuroraDescription] = "Üstte bir başlık ve sağda bir kenar çubuğu olan ferah bir yayın teması.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Bir Bootstrap 5 teması: navbar, hero, kart içinde kenar çubuğu ve standart ızgara.",
+        [KameleonStrings.Sample.HarbourDescription] = "Sitenin kendi yerleşimini yeniden biçimlendiren sakin bir lacivert tema. Kod yok, yalnızca CSS.",
+    };
+}

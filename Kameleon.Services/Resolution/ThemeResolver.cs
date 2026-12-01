@@ -36,12 +36,9 @@ internal sealed class ThemeResolver(
         }
 
         var (defaultThemeId, defaultLayoutId) = ThemeEligibility.Default(snapshot, settings);
-        if (catalog.Find(defaultThemeId) is { } defaultTheme && ThemeEligibility.IsEligible(defaultTheme, snapshot, settings))
-        {
-            return Build(defaultTheme, tenantId, userId, defaultLayoutId, false, snapshot);
-        }
-
-        return Build(catalog.Find(settings.FallbackThemeId), tenantId, userId, null, false, snapshot);
+        return catalog.Find(defaultThemeId) is { } defaultTheme && ThemeEligibility.IsEligible(defaultTheme, snapshot, settings)
+            ? Build(defaultTheme, tenantId, userId, defaultLayoutId, false, snapshot)
+            : Build(catalog.Find(settings.FallbackThemeId), tenantId, userId, null, false, snapshot);
     }
 
     private async Task<string?> GetUserThemeAsync(string tenantId, string userId, CancellationToken cancellationToken)

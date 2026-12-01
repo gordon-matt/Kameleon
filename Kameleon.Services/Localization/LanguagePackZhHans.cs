@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Simplified Chinese text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackZhHans : ILanguagePack
+{
+    /// <summary>The Simplified Chinese strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "zh-Hans";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "主题",
+        [KameleonStrings.Nav.SiteThemes] = "站点主题",
+        [KameleonStrings.Nav.Catalog] = "主题目录",
+        [KameleonStrings.Nav.Primary] = "主要",
+
+        [KameleonStrings.Picker.Theme] = "主题",
+        [KameleonStrings.Picker.SiteDefault] = "站点默认",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "站点默认 ({0})",
+
+        [KameleonStrings.Settings.Description] = "选择访客看到的主题、提供哪些主题，以及每个主题的设置。",
+        [KameleonStrings.Settings.Loading] = "正在加载主题…",
+        [KameleonStrings.Settings.CouldNotLoad] = "无法加载主题",
+        [KameleonStrings.Settings.DefaultUnavailable] = "默认主题已不可用。",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "在选择其他默认主题之前，访客将看到{0}。",
+        [KameleonStrings.Settings.BuiltIn] = "站点的内置布局",
+        [KameleonStrings.Settings.AllowChoice] = "允许已登录用户选择自己的主题",
+        [KameleonStrings.Settings.AllowChoiceBody] = "他们可以选择下方已启用的任何主题。尚未选择的访客将看到默认主题。",
+        [KameleonStrings.Settings.NoThemes] = "没有可用的主题",
+        [KameleonStrings.Settings.NoThemesBody] = "此站点尚无可用的已安装主题。",
+        [KameleonStrings.Settings.Default] = "默认",
+        [KameleonStrings.Settings.Version] = "版本 {0}",
+        [KameleonStrings.Settings.StylesOnly] = "仅样式",
+        [KameleonStrings.Settings.Layout] = "布局",
+        [KameleonStrings.Settings.ThemeDefault] = "主题默认 ({0})",
+        [KameleonStrings.Settings.None] = "无",
+        [KameleonStrings.Settings.Offered] = "向访客提供",
+        [KameleonStrings.Settings.MakeDefault] = "设为默认",
+        [KameleonStrings.Settings.SettingsButton] = "设置",
+        [KameleonStrings.Settings.PickColor] = "选取{0}",
+        [KameleonStrings.Settings.Reset] = "重置为默认值",
+        [KameleonStrings.Settings.Cancel] = "取消",
+        [KameleonStrings.Settings.Save] = "保存",
+        [KameleonStrings.Settings.Saving] = "正在保存…",
+        [KameleonStrings.Settings.UsersCanChoose] = "用户现在可以选择自己的主题。",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "现在所有人都看到默认主题。",
+        [KameleonStrings.Settings.NowOffered] = "现在已提供{0}。",
+        [KameleonStrings.Settings.NoLongerOffered] = "不再提供{0}。",
+        [KameleonStrings.Settings.NowDefault] = "{0}现在是默认主题。",
+        [KameleonStrings.Settings.LayoutChanged] = "布局已更改。",
+        [KameleonStrings.Settings.SavedSettings] = "已保存{0}的设置。",
+        [KameleonStrings.Settings.Drawer] = "{0}设置",
+
+        [KameleonStrings.Catalog.Description] = "每个已安装的主题。可以对所有人关闭某个主题，或仅将其提供给所选站点。",
+        [KameleonStrings.Catalog.Reload] = "重新加载主题",
+        [KameleonStrings.Catalog.Loading] = "正在加载主题…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "无法加载主题",
+        [KameleonStrings.Catalog.OneNotLoaded] = "有一个主题未加载",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "有 {0} 个主题未加载",
+        [KameleonStrings.Catalog.NoThemes] = "未安装主题",
+        [KameleonStrings.Catalog.NoThemesBody] = "注册一个已编译的主题，或将包含 theme.json 的文件夹添加到主题文件夹。",
+        [KameleonStrings.Catalog.Theme] = "主题",
+        [KameleonStrings.Catalog.Kind] = "种类",
+        [KameleonStrings.Catalog.AvailableTo] = "可用于",
+        [KameleonStrings.Catalog.Enabled] = "已启用",
+        [KameleonStrings.Catalog.Actions] = "操作",
+        [KameleonStrings.Catalog.Fallback] = "回退",
+        [KameleonStrings.Catalog.Compiled] = "已编译",
+        [KameleonStrings.Catalog.Static] = "静态",
+        [KameleonStrings.Catalog.WhoCanUse] = "谁可以使用{0}",
+        [KameleonStrings.Catalog.EverySite] = "每个站点",
+        [KameleonStrings.Catalog.SelectedSites] = "所选站点",
+        [KameleonStrings.Catalog.On] = "开",
+        [KameleonStrings.Catalog.Off] = "关",
+        [KameleonStrings.Catalog.Sites] = "站点",
+        [KameleonStrings.Catalog.NeedsDirectory] = "选择站点需要站点列表：请注册 IThemeTenantDirectory。",
+        [KameleonStrings.Catalog.LoadingSites] = "正在加载站点…",
+        [KameleonStrings.Catalog.NoSites] = "没有站点",
+        [KameleonStrings.Catalog.NoSitesBody] = "没有可授予此主题的站点。",
+        [KameleonStrings.Catalog.Drawer] = "可以使用{0}的站点",
+        [KameleonStrings.Catalog.Reloaded] = "已重新加载主题。",
+        [KameleonStrings.Catalog.NowEnabled] = "已启用{0}。",
+        [KameleonStrings.Catalog.NowDisabled] = "已对每个站点禁用{0}。",
+        [KameleonStrings.Catalog.ChangedWho] = "已更改可以使用{0}的对象。",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "无法加载主题设置。",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "无法加载主题目录。",
+        [KameleonStrings.Errors.NoLayout] = "{0}没有该名称的布局。",
+        [KameleonStrings.Errors.IsDefault] = "{0}是默认主题。请先选择其他默认主题，然后再关闭它。",
+        [KameleonStrings.Errors.SettingNotSaved] = "无法保存该设置。",
+        [KameleonStrings.Errors.NotAvailable] = "主题{0}对此站点不可用。",
+        [KameleonStrings.Errors.SettingsNotSaved] = "无法保存主题设置。",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "无法加载租户。",
+        [KameleonStrings.Errors.NotInstalled] = "未安装主题{0}。",
+        [KameleonStrings.Errors.TenantNotFound] = "找不到租户{0}。",
+        [KameleonStrings.Errors.ChangeNotSaved] = "无法保存更改。",
+        [KameleonStrings.Errors.IsFallback] = "{0}是回退主题，不能禁用。",
+        [KameleonStrings.Errors.UnknownAvailability] = "未知的可用范围。",
+        [KameleonStrings.Errors.NotOffered] = "此站点不提供该主题。",
+        [KameleonStrings.Errors.ThemeNotSaved] = "无法保存你的主题。",
+        [KameleonStrings.Errors.NoSetting] = "此主题没有该名称的设置。",
+        [KameleonStrings.Errors.MaxLength] = "{0}最多只能包含 {1} 个字符。",
+        [KameleonStrings.Errors.NoControl] = "{0}不能包含换行符或控制字符。",
+        [KameleonStrings.Errors.Hex] = "{0}必须是十六进制颜色，例如 #0f766e。",
+        [KameleonStrings.Errors.Bool] = "{0}必须为 true 或 false。",
+        [KameleonStrings.Errors.Choice] = "{0}必须是以下之一：{1}。",
+        [KameleonStrings.Errors.Url] = "{0}必须是以 / 开头的路径，或 http 或 https 地址。",
+
+        [KameleonStrings.Sample.AccentColour] = "强调色",
+        [KameleonStrings.Sample.FullWidthContent] = "全宽内容",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "用 container-fluid 代替固定宽度的容器。",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar 和链接。",
+        [KameleonStrings.Sample.Density] = "密度",
+        [KameleonStrings.Sample.Comfortable] = "宽松",
+        [KameleonStrings.Sample.Compact] = "紧凑",
+        [KameleonStrings.Sample.Tagline] = "标语",
+        [KameleonStrings.Sample.TaglineHelp] = "显示在站点名称下方。",
+        [KameleonStrings.Sample.RoundedCorners] = "圆角",
+        [KameleonStrings.Sample.SideNavigation] = "侧边导航",
+        [KameleonStrings.Sample.WithSidebar] = "带侧栏",
+        [KameleonStrings.Sample.FullWidth] = "全宽",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar 和侧栏",
+        [KameleonStrings.Sample.AtlasDescription] = "紧凑的主题，导航在左侧，并带有自己的文章卡片。",
+        [KameleonStrings.Sample.AuroraDescription] = "疏朗的编辑主题，顶部是页眉，右侧是侧栏。",
+        [KameleonStrings.Sample.BootstrapDescription] = "Bootstrap 5 主题：navbar、hero、卡片侧栏和标准网格。",
+        [KameleonStrings.Sample.HarbourDescription] = "沉稳的海军蓝主题，重新设置站点自身的布局。没有代码，只有 CSS。",
+    };
+}

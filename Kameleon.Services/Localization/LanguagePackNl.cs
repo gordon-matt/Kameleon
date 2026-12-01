@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Dutch text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackNl : ILanguagePack
+{
+    /// <summary>The Dutch strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "nl";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Thema's",
+        [KameleonStrings.Nav.SiteThemes] = "Sitethema's",
+        [KameleonStrings.Nav.Catalog] = "Themacatalogus",
+        [KameleonStrings.Nav.Primary] = "Primair",
+
+        [KameleonStrings.Picker.Theme] = "Thema",
+        [KameleonStrings.Picker.SiteDefault] = "Sitestandaard",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Sitestandaard ({0})",
+
+        [KameleonStrings.Settings.Description] = "Kies welk thema bezoekers zien, welke thema's worden aangeboden en de instellingen van elk thema.",
+        [KameleonStrings.Settings.Loading] = "Thema's laden…",
+        [KameleonStrings.Settings.CouldNotLoad] = "De thema's kunnen niet worden geladen",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Het standaardthema is niet meer beschikbaar.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Bezoekers zien {0} totdat een andere standaard is gekozen.",
+        [KameleonStrings.Settings.BuiltIn] = "de ingebouwde indeling van de site",
+        [KameleonStrings.Settings.AllowChoice] = "Aangemelde gebruikers hun eigen thema laten kiezen",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Ze kunnen elk thema kiezen dat hieronder is ingeschakeld. Bezoekers die niets hebben gekozen, zien de standaard.",
+        [KameleonStrings.Settings.NoThemes] = "Geen thema's beschikbaar",
+        [KameleonStrings.Settings.NoThemesBody] = "Er is nog geen geïnstalleerd thema beschikbaar voor deze site.",
+        [KameleonStrings.Settings.Default] = "Standaard",
+        [KameleonStrings.Settings.Version] = "Versie {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Alleen stijlen",
+        [KameleonStrings.Settings.Layout] = "Indeling",
+        [KameleonStrings.Settings.ThemeDefault] = "Themastandaard ({0})",
+        [KameleonStrings.Settings.None] = "geen",
+        [KameleonStrings.Settings.Offered] = "Aangeboden aan bezoekers",
+        [KameleonStrings.Settings.MakeDefault] = "Als standaard instellen",
+        [KameleonStrings.Settings.SettingsButton] = "Instellingen",
+        [KameleonStrings.Settings.PickColor] = "{0} kiezen",
+        [KameleonStrings.Settings.Reset] = "Standaardwaarden herstellen",
+        [KameleonStrings.Settings.Cancel] = "Annuleren",
+        [KameleonStrings.Settings.Save] = "Opslaan",
+        [KameleonStrings.Settings.Saving] = "Opslaan…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Gebruikers kunnen nu hun eigen thema kiezen.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Iedereen ziet nu het standaardthema.",
+        [KameleonStrings.Settings.NowOffered] = "{0} wordt nu aangeboden.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} wordt niet meer aangeboden.",
+        [KameleonStrings.Settings.NowDefault] = "{0} is nu het standaardthema.",
+        [KameleonStrings.Settings.LayoutChanged] = "Indeling gewijzigd.",
+        [KameleonStrings.Settings.SavedSettings] = "De instellingen van {0} zijn opgeslagen.",
+        [KameleonStrings.Settings.Drawer] = "Instellingen van {0}",
+
+        [KameleonStrings.Catalog.Description] = "Elk geïnstalleerd thema. Schakel een thema voor iedereen uit, of maak het alleen beschikbaar voor de sites die u kiest.",
+        [KameleonStrings.Catalog.Reload] = "Thema's opnieuw laden",
+        [KameleonStrings.Catalog.Loading] = "Thema's laden…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "De thema's kunnen niet worden geladen",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Eén thema is niet geladen",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} thema's zijn niet geladen",
+        [KameleonStrings.Catalog.NoThemes] = "Geen thema's geïnstalleerd",
+        [KameleonStrings.Catalog.NoThemesBody] = "Registreer een gecompileerd thema of voeg een map met een theme.json toe aan de themamap.",
+        [KameleonStrings.Catalog.Theme] = "Thema",
+        [KameleonStrings.Catalog.Kind] = "Soort",
+        [KameleonStrings.Catalog.AvailableTo] = "Beschikbaar voor",
+        [KameleonStrings.Catalog.Enabled] = "Ingeschakeld",
+        [KameleonStrings.Catalog.Actions] = "Acties",
+        [KameleonStrings.Catalog.Fallback] = "Terugval",
+        [KameleonStrings.Catalog.Compiled] = "Gecompileerd",
+        [KameleonStrings.Catalog.Static] = "Statisch",
+        [KameleonStrings.Catalog.WhoCanUse] = "Wie {0} kan gebruiken",
+        [KameleonStrings.Catalog.EverySite] = "Elke site",
+        [KameleonStrings.Catalog.SelectedSites] = "Geselecteerde sites",
+        [KameleonStrings.Catalog.On] = "Aan",
+        [KameleonStrings.Catalog.Off] = "Uit",
+        [KameleonStrings.Catalog.Sites] = "Sites",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Voor het kiezen van sites is een lijst nodig: registreer een IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Sites laden…",
+        [KameleonStrings.Catalog.NoSites] = "Geen sites",
+        [KameleonStrings.Catalog.NoSitesBody] = "Er zijn geen sites waaraan dit thema kan worden toegekend.",
+        [KameleonStrings.Catalog.Drawer] = "Sites die {0} kunnen gebruiken",
+        [KameleonStrings.Catalog.Reloaded] = "Thema's opnieuw geladen.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} is ingeschakeld.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} is uitgeschakeld voor elke site.",
+        [KameleonStrings.Catalog.ChangedWho] = "Gewijzigd wie {0} kan gebruiken.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "De thema-instellingen kunnen niet worden geladen.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "De themacatalogus kan niet worden geladen.",
+        [KameleonStrings.Errors.NoLayout] = "{0} heeft geen indeling met die naam.",
+        [KameleonStrings.Errors.IsDefault] = "{0} is het standaardthema. Kies een andere standaard voordat u het uitschakelt.",
+        [KameleonStrings.Errors.SettingNotSaved] = "De instelling kan niet worden opgeslagen.",
+        [KameleonStrings.Errors.NotAvailable] = "Thema {0} is niet beschikbaar voor deze site.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "De thema-instellingen kunnen niet worden opgeslagen.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "De tenants kunnen niet worden geladen.",
+        [KameleonStrings.Errors.NotInstalled] = "Thema {0} is niet geïnstalleerd.",
+        [KameleonStrings.Errors.TenantNotFound] = "Tenant {0} is niet gevonden.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "De wijziging kan niet worden opgeslagen.",
+        [KameleonStrings.Errors.IsFallback] = "{0} is het terugvalthema en kan niet worden uitgeschakeld.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Onbekende beschikbaarheid.",
+        [KameleonStrings.Errors.NotOffered] = "Dat thema wordt op deze site niet aangeboden.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Uw thema kan niet worden opgeslagen.",
+        [KameleonStrings.Errors.NoSetting] = "Dit thema heeft geen instelling met die naam.",
+        [KameleonStrings.Errors.MaxLength] = "{0} mag maximaal {1} tekens bevatten.",
+        [KameleonStrings.Errors.NoControl] = "{0} mag geen regeleinden of stuurtekens bevatten.",
+        [KameleonStrings.Errors.Hex] = "{0} moet een hexadecimale kleur zijn, zoals #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} moet true of false zijn.",
+        [KameleonStrings.Errors.Choice] = "{0} moet een van de volgende waarden zijn: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} moet een pad zijn dat begint met / of een adres http of https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Accentkleur",
+        [KameleonStrings.Sample.FullWidthContent] = "Inhoud over de volle breedte",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Gebruik container-fluid in plaats van een container met vaste breedte.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "De navbar en de koppelingen.",
+        [KameleonStrings.Sample.Density] = "Dichtheid",
+        [KameleonStrings.Sample.Comfortable] = "ruim",
+        [KameleonStrings.Sample.Compact] = "compact",
+        [KameleonStrings.Sample.Tagline] = "Slagzin",
+        [KameleonStrings.Sample.TaglineHelp] = "Staat onder de sitenaam.",
+        [KameleonStrings.Sample.RoundedCorners] = "Afgeronde hoeken",
+        [KameleonStrings.Sample.SideNavigation] = "Zijdelingse navigatie",
+        [KameleonStrings.Sample.WithSidebar] = "Met zijbalk",
+        [KameleonStrings.Sample.FullWidth] = "Volle breedte",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar en zijbalk",
+        [KameleonStrings.Sample.AtlasDescription] = "Een compact thema met navigatie links en eigen artikelkaarten.",
+        [KameleonStrings.Sample.AuroraDescription] = "Een luchtig redactioneel thema met een kop bovenaan en een zijbalk rechts.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Een Bootstrap 5-thema: navbar, hero, zijbalk in een kaart en het standaardraster.",
+        [KameleonStrings.Sample.HarbourDescription] = "Een rustig marineblauw thema dat de eigen lay-out van de site opnieuw vormgeeft. Geen code, alleen CSS.",
+    };
+}

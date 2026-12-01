@@ -3,6 +3,7 @@ global using Kameleon.Administration;
 global using Kameleon.Catalog;
 global using Kameleon.Components;
 global using Kameleon.Infrastructure;
+global using Kameleon.Localization;
 global using Kameleon.Models;
 global using Kameleon.Resolution;
 global using Microsoft.AspNetCore.Builder;

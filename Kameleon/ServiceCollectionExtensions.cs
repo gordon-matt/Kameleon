@@ -1,6 +1,7 @@
 using Heroicsoft.NetForge.Abstractions.Auth;
 using Heroicsoft.NetForge.Components;
 using Kameleon.Security;
+using Localize.Components;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -38,6 +39,7 @@ public static class ServiceCollectionExtensions
             // The host's own ForgeUiOptions win; this only fills them in when the host has none.
             services.AddNetForgeComponents();
             services.AddNetForgeMenuContributor<KameleonMenuContributor>();
+            services.AddLocalizeLanguageSwitch();
 
             services.TryAddScoped<CurrentPrincipal>();
             services.TryAddScoped<IUserContextService, ClaimsUserContextService>();

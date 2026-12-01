@@ -7,7 +7,8 @@ internal sealed class UserThemeService(
     IThemeCatalog catalog,
     IThemeSettingsStore store,
     ThemeSettingsCache cache,
-    IOptions<KameleonOptions> options) : IUserThemeService
+    IOptions<KameleonOptions> options,
+    IStringLocalizer text) : IUserThemeService
 {
     public async Task<Result<UserThemeChoicesDto>> GetChoicesAsync(CancellationToken cancellationToken = default)
     {
@@ -58,7 +59,7 @@ internal sealed class UserThemeService(
             if (themeId is not null
                 && (catalog.Find(themeId) is not { } theme || !ThemeEligibility.IsEligible(theme, snapshot, settings)))
             {
-                return Result.Invalid(new ValidationError(nameof(themeId), "That theme is not offered on this site."));
+                return Result.Invalid(new ValidationError(nameof(themeId), text[KameleonStrings.Errors.NotOffered]));
             }
 
             await store.SetUserThemeAsync(tenantId, userId, themeId, cancellationToken);
@@ -70,7 +71,7 @@ internal sealed class UserThemeService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "User {UserId} could not change their theme in tenant {TenantId}", userId, tenantId);
-            return Result.Error("Your theme could not be saved.");
+            return Result.Error(text[KameleonStrings.Errors.ThemeNotSaved]);
         }
     }
 }

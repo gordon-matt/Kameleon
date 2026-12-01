@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// German text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackDeDE : ILanguagePack
+{
+    /// <summary>The German strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "de-DE";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Designs",
+        [KameleonStrings.Nav.SiteThemes] = "Website-Designs",
+        [KameleonStrings.Nav.Catalog] = "Designkatalog",
+        [KameleonStrings.Nav.Primary] = "Primär",
+
+        [KameleonStrings.Picker.Theme] = "Design",
+        [KameleonStrings.Picker.SiteDefault] = "Website-Standard",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Website-Standard ({0})",
+
+        [KameleonStrings.Settings.Description] = "Legen Sie fest, welches Design Besucher sehen, welche Designs angeboten werden und welche Einstellungen jedes Design hat.",
+        [KameleonStrings.Settings.Loading] = "Designs werden geladen…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Die Designs konnten nicht geladen werden",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Das Standarddesign ist nicht mehr verfügbar.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Besucher sehen {0}, bis ein anderes Standarddesign gewählt wird.",
+        [KameleonStrings.Settings.BuiltIn] = "das integrierte Layout der Website",
+        [KameleonStrings.Settings.AllowChoice] = "Angemeldeten Benutzern erlauben, ihr eigenes Design zu wählen",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Sie können jedes unten aktivierte Design auswählen. Besucher ohne Auswahl sehen das Standarddesign.",
+        [KameleonStrings.Settings.NoThemes] = "Keine Designs verfügbar",
+        [KameleonStrings.Settings.NoThemesBody] = "Für diese Website ist noch kein installiertes Design verfügbar.",
+        [KameleonStrings.Settings.Default] = "Standard",
+        [KameleonStrings.Settings.Version] = "Version {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Nur Stile",
+        [KameleonStrings.Settings.Layout] = "Layout",
+        [KameleonStrings.Settings.ThemeDefault] = "Designstandard ({0})",
+        [KameleonStrings.Settings.None] = "keines",
+        [KameleonStrings.Settings.Offered] = "Besuchern angeboten",
+        [KameleonStrings.Settings.MakeDefault] = "Als Standard festlegen",
+        [KameleonStrings.Settings.SettingsButton] = "Einstellungen",
+        [KameleonStrings.Settings.PickColor] = "{0} auswählen",
+        [KameleonStrings.Settings.Reset] = "Auf Standardwerte zurücksetzen",
+        [KameleonStrings.Settings.Cancel] = "Abbrechen",
+        [KameleonStrings.Settings.Save] = "Speichern",
+        [KameleonStrings.Settings.Saving] = "Wird gespeichert…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Benutzer können jetzt ihr eigenes Design wählen.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Alle sehen jetzt das Standarddesign.",
+        [KameleonStrings.Settings.NowOffered] = "{0} wird jetzt angeboten.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} wird nicht mehr angeboten.",
+        [KameleonStrings.Settings.NowDefault] = "{0} ist jetzt das Standarddesign.",
+        [KameleonStrings.Settings.LayoutChanged] = "Layout geändert.",
+        [KameleonStrings.Settings.SavedSettings] = "Die Einstellungen von {0} wurden gespeichert.",
+        [KameleonStrings.Settings.Drawer] = "Einstellungen für {0}",
+
+        [KameleonStrings.Catalog.Description] = "Jedes installierte Design. Schalten Sie ein Design für alle aus oder stellen Sie es nur den Websites zur Verfügung, die Sie auswählen.",
+        [KameleonStrings.Catalog.Reload] = "Designs neu laden",
+        [KameleonStrings.Catalog.Loading] = "Designs werden geladen…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Die Designs konnten nicht geladen werden",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Ein Design wurde nicht geladen",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} Designs wurden nicht geladen",
+        [KameleonStrings.Catalog.NoThemes] = "Keine Designs installiert",
+        [KameleonStrings.Catalog.NoThemesBody] = "Registrieren Sie ein kompiliertes Design oder fügen Sie einen Ordner mit einer theme.json zum Designordner hinzu.",
+        [KameleonStrings.Catalog.Theme] = "Design",
+        [KameleonStrings.Catalog.Kind] = "Art",
+        [KameleonStrings.Catalog.AvailableTo] = "Verfügbar für",
+        [KameleonStrings.Catalog.Enabled] = "Aktiviert",
+        [KameleonStrings.Catalog.Actions] = "Aktionen",
+        [KameleonStrings.Catalog.Fallback] = "Ersatz",
+        [KameleonStrings.Catalog.Compiled] = "Kompiliert",
+        [KameleonStrings.Catalog.Static] = "Statisch",
+        [KameleonStrings.Catalog.WhoCanUse] = "Wer {0} verwenden kann",
+        [KameleonStrings.Catalog.EverySite] = "Jede Website",
+        [KameleonStrings.Catalog.SelectedSites] = "Ausgewählte Websites",
+        [KameleonStrings.Catalog.On] = "Ein",
+        [KameleonStrings.Catalog.Off] = "Aus",
+        [KameleonStrings.Catalog.Sites] = "Websites",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Zum Auswählen von Websites wird eine Liste benötigt: Registrieren Sie ein IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Websites werden geladen…",
+        [KameleonStrings.Catalog.NoSites] = "Keine Websites",
+        [KameleonStrings.Catalog.NoSitesBody] = "Es gibt keine Websites, denen dieses Design gewährt werden kann.",
+        [KameleonStrings.Catalog.Drawer] = "Websites, die {0} verwenden können",
+        [KameleonStrings.Catalog.Reloaded] = "Designs neu geladen.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} ist aktiviert.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} ist für jede Website deaktiviert.",
+        [KameleonStrings.Catalog.ChangedWho] = "Geändert, wer {0} verwenden kann.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Die Designeinstellungen konnten nicht geladen werden.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Der Designkatalog konnte nicht geladen werden.",
+        [KameleonStrings.Errors.NoLayout] = "{0} hat kein Layout mit diesem Namen.",
+        [KameleonStrings.Errors.IsDefault] = "{0} ist das Standarddesign. Wählen Sie ein anderes Standarddesign, bevor Sie es ausschalten.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Die Einstellung konnte nicht gespeichert werden.",
+        [KameleonStrings.Errors.NotAvailable] = "Das Design {0} ist für diese Website nicht verfügbar.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Die Designeinstellungen konnten nicht gespeichert werden.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Die Mandanten konnten nicht geladen werden.",
+        [KameleonStrings.Errors.NotInstalled] = "Das Design {0} ist nicht installiert.",
+        [KameleonStrings.Errors.TenantNotFound] = "Der Mandant {0} wurde nicht gefunden.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Die Änderung konnte nicht gespeichert werden.",
+        [KameleonStrings.Errors.IsFallback] = "{0} ist das Ersatzdesign und kann nicht deaktiviert werden.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Unbekannte Verfügbarkeit.",
+        [KameleonStrings.Errors.NotOffered] = "Dieses Design wird auf dieser Website nicht angeboten.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Ihr Design konnte nicht gespeichert werden.",
+        [KameleonStrings.Errors.NoSetting] = "Dieses Design hat keine Einstellung mit diesem Namen.",
+        [KameleonStrings.Errors.MaxLength] = "{0} darf höchstens {1} Zeichen lang sein.",
+        [KameleonStrings.Errors.NoControl] = "{0} darf keine Zeilenumbrüche oder Steuerzeichen enthalten.",
+        [KameleonStrings.Errors.Hex] = "{0} muss eine Hexadezimalfarbe wie #0f766e sein.",
+        [KameleonStrings.Errors.Bool] = "{0} muss true oder false sein.",
+        [KameleonStrings.Errors.Choice] = "{0} muss einer der folgenden Werte sein: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} muss ein Pfad sein, der mit / beginnt, oder eine Adresse http oder https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Akzentfarbe",
+        [KameleonStrings.Sample.FullWidthContent] = "Inhalt über die volle Breite",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Verwenden Sie container-fluid statt eines Containers mit fester Breite.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "Die navbar und die Links.",
+        [KameleonStrings.Sample.Density] = "Dichte",
+        [KameleonStrings.Sample.Comfortable] = "komfortabel",
+        [KameleonStrings.Sample.Compact] = "kompakt",
+        [KameleonStrings.Sample.Tagline] = "Slogan",
+        [KameleonStrings.Sample.TaglineHelp] = "Wird unter dem Namen der Website angezeigt.",
+        [KameleonStrings.Sample.RoundedCorners] = "Abgerundete Ecken",
+        [KameleonStrings.Sample.SideNavigation] = "Seitennavigation",
+        [KameleonStrings.Sample.WithSidebar] = "Mit Seitenleiste",
+        [KameleonStrings.Sample.FullWidth] = "Volle Breite",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar und Seitenleiste",
+        [KameleonStrings.Sample.AtlasDescription] = "Ein kompaktes Theme mit Navigation links und eigenen Artikelkarten.",
+        [KameleonStrings.Sample.AuroraDescription] = "Ein luftiges redaktionelles Theme mit Kopfzeile oben und einer Seitenleiste rechts.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Ein Bootstrap 5-Theme: navbar, hero, Karten-Seitenleiste und das Standardraster.",
+        [KameleonStrings.Sample.HarbourDescription] = "Ein ruhiges marineblaues Theme, das das eigene Layout der Website neu gestaltet. Kein Code, nur CSS.",
+    };
+}

@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Swedish text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackSv : ILanguagePack
+{
+    /// <summary>The Swedish strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "sv";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Teman",
+        [KameleonStrings.Nav.SiteThemes] = "Webbplatsteman",
+        [KameleonStrings.Nav.Catalog] = "Temakatalog",
+        [KameleonStrings.Nav.Primary] = "Primär",
+
+        [KameleonStrings.Picker.Theme] = "Tema",
+        [KameleonStrings.Picker.SiteDefault] = "Webbplatsens standard",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Webbplatsens standard ({0})",
+
+        [KameleonStrings.Settings.Description] = "Välj vilket tema besökarna ser, vilka teman som erbjuds och inställningarna för varje tema.",
+        [KameleonStrings.Settings.Loading] = "Läser in teman…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Temana kunde inte läsas in",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Standardtemat är inte längre tillgängligt.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Besökarna ser {0} tills ett annat standardtema väljs.",
+        [KameleonStrings.Settings.BuiltIn] = "webbplatsens inbyggda layout",
+        [KameleonStrings.Settings.AllowChoice] = "Låt inloggade användare välja ett eget tema",
+        [KameleonStrings.Settings.AllowChoiceBody] = "De kan välja vilket tema som helst som är aktiverat nedan. Besökare som inte har valt ser standardtemat.",
+        [KameleonStrings.Settings.NoThemes] = "Inga teman tillgängliga",
+        [KameleonStrings.Settings.NoThemesBody] = "Inget installerat tema är tillgängligt för den här webbplatsen ännu.",
+        [KameleonStrings.Settings.Default] = "Standard",
+        [KameleonStrings.Settings.Version] = "Version {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Endast format",
+        [KameleonStrings.Settings.Layout] = "Layout",
+        [KameleonStrings.Settings.ThemeDefault] = "Temats standard ({0})",
+        [KameleonStrings.Settings.None] = "ingen",
+        [KameleonStrings.Settings.Offered] = "Erbjuds till besökare",
+        [KameleonStrings.Settings.MakeDefault] = "Gör till standard",
+        [KameleonStrings.Settings.SettingsButton] = "Inställningar",
+        [KameleonStrings.Settings.PickColor] = "Välj {0}",
+        [KameleonStrings.Settings.Reset] = "Återställ till standard",
+        [KameleonStrings.Settings.Cancel] = "Avbryt",
+        [KameleonStrings.Settings.Save] = "Spara",
+        [KameleonStrings.Settings.Saving] = "Sparar…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Användare kan nu välja ett eget tema.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Alla ser nu standardtemat.",
+        [KameleonStrings.Settings.NowOffered] = "{0} erbjuds nu.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} erbjuds inte längre.",
+        [KameleonStrings.Settings.NowDefault] = "{0} är nu standardtemat.",
+        [KameleonStrings.Settings.LayoutChanged] = "Layouten har ändrats.",
+        [KameleonStrings.Settings.SavedSettings] = "Inställningarna för {0} har sparats.",
+        [KameleonStrings.Settings.Drawer] = "Inställningar för {0}",
+
+        [KameleonStrings.Catalog.Description] = "Alla installerade teman. Stäng av ett tema för alla, eller gör det tillgängligt bara för de webbplatser du väljer.",
+        [KameleonStrings.Catalog.Reload] = "Läs in teman igen",
+        [KameleonStrings.Catalog.Loading] = "Läser in teman…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Temana kunde inte läsas in",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Ett tema lästes inte in",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} teman lästes inte in",
+        [KameleonStrings.Catalog.NoThemes] = "Inga teman installerade",
+        [KameleonStrings.Catalog.NoThemesBody] = "Registrera ett kompilerat tema eller lägg till en mapp med en theme.json i temamappen.",
+        [KameleonStrings.Catalog.Theme] = "Tema",
+        [KameleonStrings.Catalog.Kind] = "Typ",
+        [KameleonStrings.Catalog.AvailableTo] = "Tillgängligt för",
+        [KameleonStrings.Catalog.Enabled] = "Aktiverat",
+        [KameleonStrings.Catalog.Actions] = "Åtgärder",
+        [KameleonStrings.Catalog.Fallback] = "Reserv",
+        [KameleonStrings.Catalog.Compiled] = "Kompilerat",
+        [KameleonStrings.Catalog.Static] = "Statiskt",
+        [KameleonStrings.Catalog.WhoCanUse] = "Vem som kan använda {0}",
+        [KameleonStrings.Catalog.EverySite] = "Varje webbplats",
+        [KameleonStrings.Catalog.SelectedSites] = "Valda webbplatser",
+        [KameleonStrings.Catalog.On] = "På",
+        [KameleonStrings.Catalog.Off] = "Av",
+        [KameleonStrings.Catalog.Sites] = "Webbplatser",
+        [KameleonStrings.Catalog.NeedsDirectory] = "För att välja webbplatser behövs en lista: registrera en IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Läser in webbplatser…",
+        [KameleonStrings.Catalog.NoSites] = "Inga webbplatser",
+        [KameleonStrings.Catalog.NoSitesBody] = "Det finns inga webbplatser att ge det här temat till.",
+        [KameleonStrings.Catalog.Drawer] = "Webbplatser som kan använda {0}",
+        [KameleonStrings.Catalog.Reloaded] = "Temana har lästs in igen.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} är aktiverat.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} är inaktiverat för varje webbplats.",
+        [KameleonStrings.Catalog.ChangedWho] = "Ändrade vem som kan använda {0}.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Temainställningarna kunde inte läsas in.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Temakatalogen kunde inte läsas in.",
+        [KameleonStrings.Errors.NoLayout] = "{0} har ingen layout med det namnet.",
+        [KameleonStrings.Errors.IsDefault] = "{0} är standardtemat. Välj ett annat standardtema innan du stänger av det.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Inställningen kunde inte sparas.",
+        [KameleonStrings.Errors.NotAvailable] = "Temat {0} är inte tillgängligt för den här webbplatsen.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Temainställningarna kunde inte sparas.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Klientorganisationerna kunde inte läsas in.",
+        [KameleonStrings.Errors.NotInstalled] = "Temat {0} är inte installerat.",
+        [KameleonStrings.Errors.TenantNotFound] = "Klientorganisationen {0} hittades inte.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Ändringen kunde inte sparas.",
+        [KameleonStrings.Errors.IsFallback] = "{0} är reservtemat och kan inte inaktiveras.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Okänd tillgänglighet.",
+        [KameleonStrings.Errors.NotOffered] = "Det temat erbjuds inte på den här webbplatsen.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Ditt tema kunde inte sparas.",
+        [KameleonStrings.Errors.NoSetting] = "Det här temat har ingen inställning med det namnet.",
+        [KameleonStrings.Errors.MaxLength] = "{0} får vara högst {1} tecken.",
+        [KameleonStrings.Errors.NoControl] = "{0} får inte innehålla radbrytningar eller styrtecken.",
+        [KameleonStrings.Errors.Hex] = "{0} måste vara en hexadecimal färg, till exempel #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} måste vara true eller false.",
+        [KameleonStrings.Errors.Choice] = "{0} måste vara ett av följande: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} måste vara en sökväg som börjar med / eller en adress http eller https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Accentfärg",
+        [KameleonStrings.Sample.FullWidthContent] = "Innehåll i full bredd",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Använd container-fluid i stället för en behållare med fast bredd.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar och länkarna.",
+        [KameleonStrings.Sample.Density] = "Täthet",
+        [KameleonStrings.Sample.Comfortable] = "rymlig",
+        [KameleonStrings.Sample.Compact] = "kompakt",
+        [KameleonStrings.Sample.Tagline] = "Slogan",
+        [KameleonStrings.Sample.TaglineHelp] = "Visas under webbplatsens namn.",
+        [KameleonStrings.Sample.RoundedCorners] = "Rundade hörn",
+        [KameleonStrings.Sample.SideNavigation] = "Sidnavigering",
+        [KameleonStrings.Sample.WithSidebar] = "Med sidofält",
+        [KameleonStrings.Sample.FullWidth] = "Full bredd",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar och sidofält",
+        [KameleonStrings.Sample.AtlasDescription] = "Ett kompakt tema med navigering till vänster och egna artikelkort.",
+        [KameleonStrings.Sample.AuroraDescription] = "Ett luftigt redaktionellt tema med ett sidhuvud upptill och ett sidofält till höger.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Ett Bootstrap 5-tema: navbar, hero, sidofält i ett kort och standardrutnätet.",
+        [KameleonStrings.Sample.HarbourDescription] = "Ett lugnt marinblått tema som ger webbplatsens egen layout ett nytt utseende. Ingen kod, bara CSS.",
+    };
+}

@@ -10,15 +10,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Heroicsoft.NetForge.Components" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<ProjectReference Include="..\Kameleon.Services\Kameleon.Services.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<InternalsVisibleTo Include="Kameleon.Tests" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Heroicsoft.NetForge.Components" />
+	  <PackageReference Include="Localize.Components" />
 	</ItemGroup>
 
 </Project>

@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Polish text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackPl : ILanguagePack
+{
+    /// <summary>The Polish strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "pl";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Motywy",
+        [KameleonStrings.Nav.SiteThemes] = "Motywy witryny",
+        [KameleonStrings.Nav.Catalog] = "Katalog motywów",
+        [KameleonStrings.Nav.Primary] = "Główne",
+
+        [KameleonStrings.Picker.Theme] = "Motyw",
+        [KameleonStrings.Picker.SiteDefault] = "Domyślny witryny",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Domyślny witryny ({0})",
+
+        [KameleonStrings.Settings.Description] = "Wybierz motyw widoczny dla odwiedzających, oferowane motywy oraz ustawienia każdego motywu.",
+        [KameleonStrings.Settings.Loading] = "Ładowanie motywów…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Nie można załadować motywów",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Domyślny motyw nie jest już dostępny.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Odwiedzający widzą {0}, dopóki nie zostanie wybrany inny motyw domyślny.",
+        [KameleonStrings.Settings.BuiltIn] = "wbudowany układ witryny",
+        [KameleonStrings.Settings.AllowChoice] = "Pozwól zalogowanym użytkownikom wybrać własny motyw",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Mogą wybrać dowolny motyw włączony poniżej. Odwiedzający, którzy nie wybrali, widzą motyw domyślny.",
+        [KameleonStrings.Settings.NoThemes] = "Brak dostępnych motywów",
+        [KameleonStrings.Settings.NoThemesBody] = "Dla tej witryny nie ma jeszcze dostępnego zainstalowanego motywu.",
+        [KameleonStrings.Settings.Default] = "Domyślny",
+        [KameleonStrings.Settings.Version] = "Wersja {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Tylko style",
+        [KameleonStrings.Settings.Layout] = "Układ",
+        [KameleonStrings.Settings.ThemeDefault] = "Domyślny motywu ({0})",
+        [KameleonStrings.Settings.None] = "brak",
+        [KameleonStrings.Settings.Offered] = "Oferowany odwiedzającym",
+        [KameleonStrings.Settings.MakeDefault] = "Ustaw jako domyślny",
+        [KameleonStrings.Settings.SettingsButton] = "Ustawienia",
+        [KameleonStrings.Settings.PickColor] = "Wybierz {0}",
+        [KameleonStrings.Settings.Reset] = "Przywróć wartości domyślne",
+        [KameleonStrings.Settings.Cancel] = "Anuluj",
+        [KameleonStrings.Settings.Save] = "Zapisz",
+        [KameleonStrings.Settings.Saving] = "Zapisywanie…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Użytkownicy mogą teraz wybrać własny motyw.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Wszyscy widzą teraz motyw domyślny.",
+        [KameleonStrings.Settings.NowOffered] = "Motyw {0} jest teraz oferowany.",
+        [KameleonStrings.Settings.NoLongerOffered] = "Motyw {0} nie jest już oferowany.",
+        [KameleonStrings.Settings.NowDefault] = "Motyw {0} jest teraz motywem domyślnym.",
+        [KameleonStrings.Settings.LayoutChanged] = "Zmieniono układ.",
+        [KameleonStrings.Settings.SavedSettings] = "Zapisano ustawienia motywu {0}.",
+        [KameleonStrings.Settings.Drawer] = "Ustawienia: {0}",
+
+        [KameleonStrings.Catalog.Description] = "Każdy zainstalowany motyw. Wyłącz motyw dla wszystkich albo udostępnij go tylko wybranym witrynom.",
+        [KameleonStrings.Catalog.Reload] = "Załaduj ponownie motywy",
+        [KameleonStrings.Catalog.Loading] = "Ładowanie motywów…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Nie można załadować motywów",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Nie załadowano jednego motywu",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "Nie załadowano motywów: {0}",
+        [KameleonStrings.Catalog.NoThemes] = "Brak zainstalowanych motywów",
+        [KameleonStrings.Catalog.NoThemesBody] = "Zarejestruj skompilowany motyw albo dodaj folder z plikiem theme.json do folderu motywów.",
+        [KameleonStrings.Catalog.Theme] = "Motyw",
+        [KameleonStrings.Catalog.Kind] = "Rodzaj",
+        [KameleonStrings.Catalog.AvailableTo] = "Dostępny dla",
+        [KameleonStrings.Catalog.Enabled] = "Włączony",
+        [KameleonStrings.Catalog.Actions] = "Akcje",
+        [KameleonStrings.Catalog.Fallback] = "Zapasowy",
+        [KameleonStrings.Catalog.Compiled] = "Skompilowany",
+        [KameleonStrings.Catalog.Static] = "Statyczny",
+        [KameleonStrings.Catalog.WhoCanUse] = "Kto może używać {0}",
+        [KameleonStrings.Catalog.EverySite] = "Każda witryna",
+        [KameleonStrings.Catalog.SelectedSites] = "Wybrane witryny",
+        [KameleonStrings.Catalog.On] = "Włączony",
+        [KameleonStrings.Catalog.Off] = "Wyłączony",
+        [KameleonStrings.Catalog.Sites] = "Witryny",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Wybór witryn wymaga ich listy: zarejestruj IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Ładowanie witryn…",
+        [KameleonStrings.Catalog.NoSites] = "Brak witryn",
+        [KameleonStrings.Catalog.NoSitesBody] = "Nie ma witryn, którym można przyznać ten motyw.",
+        [KameleonStrings.Catalog.Drawer] = "Witryny, które mogą używać {0}",
+        [KameleonStrings.Catalog.Reloaded] = "Ponownie załadowano motywy.",
+        [KameleonStrings.Catalog.NowEnabled] = "Włączono {0}.",
+        [KameleonStrings.Catalog.NowDisabled] = "Wyłączono {0} dla każdej witryny.",
+        [KameleonStrings.Catalog.ChangedWho] = "Zmieniono, kto może używać {0}.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Nie można załadować ustawień motywu.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Nie można załadować katalogu motywów.",
+        [KameleonStrings.Errors.NoLayout] = "{0} nie ma układu o tej nazwie.",
+        [KameleonStrings.Errors.IsDefault] = "{0} jest motywem domyślnym. Wybierz inny motyw domyślny, zanim go wyłączysz.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Nie można zapisać ustawienia.",
+        [KameleonStrings.Errors.NotAvailable] = "Motyw {0} nie jest dostępny dla tej witryny.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Nie można zapisać ustawień motywu.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Nie można załadować dzierżaw.",
+        [KameleonStrings.Errors.NotInstalled] = "Motyw {0} nie jest zainstalowany.",
+        [KameleonStrings.Errors.TenantNotFound] = "Nie znaleziono dzierżawy {0}.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Nie można zapisać zmiany.",
+        [KameleonStrings.Errors.IsFallback] = "{0} jest motywem zapasowym i nie można go wyłączyć.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Nieznana dostępność.",
+        [KameleonStrings.Errors.NotOffered] = "Ten motyw nie jest oferowany w tej witrynie.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Nie można zapisać motywu.",
+        [KameleonStrings.Errors.NoSetting] = "Ten motyw nie ma ustawienia o tej nazwie.",
+        [KameleonStrings.Errors.MaxLength] = "{0} może mieć co najwyżej {1} znaków.",
+        [KameleonStrings.Errors.NoControl] = "{0} nie może zawierać znaków nowego wiersza ani znaków sterujących.",
+        [KameleonStrings.Errors.Hex] = "{0} musi być kolorem szesnastkowym, na przykład #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} musi mieć wartość true lub false.",
+        [KameleonStrings.Errors.Choice] = "{0} musi być jedną z wartości: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} musi być ścieżką zaczynającą się od / albo adresem http lub https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Kolor akcentu",
+        [KameleonStrings.Sample.FullWidthContent] = "Treść na pełną szerokość",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Użyj container-fluid zamiast kontenera o stałej szerokości.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar i łącza.",
+        [KameleonStrings.Sample.Density] = "Gęstość",
+        [KameleonStrings.Sample.Comfortable] = "wygodny",
+        [KameleonStrings.Sample.Compact] = "zwięzły",
+        [KameleonStrings.Sample.Tagline] = "Hasło",
+        [KameleonStrings.Sample.TaglineHelp] = "Wyświetlane pod nazwą witryny.",
+        [KameleonStrings.Sample.RoundedCorners] = "Zaokrąglone rogi",
+        [KameleonStrings.Sample.SideNavigation] = "Nawigacja boczna",
+        [KameleonStrings.Sample.WithSidebar] = "Z paskiem bocznym",
+        [KameleonStrings.Sample.FullWidth] = "Pełna szerokość",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar i pasek boczny",
+        [KameleonStrings.Sample.AtlasDescription] = "Zwarty motyw z nawigacją po lewej i własnymi kartami artykułów.",
+        [KameleonStrings.Sample.AuroraDescription] = "Przestronny motyw redakcyjny z nagłówkiem u góry i paskiem bocznym po prawej.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Motyw Bootstrap 5: navbar, hero, pasek boczny w karcie i standardowa siatka.",
+        [KameleonStrings.Sample.HarbourDescription] = "Spokojny granatowy motyw, który nadaje nowy wygląd układowi samej witryny. Bez kodu, tylko CSS.",
+    };
+}

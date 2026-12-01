@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Brazilian Portuguese text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackPtBR : ILanguagePack
+{
+    /// <summary>The Brazilian Portuguese strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "pt-BR";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Temas",
+        [KameleonStrings.Nav.SiteThemes] = "Temas do site",
+        [KameleonStrings.Nav.Catalog] = "Catálogo de temas",
+        [KameleonStrings.Nav.Primary] = "Principal",
+
+        [KameleonStrings.Picker.Theme] = "Tema",
+        [KameleonStrings.Picker.SiteDefault] = "Padrão do site",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Padrão do site ({0})",
+
+        [KameleonStrings.Settings.Description] = "Escolha o tema que os visitantes veem, quais temas são oferecidos e as configurações de cada tema.",
+        [KameleonStrings.Settings.Loading] = "Carregando temas…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Os temas não puderam ser carregados",
+        [KameleonStrings.Settings.DefaultUnavailable] = "O tema padrão não está mais disponível.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Os visitantes veem {0} até que outro padrão seja escolhido.",
+        [KameleonStrings.Settings.BuiltIn] = "o layout interno do site",
+        [KameleonStrings.Settings.AllowChoice] = "Permitir que usuários conectados escolham o próprio tema",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Eles podem escolher qualquer tema ativado abaixo. Visitantes que não escolheram veem o padrão.",
+        [KameleonStrings.Settings.NoThemes] = "Nenhum tema disponível",
+        [KameleonStrings.Settings.NoThemesBody] = "Nenhum tema instalado está disponível para este site ainda.",
+        [KameleonStrings.Settings.Default] = "Padrão",
+        [KameleonStrings.Settings.Version] = "Versão {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Somente estilos",
+        [KameleonStrings.Settings.Layout] = "Layout",
+        [KameleonStrings.Settings.ThemeDefault] = "Padrão do tema ({0})",
+        [KameleonStrings.Settings.None] = "nenhum",
+        [KameleonStrings.Settings.Offered] = "Oferecido aos visitantes",
+        [KameleonStrings.Settings.MakeDefault] = "Tornar padrão",
+        [KameleonStrings.Settings.SettingsButton] = "Configurações",
+        [KameleonStrings.Settings.PickColor] = "Escolher {0}",
+        [KameleonStrings.Settings.Reset] = "Redefinir para os padrões",
+        [KameleonStrings.Settings.Cancel] = "Cancelar",
+        [KameleonStrings.Settings.Save] = "Salvar",
+        [KameleonStrings.Settings.Saving] = "Salvando…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Os usuários agora podem escolher o próprio tema.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Agora todos veem o tema padrão.",
+        [KameleonStrings.Settings.NowOffered] = "{0} agora é oferecido.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} não é mais oferecido.",
+        [KameleonStrings.Settings.NowDefault] = "{0} agora é o tema padrão.",
+        [KameleonStrings.Settings.LayoutChanged] = "Layout alterado.",
+        [KameleonStrings.Settings.SavedSettings] = "As configurações de {0} foram salvas.",
+        [KameleonStrings.Settings.Drawer] = "Configurações de {0}",
+
+        [KameleonStrings.Catalog.Description] = "Todos os temas instalados. Desative um tema para todos ou disponibilize-o apenas para os sites que você escolher.",
+        [KameleonStrings.Catalog.Reload] = "Recarregar temas",
+        [KameleonStrings.Catalog.Loading] = "Carregando temas…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Os temas não puderam ser carregados",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Um tema não foi carregado",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} temas não foram carregados",
+        [KameleonStrings.Catalog.NoThemes] = "Nenhum tema instalado",
+        [KameleonStrings.Catalog.NoThemesBody] = "Registre um tema compilado ou adicione uma pasta com um theme.json à pasta de temas.",
+        [KameleonStrings.Catalog.Theme] = "Tema",
+        [KameleonStrings.Catalog.Kind] = "Tipo",
+        [KameleonStrings.Catalog.AvailableTo] = "Disponível para",
+        [KameleonStrings.Catalog.Enabled] = "Habilitado",
+        [KameleonStrings.Catalog.Actions] = "Ações",
+        [KameleonStrings.Catalog.Fallback] = "Reserva",
+        [KameleonStrings.Catalog.Compiled] = "Compilado",
+        [KameleonStrings.Catalog.Static] = "Estático",
+        [KameleonStrings.Catalog.WhoCanUse] = "Quem pode usar {0}",
+        [KameleonStrings.Catalog.EverySite] = "Todos os sites",
+        [KameleonStrings.Catalog.SelectedSites] = "Sites selecionados",
+        [KameleonStrings.Catalog.On] = "Ativado",
+        [KameleonStrings.Catalog.Off] = "Desativado",
+        [KameleonStrings.Catalog.Sites] = "Sites",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Escolher sites exige uma lista deles: registre um IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Carregando sites…",
+        [KameleonStrings.Catalog.NoSites] = "Nenhum site",
+        [KameleonStrings.Catalog.NoSitesBody] = "Não há sites para conceder este tema.",
+        [KameleonStrings.Catalog.Drawer] = "Sites que podem usar {0}",
+        [KameleonStrings.Catalog.Reloaded] = "Temas recarregados.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} está habilitado.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} está desabilitado para todos os sites.",
+        [KameleonStrings.Catalog.ChangedWho] = "Quem pode usar {0} foi alterado.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Não foi possível carregar as configurações do tema.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Não foi possível carregar o catálogo de temas.",
+        [KameleonStrings.Errors.NoLayout] = "{0} não tem um layout com esse nome.",
+        [KameleonStrings.Errors.IsDefault] = "{0} é o tema padrão. Escolha outro padrão antes de desativá-lo.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Não foi possível salvar a configuração.",
+        [KameleonStrings.Errors.NotAvailable] = "O tema {0} não está disponível para este site.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Não foi possível salvar as configurações do tema.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Não foi possível carregar os locatários.",
+        [KameleonStrings.Errors.NotInstalled] = "O tema {0} não está instalado.",
+        [KameleonStrings.Errors.TenantNotFound] = "O locatário {0} não foi encontrado.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Não foi possível salvar a alteração.",
+        [KameleonStrings.Errors.IsFallback] = "{0} é o tema de reserva e não pode ser desabilitado.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Disponibilidade desconhecida.",
+        [KameleonStrings.Errors.NotOffered] = "Esse tema não é oferecido neste site.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Não foi possível salvar o seu tema.",
+        [KameleonStrings.Errors.NoSetting] = "Este tema não tem uma configuração com esse nome.",
+        [KameleonStrings.Errors.MaxLength] = "{0} pode ter no máximo {1} caracteres.",
+        [KameleonStrings.Errors.NoControl] = "{0} não pode conter quebras de linha nem caracteres de controle.",
+        [KameleonStrings.Errors.Hex] = "{0} deve ser uma cor hexadecimal, como #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} deve ser true ou false.",
+        [KameleonStrings.Errors.Choice] = "{0} deve ser um destes valores: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} deve ser um caminho que comece com / ou um endereço http ou https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Cor de destaque",
+        [KameleonStrings.Sample.FullWidthContent] = "Conteúdo em largura total",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Use container-fluid em vez de um contêiner de largura fixa.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "A navbar e os links.",
+        [KameleonStrings.Sample.Density] = "Densidade",
+        [KameleonStrings.Sample.Comfortable] = "confortável",
+        [KameleonStrings.Sample.Compact] = "compacto",
+        [KameleonStrings.Sample.Tagline] = "Slogan",
+        [KameleonStrings.Sample.TaglineHelp] = "Exibida abaixo do nome do site.",
+        [KameleonStrings.Sample.RoundedCorners] = "Cantos arredondados",
+        [KameleonStrings.Sample.SideNavigation] = "Navegação lateral",
+        [KameleonStrings.Sample.WithSidebar] = "Com barra lateral",
+        [KameleonStrings.Sample.FullWidth] = "Largura total",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar e barra lateral",
+        [KameleonStrings.Sample.AtlasDescription] = "Um tema compacto, com navegação à esquerda e os próprios cartões de artigo.",
+        [KameleonStrings.Sample.AuroraDescription] = "Um tema editorial arejado, com cabeçalho no topo e uma barra lateral à direita.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Um tema Bootstrap 5: navbar, hero, barra lateral em cartão e a grade padrão.",
+        [KameleonStrings.Sample.HarbourDescription] = "Um tema azul-marinho e calmo que reestiliza o layout do próprio site. Sem código, apenas CSS.",
+    };
+}

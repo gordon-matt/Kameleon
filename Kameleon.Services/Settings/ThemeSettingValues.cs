@@ -10,22 +10,32 @@ internal static partial class ThemeSettingValues
 {
     public const int MaxUrlLength = 1024;
 
-    public static bool IsValid(ThemeSettingDefinition definition, string value, out string? error)
+    /// <summary>
+    /// Shipped packs for catalog validation, which runs while a theme file is read and has no request localizer.
+    /// An administrator save passes the injected <see cref="IStringLocalizer"/> instead.
+    /// </summary>
+    private static readonly IStringLocalizer Packs = new LanguagePackLocalizer([]);
+
+    public static bool IsValid(ThemeSettingDefinition definition, string value, out string? error) =>
+        IsValid(definition, value, Packs, out error);
+
+    public static bool IsValid(ThemeSettingDefinition definition, string value, IStringLocalizer text, out string? error)
     {
+        string label = text[definition.Name];
         error = definition.Kind switch
         {
             ThemeSettingKind.Text when value.Length > definition.MaxLength =>
-                $"{definition.Name} can be at most {definition.MaxLength} characters.",
+                text[KameleonStrings.Errors.MaxLength, label, definition.MaxLength],
             ThemeSettingKind.Text when value.Any(char.IsControl) =>
-                $"{definition.Name} cannot contain line breaks or control characters.",
+                text[KameleonStrings.Errors.NoControl, label],
             ThemeSettingKind.Color when !ColorPattern().IsMatch(value) =>
-                $"{definition.Name} must be a hex colour such as #0f766e.",
+                text[KameleonStrings.Errors.Hex, label],
             ThemeSettingKind.Boolean when !bool.TryParse(value, out _) =>
-                $"{definition.Name} must be true or false.",
+                text[KameleonStrings.Errors.Bool, label],
             ThemeSettingKind.Choice when !definition.Choices.Contains(value, StringComparer.Ordinal) =>
-                $"{definition.Name} must be one of: {string.Join(", ", definition.Choices)}.",
+                text[KameleonStrings.Errors.Choice, label, string.Join(", ", definition.Choices.Select(choice => text[choice].Value))],
             ThemeSettingKind.Url when !IsSafeUrl(value) =>
-                $"{definition.Name} must be a path starting with / or an http or https address.",
+                text[KameleonStrings.Errors.Url, label],
             _ => null,
         };
 
@@ -38,7 +48,13 @@ internal static partial class ThemeSettingValues
     /// </summary>
     public static Result<IReadOnlyDictionary<string, string>> Normalize(
         IReadOnlyList<ThemeSettingDefinition> definitions,
-        IReadOnlyDictionary<string, string?> values)
+        IReadOnlyDictionary<string, string?> values) =>
+        Normalize(definitions, values, Packs);
+
+    public static Result<IReadOnlyDictionary<string, string>> Normalize(
+        IReadOnlyList<ThemeSettingDefinition> definitions,
+        IReadOnlyDictionary<string, string?> values,
+        IStringLocalizer text)
     {
         var byKey = definitions.ToDictionary(definition => definition.Key, StringComparer.Ordinal);
         var normalized = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -48,7 +64,7 @@ internal static partial class ThemeSettingValues
         {
             if (!byKey.TryGetValue(key, out var definition))
             {
-                errors.Add(new ValidationError(key, "This theme has no setting by that name."));
+                errors.Add(new ValidationError(key, text[KameleonStrings.Errors.NoSetting]));
                 continue;
             }
 
@@ -63,7 +79,7 @@ internal static partial class ThemeSettingValues
                 value = value.ToLowerInvariant();
             }
 
-            if (!IsValid(definition, value, out string? error))
+            if (!IsValid(definition, value, text, out string? error))
             {
                 errors.Add(new ValidationError(key, error!));
                 continue;
@@ -105,21 +121,10 @@ internal static partial class ThemeSettingValues
 
     public static bool IsColor(string value) => ColorPattern().IsMatch(value);
 
-    private static bool IsSafeUrl(string value)
-    {
-        if (value.Length > MaxUrlLength || value.Any(character => char.IsControl(character) || char.IsWhiteSpace(character)) || value.Contains('\\'))
-        {
-            return false;
-        }
-
-        if (value.StartsWith('/'))
-        {
-            return !value.StartsWith("//", StringComparison.Ordinal);
-        }
-
-        return Uri.TryCreate(value, UriKind.Absolute, out var uri)
-            && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp);
-    }
+    private static bool IsSafeUrl(string value) => value.Length <= MaxUrlLength && !value.Any(character => char.IsControl(character) || char.IsWhiteSpace(character)) && !value.Contains('\\') && (value.StartsWith('/')
+            ? !value.StartsWith("//", StringComparison.Ordinal)
+            : Uri.TryCreate(value, UriKind.Absolute, out var uri)
+            && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp));
 
     [GeneratedRegex("^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$", RegexOptions.CultureInvariant)]
     private static partial Regex ColorPattern();

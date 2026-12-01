@@ -35,17 +35,11 @@ internal readonly partial record struct ThemeVersion(Version Number, string? Pre
     public int CompareTo(ThemeVersion other)
     {
         int byNumber = Number.CompareTo(other.Number);
-        if (byNumber != 0)
-        {
-            return byNumber;
-        }
-
-        if (Prerelease is null)
-        {
-            return other.Prerelease is null ? 0 : 1;
-        }
-
-        return other.Prerelease is null ? -1 : string.CompareOrdinal(Prerelease, other.Prerelease);
+        return byNumber != 0
+            ? byNumber
+            : Prerelease is null
+            ? other.Prerelease is null ? 0 : 1
+            : other.Prerelease is null ? -1 : string.CompareOrdinal(Prerelease, other.Prerelease);
     }
 
     [GeneratedRegex(@"^\d+(\.\d+){0,3}(-[0-9A-Za-z.]+)?$", RegexOptions.CultureInvariant)]

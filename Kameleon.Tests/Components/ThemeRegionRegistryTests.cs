@@ -24,7 +24,7 @@ public sealed class ThemeRegionRegistryTests
     public void Remove_LastContent_RaisesPresence()
     {
         var registry = new ThemeRegionRegistry();
-        var owner = new object();
+        object owner = new();
         registry.Set(owner, ThemeRegions.Hero, Fragment);
         var presence = new List<string>();
         registry.PresenceChanged += presence.Add;
@@ -39,7 +39,7 @@ public sealed class ThemeRegionRegistryTests
     public void Set_SameOwnerSameRegion_ReplacesContentWithoutPresenceChange()
     {
         var registry = new ThemeRegionRegistry();
-        var owner = new object();
+        object owner = new();
         registry.Set(owner, ThemeRegions.Footer, Fragment);
         var presence = new List<string>();
         registry.PresenceChanged += presence.Add;

@@ -1,3 +1,4 @@
+using Localize.Components;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Net.Http.Headers;
@@ -24,6 +25,13 @@ public static class EndpointRouteBuilderExtensions
         /// </remarks>
         public IEndpointConventionBuilder MapKameleon()
         {
+            if (endpoints is IApplicationBuilder app)
+            {
+                app.UseLocalize();
+            }
+
+            endpoints.MapLocalizeCulture();
+
             var options = endpoints.ServiceProvider.GetRequiredService<IOptions<KameleonOptions>>().Value;
 
             return endpoints

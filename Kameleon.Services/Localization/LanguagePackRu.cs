@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Russian text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackRu : ILanguagePack
+{
+    /// <summary>The Russian strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ru";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Темы",
+        [KameleonStrings.Nav.SiteThemes] = "Темы сайта",
+        [KameleonStrings.Nav.Catalog] = "Каталог тем",
+        [KameleonStrings.Nav.Primary] = "Основной",
+
+        [KameleonStrings.Picker.Theme] = "Тема",
+        [KameleonStrings.Picker.SiteDefault] = "По умолчанию для сайта",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "По умолчанию для сайта ({0})",
+
+        [KameleonStrings.Settings.Description] = "Выберите тему, которую видят посетители, предлагаемые темы и параметры каждой темы.",
+        [KameleonStrings.Settings.Loading] = "Загрузка тем…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Не удалось загрузить темы",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Тема по умолчанию больше недоступна.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Посетители видят {0}, пока не будет выбрана другая тема по умолчанию.",
+        [KameleonStrings.Settings.BuiltIn] = "встроенный макет сайта",
+        [KameleonStrings.Settings.AllowChoice] = "Разрешить вошедшим пользователям выбирать свою тему",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Они могут выбрать любую тему, включённую ниже. Посетители, которые ничего не выбрали, видят тему по умолчанию.",
+        [KameleonStrings.Settings.NoThemes] = "Нет доступных тем",
+        [KameleonStrings.Settings.NoThemesBody] = "Для этого сайта пока нет доступной установленной темы.",
+        [KameleonStrings.Settings.Default] = "По умолчанию",
+        [KameleonStrings.Settings.Version] = "Версия {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Только стили",
+        [KameleonStrings.Settings.Layout] = "Макет",
+        [KameleonStrings.Settings.ThemeDefault] = "По умолчанию для темы ({0})",
+        [KameleonStrings.Settings.None] = "нет",
+        [KameleonStrings.Settings.Offered] = "Предлагается посетителям",
+        [KameleonStrings.Settings.MakeDefault] = "Сделать по умолчанию",
+        [KameleonStrings.Settings.SettingsButton] = "Параметры",
+        [KameleonStrings.Settings.PickColor] = "Выбрать {0}",
+        [KameleonStrings.Settings.Reset] = "Сбросить к значениям по умолчанию",
+        [KameleonStrings.Settings.Cancel] = "Отмена",
+        [KameleonStrings.Settings.Save] = "Сохранить",
+        [KameleonStrings.Settings.Saving] = "Сохранение…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Теперь пользователи могут выбирать свою тему.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Теперь все видят тему по умолчанию.",
+        [KameleonStrings.Settings.NowOffered] = "Тема {0} теперь предлагается.",
+        [KameleonStrings.Settings.NoLongerOffered] = "Тема {0} больше не предлагается.",
+        [KameleonStrings.Settings.NowDefault] = "Тема {0} теперь используется по умолчанию.",
+        [KameleonStrings.Settings.LayoutChanged] = "Макет изменён.",
+        [KameleonStrings.Settings.SavedSettings] = "Параметры {0} сохранены.",
+        [KameleonStrings.Settings.Drawer] = "Параметры {0}",
+
+        [KameleonStrings.Catalog.Description] = "Все установленные темы. Отключите тему для всех или сделайте её доступной только выбранным сайтам.",
+        [KameleonStrings.Catalog.Reload] = "Перезагрузить темы",
+        [KameleonStrings.Catalog.Loading] = "Загрузка тем…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Не удалось загрузить темы",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Одна тема не загружена",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "Не загружено тем: {0}",
+        [KameleonStrings.Catalog.NoThemes] = "Нет установленных тем",
+        [KameleonStrings.Catalog.NoThemesBody] = "Зарегистрируйте скомпилированную тему или добавьте папку с файлом theme.json в папку тем.",
+        [KameleonStrings.Catalog.Theme] = "Тема",
+        [KameleonStrings.Catalog.Kind] = "Тип",
+        [KameleonStrings.Catalog.AvailableTo] = "Доступна",
+        [KameleonStrings.Catalog.Enabled] = "Включена",
+        [KameleonStrings.Catalog.Actions] = "Действия",
+        [KameleonStrings.Catalog.Fallback] = "Резервная",
+        [KameleonStrings.Catalog.Compiled] = "Скомпилированная",
+        [KameleonStrings.Catalog.Static] = "Статическая",
+        [KameleonStrings.Catalog.WhoCanUse] = "Кто может использовать {0}",
+        [KameleonStrings.Catalog.EverySite] = "Каждый сайт",
+        [KameleonStrings.Catalog.SelectedSites] = "Выбранные сайты",
+        [KameleonStrings.Catalog.On] = "Вкл.",
+        [KameleonStrings.Catalog.Off] = "Выкл.",
+        [KameleonStrings.Catalog.Sites] = "Сайты",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Для выбора сайтов нужен их список: зарегистрируйте IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Загрузка сайтов…",
+        [KameleonStrings.Catalog.NoSites] = "Нет сайтов",
+        [KameleonStrings.Catalog.NoSitesBody] = "Нет сайтов, которым можно предоставить эту тему.",
+        [KameleonStrings.Catalog.Drawer] = "Сайты, которые могут использовать {0}",
+        [KameleonStrings.Catalog.Reloaded] = "Темы перезагружены.",
+        [KameleonStrings.Catalog.NowEnabled] = "Тема {0} включена.",
+        [KameleonStrings.Catalog.NowDisabled] = "Тема {0} отключена для всех сайтов.",
+        [KameleonStrings.Catalog.ChangedWho] = "Изменено, кто может использовать {0}.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Не удалось загрузить параметры темы.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Не удалось загрузить каталог тем.",
+        [KameleonStrings.Errors.NoLayout] = "У {0} нет макета с таким именем.",
+        [KameleonStrings.Errors.IsDefault] = "{0} — тема по умолчанию. Выберите другую тему по умолчанию, прежде чем отключать её.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Не удалось сохранить параметр.",
+        [KameleonStrings.Errors.NotAvailable] = "Тема {0} недоступна для этого сайта.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Не удалось сохранить параметры темы.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Не удалось загрузить клиентов.",
+        [KameleonStrings.Errors.NotInstalled] = "Тема {0} не установлена.",
+        [KameleonStrings.Errors.TenantNotFound] = "Клиент {0} не найден.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Не удалось сохранить изменение.",
+        [KameleonStrings.Errors.IsFallback] = "{0} — резервная тема, её нельзя отключить.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Неизвестная доступность.",
+        [KameleonStrings.Errors.NotOffered] = "Эта тема не предлагается на этом сайте.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Не удалось сохранить вашу тему.",
+        [KameleonStrings.Errors.NoSetting] = "У этой темы нет параметра с таким именем.",
+        [KameleonStrings.Errors.MaxLength] = "{0} может содержать не больше {1} символов.",
+        [KameleonStrings.Errors.NoControl] = "{0} не может содержать разрывы строк или управляющие символы.",
+        [KameleonStrings.Errors.Hex] = "{0} должно быть шестнадцатеричным цветом, например #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} должно иметь значение true или false.",
+        [KameleonStrings.Errors.Choice] = "{0} должно быть одним из следующих значений: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} должно быть путём, который начинается с /, или адресом http или https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Акцентный цвет",
+        [KameleonStrings.Sample.FullWidthContent] = "Содержимое на всю ширину",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Используйте container-fluid вместо контейнера фиксированной ширины.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar и ссылки.",
+        [KameleonStrings.Sample.Density] = "Плотность",
+        [KameleonStrings.Sample.Comfortable] = "свободно",
+        [KameleonStrings.Sample.Compact] = "компактно",
+        [KameleonStrings.Sample.Tagline] = "Слоган",
+        [KameleonStrings.Sample.TaglineHelp] = "Показывается под названием сайта.",
+        [KameleonStrings.Sample.RoundedCorners] = "Скруглённые углы",
+        [KameleonStrings.Sample.SideNavigation] = "Боковая навигация",
+        [KameleonStrings.Sample.WithSidebar] = "С боковой панелью",
+        [KameleonStrings.Sample.FullWidth] = "Во всю ширину",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar и боковая панель",
+        [KameleonStrings.Sample.AtlasDescription] = "Компактная тема с навигацией слева и собственными карточками статей.",
+        [KameleonStrings.Sample.AuroraDescription] = "Воздушная редакционная тема с шапкой сверху и боковой панелью справа.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Тема Bootstrap 5: navbar, hero, боковая панель в карточке и стандартная сетка.",
+        [KameleonStrings.Sample.HarbourDescription] = "Спокойная тёмно-синяя тема, которая заново оформляет собственную раскладку сайта. Без кода, только CSS.",
+    };
+}

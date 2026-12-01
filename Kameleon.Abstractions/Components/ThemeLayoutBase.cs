@@ -26,10 +26,7 @@ public abstract class ThemeLayoutBase : LayoutComponentBase, IDisposable
         {
             Unsubscribe();
             subscribed = Regions;
-            if (subscribed is not null)
-            {
-                subscribed.PresenceChanged += OnPresenceChanged;
-            }
+            subscribed?.PresenceChanged += OnPresenceChanged;
         }
 
         return base.SetParametersAsync(ParameterView.Empty);
@@ -62,11 +59,8 @@ public abstract class ThemeLayoutBase : LayoutComponentBase, IDisposable
 
     private void Unsubscribe()
     {
-        if (subscribed is not null)
-        {
-            subscribed.PresenceChanged -= OnPresenceChanged;
-            subscribed = null;
-        }
+        subscribed?.PresenceChanged -= OnPresenceChanged;
+        subscribed = null;
     }
 
     private void OnPresenceChanged(string region) => _ = InvokeAsync(StateHasChanged);

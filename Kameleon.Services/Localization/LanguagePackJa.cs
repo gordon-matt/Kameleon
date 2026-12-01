@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Japanese text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackJa : ILanguagePack
+{
+    /// <summary>The Japanese strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ja";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "テーマ",
+        [KameleonStrings.Nav.SiteThemes] = "サイトのテーマ",
+        [KameleonStrings.Nav.Catalog] = "テーマ カタログ",
+        [KameleonStrings.Nav.Primary] = "メイン",
+
+        [KameleonStrings.Picker.Theme] = "テーマ",
+        [KameleonStrings.Picker.SiteDefault] = "サイトの既定",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "サイトの既定 ({0})",
+
+        [KameleonStrings.Settings.Description] = "訪問者に表示するテーマ、提供するテーマ、各テーマの設定を選びます。",
+        [KameleonStrings.Settings.Loading] = "テーマを読み込んでいます…",
+        [KameleonStrings.Settings.CouldNotLoad] = "テーマを読み込めませんでした",
+        [KameleonStrings.Settings.DefaultUnavailable] = "既定のテーマは利用できなくなりました。",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "別の既定が選ばれるまで、訪問者には {0} が表示されます。",
+        [KameleonStrings.Settings.BuiltIn] = "サイトに組み込まれたレイアウト",
+        [KameleonStrings.Settings.AllowChoice] = "サインインしたユーザーが自分のテーマを選べるようにする",
+        [KameleonStrings.Settings.AllowChoiceBody] = "下でオンになっているテーマを選べます。選んでいない訪問者には既定が表示されます。",
+        [KameleonStrings.Settings.NoThemes] = "利用できるテーマがありません",
+        [KameleonStrings.Settings.NoThemesBody] = "このサイトで利用できるインストール済みテーマはまだありません。",
+        [KameleonStrings.Settings.Default] = "既定",
+        [KameleonStrings.Settings.Version] = "バージョン {0}",
+        [KameleonStrings.Settings.StylesOnly] = "スタイルのみ",
+        [KameleonStrings.Settings.Layout] = "レイアウト",
+        [KameleonStrings.Settings.ThemeDefault] = "テーマの既定 ({0})",
+        [KameleonStrings.Settings.None] = "なし",
+        [KameleonStrings.Settings.Offered] = "訪問者に提供",
+        [KameleonStrings.Settings.MakeDefault] = "既定にする",
+        [KameleonStrings.Settings.SettingsButton] = "設定",
+        [KameleonStrings.Settings.PickColor] = "{0} を選択",
+        [KameleonStrings.Settings.Reset] = "既定に戻す",
+        [KameleonStrings.Settings.Cancel] = "キャンセル",
+        [KameleonStrings.Settings.Save] = "保存",
+        [KameleonStrings.Settings.Saving] = "保存しています…",
+        [KameleonStrings.Settings.UsersCanChoose] = "ユーザーは自分のテーマを選べるようになりました。",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "全員に既定のテーマが表示されるようになりました。",
+        [KameleonStrings.Settings.NowOffered] = "{0} が提供されるようになりました。",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} は提供されなくなりました。",
+        [KameleonStrings.Settings.NowDefault] = "{0} が既定のテーマになりました。",
+        [KameleonStrings.Settings.LayoutChanged] = "レイアウトを変更しました。",
+        [KameleonStrings.Settings.SavedSettings] = "{0} の設定を保存しました。",
+        [KameleonStrings.Settings.Drawer] = "{0} の設定",
+
+        [KameleonStrings.Catalog.Description] = "インストールされているすべてのテーマです。全員に対してテーマをオフにするか、選んだサイトだけで使えるようにします。",
+        [KameleonStrings.Catalog.Reload] = "テーマを再読み込み",
+        [KameleonStrings.Catalog.Loading] = "テーマを読み込んでいます…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "テーマを読み込めませんでした",
+        [KameleonStrings.Catalog.OneNotLoaded] = "1 つのテーマが読み込まれませんでした",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} 個のテーマが読み込まれませんでした",
+        [KameleonStrings.Catalog.NoThemes] = "テーマがインストールされていません",
+        [KameleonStrings.Catalog.NoThemesBody] = "コンパイル済みテーマを登録するか、theme.json があるフォルダーをテーマ フォルダーに追加してください。",
+        [KameleonStrings.Catalog.Theme] = "テーマ",
+        [KameleonStrings.Catalog.Kind] = "種類",
+        [KameleonStrings.Catalog.AvailableTo] = "利用できる相手",
+        [KameleonStrings.Catalog.Enabled] = "有効",
+        [KameleonStrings.Catalog.Actions] = "操作",
+        [KameleonStrings.Catalog.Fallback] = "フォールバック",
+        [KameleonStrings.Catalog.Compiled] = "コンパイル済み",
+        [KameleonStrings.Catalog.Static] = "静的",
+        [KameleonStrings.Catalog.WhoCanUse] = "{0} を使えるユーザー",
+        [KameleonStrings.Catalog.EverySite] = "すべてのサイト",
+        [KameleonStrings.Catalog.SelectedSites] = "選択したサイト",
+        [KameleonStrings.Catalog.On] = "オン",
+        [KameleonStrings.Catalog.Off] = "オフ",
+        [KameleonStrings.Catalog.Sites] = "サイト",
+        [KameleonStrings.Catalog.NeedsDirectory] = "サイトを選ぶには一覧が必要です。IThemeTenantDirectory を登録してください。",
+        [KameleonStrings.Catalog.LoadingSites] = "サイトを読み込んでいます…",
+        [KameleonStrings.Catalog.NoSites] = "サイトがありません",
+        [KameleonStrings.Catalog.NoSitesBody] = "このテーマを付与できるサイトがありません。",
+        [KameleonStrings.Catalog.Drawer] = "{0} を使えるサイト",
+        [KameleonStrings.Catalog.Reloaded] = "テーマを再読み込みしました。",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} を有効にしました。",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} をすべてのサイトで無効にしました。",
+        [KameleonStrings.Catalog.ChangedWho] = "{0} を使える相手を変更しました。",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "テーマの設定を読み込めませんでした。",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "テーマ カタログを読み込めませんでした。",
+        [KameleonStrings.Errors.NoLayout] = "{0} にその名前のレイアウトはありません。",
+        [KameleonStrings.Errors.IsDefault] = "{0} は既定のテーマです。オフにする前に別の既定を選んでください。",
+        [KameleonStrings.Errors.SettingNotSaved] = "設定を保存できませんでした。",
+        [KameleonStrings.Errors.NotAvailable] = "テーマ {0} はこのサイトでは利用できません。",
+        [KameleonStrings.Errors.SettingsNotSaved] = "テーマの設定を保存できませんでした。",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "テナントを読み込めませんでした。",
+        [KameleonStrings.Errors.NotInstalled] = "テーマ {0} はインストールされていません。",
+        [KameleonStrings.Errors.TenantNotFound] = "テナント {0} が見つかりません。",
+        [KameleonStrings.Errors.ChangeNotSaved] = "変更を保存できませんでした。",
+        [KameleonStrings.Errors.IsFallback] = "{0} はフォールバック テーマのため、無効にできません。",
+        [KameleonStrings.Errors.UnknownAvailability] = "不明な提供範囲です。",
+        [KameleonStrings.Errors.NotOffered] = "そのテーマはこのサイトでは提供されていません。",
+        [KameleonStrings.Errors.ThemeNotSaved] = "テーマを保存できませんでした。",
+        [KameleonStrings.Errors.NoSetting] = "このテーマにその名前の設定はありません。",
+        [KameleonStrings.Errors.MaxLength] = "{0} は {1} 文字以内にしてください。",
+        [KameleonStrings.Errors.NoControl] = "{0} に改行や制御文字を含めることはできません。",
+        [KameleonStrings.Errors.Hex] = "{0} は #0f766e のような 16 進数の色にしてください。",
+        [KameleonStrings.Errors.Bool] = "{0} は true または false にしてください。",
+        [KameleonStrings.Errors.Choice] = "{0} は次のいずれかにしてください: {1}。",
+        [KameleonStrings.Errors.Url] = "{0} は / で始まるパス、または http か https のアドレスにしてください。",
+
+        [KameleonStrings.Sample.AccentColour] = "アクセントカラー",
+        [KameleonStrings.Sample.FullWidthContent] = "全幅のコンテンツ",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "固定幅のコンテナーの代わりに container-fluid を使います。",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar とリンクです。",
+        [KameleonStrings.Sample.Density] = "密度",
+        [KameleonStrings.Sample.Comfortable] = "ゆったり",
+        [KameleonStrings.Sample.Compact] = "コンパクト",
+        [KameleonStrings.Sample.Tagline] = "タグライン",
+        [KameleonStrings.Sample.TaglineHelp] = "サイト名の下に表示します。",
+        [KameleonStrings.Sample.RoundedCorners] = "角丸",
+        [KameleonStrings.Sample.SideNavigation] = "サイドナビゲーション",
+        [KameleonStrings.Sample.WithSidebar] = "サイドバーあり",
+        [KameleonStrings.Sample.FullWidth] = "全幅",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar とサイドバー",
+        [KameleonStrings.Sample.AtlasDescription] = "左にナビゲーションがあり、独自の記事カードを持つ引き締まったテーマです。",
+        [KameleonStrings.Sample.AuroraDescription] = "上部にヘッダー、右にサイドバーがある余白の多い編集テーマです。",
+        [KameleonStrings.Sample.BootstrapDescription] = "Bootstrap 5 のテーマです。navbar、hero、カードのサイドバー、標準のグリッドを使います。",
+        [KameleonStrings.Sample.HarbourDescription] = "落ち着いたネイビーのテーマで、サイト自身のレイアウトを着せ替えます。コードはなく、CSS だけです。",
+    };
+}

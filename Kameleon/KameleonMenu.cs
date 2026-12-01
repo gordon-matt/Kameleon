@@ -1,10 +1,16 @@
 using Heroicsoft.NetForge.Components.Navigation;
+using Localize;
+using Microsoft.Extensions.Localization;
 
 namespace Kameleon;
 
 /// <summary>Puts the theme screens on the host menu. The host places it with <c>AddKameleon()</c>.</summary>
 public sealed class KameleonMenuContributor(IOptions<KameleonOptions> options) : INetForgeMenuContributor
 {
+    // A singleton. A scoped IStringLocalizer captured here would stay on the first request.
+    // This localizer reads the culture when Contribute runs.
+    private readonly IStringLocalizer text = new LanguagePackLocalizer([]);
+
     /// <summary>The contributor name passed to <c>AddContributor</c>. The value is <c>Kameleon</c>.</summary>
     public string Name => "Kameleon";
 
@@ -25,20 +31,20 @@ public sealed class KameleonMenuContributor(IOptions<KameleonOptions> options) :
     public void Contribute(INetForgeMenuGroupBuilder group, Action<NetForgeMenuItemOptions>? configure) => group.AddCustom(item =>
     {
         var settings = options.Value;
-        item.Title = "Themes";
+        item.Title = text[KameleonStrings.Nav.Themes];
         item.Icon = "palette";
         item.Url = settings.AdminPath;
         item.Roles = Roles(settings.ManagerRoles);
         item.AddChild(child =>
         {
-            child.Title = "Site themes";
+            child.Title = text[KameleonStrings.Nav.SiteThemes];
             child.Icon = "palette";
             child.Url = settings.AdminPath;
             child.Roles = Roles(settings.ManagerRoles);
         });
         item.AddChild(child =>
         {
-            child.Title = "Theme catalog";
+            child.Title = text[KameleonStrings.Nav.Catalog];
             child.Icon = "grid";
             child.Url = settings.AdminPath + "/catalog";
             child.Roles = Roles(settings.CatalogManagerRoles);

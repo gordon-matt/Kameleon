@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Hebrew text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackHe : ILanguagePack
+{
+    /// <summary>The Hebrew strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "he";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "ערכות נושא",
+        [KameleonStrings.Nav.SiteThemes] = "ערכות נושא של האתר",
+        [KameleonStrings.Nav.Catalog] = "קטלוג ערכות נושא",
+        [KameleonStrings.Nav.Primary] = "ראשי",
+
+        [KameleonStrings.Picker.Theme] = "ערכת נושא",
+        [KameleonStrings.Picker.SiteDefault] = "ברירת המחדל של האתר",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "ברירת המחדל של האתר ({0})",
+
+        [KameleonStrings.Settings.Description] = "בחרו את ערכת הנושא שהמבקרים רואים, אילו ערכות נושא מוצעות ואת ההגדרות של כל ערכת נושא.",
+        [KameleonStrings.Settings.Loading] = "טוען ערכות נושא…",
+        [KameleonStrings.Settings.CouldNotLoad] = "לא ניתן לטעון את ערכות הנושא",
+        [KameleonStrings.Settings.DefaultUnavailable] = "ערכת נושא ברירת המחדל אינה זמינה עוד.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "המבקרים רואים את {0} עד שתיבחר ברירת מחדל אחרת.",
+        [KameleonStrings.Settings.BuiltIn] = "הפריסה המובנית של האתר",
+        [KameleonStrings.Settings.AllowChoice] = "אפשרו למשתמשים מחוברים לבחור ערכת נושא משלהם",
+        [KameleonStrings.Settings.AllowChoiceBody] = "הם יכולים לבחור כל ערכת נושא שמופעלת להלן. מבקרים שלא בחרו רואים את ברירת המחדל.",
+        [KameleonStrings.Settings.NoThemes] = "אין ערכות נושא זמינות",
+        [KameleonStrings.Settings.NoThemesBody] = "עדיין אין ערכת נושא מותקנת הזמינה לאתר זה.",
+        [KameleonStrings.Settings.Default] = "ברירת מחדל",
+        [KameleonStrings.Settings.Version] = "גרסה {0}",
+        [KameleonStrings.Settings.StylesOnly] = "סגנונות בלבד",
+        [KameleonStrings.Settings.Layout] = "פריסה",
+        [KameleonStrings.Settings.ThemeDefault] = "ברירת המחדל של ערכת הנושא ({0})",
+        [KameleonStrings.Settings.None] = "ללא",
+        [KameleonStrings.Settings.Offered] = "מוצעת למבקרים",
+        [KameleonStrings.Settings.MakeDefault] = "קבע כברירת מחדל",
+        [KameleonStrings.Settings.SettingsButton] = "הגדרות",
+        [KameleonStrings.Settings.PickColor] = "בחירת {0}",
+        [KameleonStrings.Settings.Reset] = "איפוס לברירות המחדל",
+        [KameleonStrings.Settings.Cancel] = "ביטול",
+        [KameleonStrings.Settings.Save] = "שמירה",
+        [KameleonStrings.Settings.Saving] = "שומר…",
+        [KameleonStrings.Settings.UsersCanChoose] = "משתמשים יכולים כעת לבחור ערכת נושא משלהם.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "כולם רואים כעת את ערכת נושא ברירת המחדל.",
+        [KameleonStrings.Settings.NowOffered] = "{0} מוצעת כעת.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} אינה מוצעת עוד.",
+        [KameleonStrings.Settings.NowDefault] = "{0} היא כעת ערכת נושא ברירת המחדל.",
+        [KameleonStrings.Settings.LayoutChanged] = "הפריסה השתנתה.",
+        [KameleonStrings.Settings.SavedSettings] = "ההגדרות של {0} נשמרו.",
+        [KameleonStrings.Settings.Drawer] = "הגדרות {0}",
+
+        [KameleonStrings.Catalog.Description] = "כל ערכת נושא מותקנת. כבו ערכת נושא עבור כולם, או הפכו אותה לזמינה רק לאתרים שתבחרו.",
+        [KameleonStrings.Catalog.Reload] = "טען מחדש ערכות נושא",
+        [KameleonStrings.Catalog.Loading] = "טוען ערכות נושא…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "לא ניתן לטעון את ערכות הנושא",
+        [KameleonStrings.Catalog.OneNotLoaded] = "ערכת נושא אחת לא נטענה",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} ערכות נושא לא נטענו",
+        [KameleonStrings.Catalog.NoThemes] = "אין ערכות נושא מותקנות",
+        [KameleonStrings.Catalog.NoThemesBody] = "רשמו ערכת נושא מהודרת או הוסיפו תיקיה עם theme.json לתיקיית ערכות הנושא.",
+        [KameleonStrings.Catalog.Theme] = "ערכת נושא",
+        [KameleonStrings.Catalog.Kind] = "סוג",
+        [KameleonStrings.Catalog.AvailableTo] = "זמינה עבור",
+        [KameleonStrings.Catalog.Enabled] = "מופעלת",
+        [KameleonStrings.Catalog.Actions] = "פעולות",
+        [KameleonStrings.Catalog.Fallback] = "חלופית",
+        [KameleonStrings.Catalog.Compiled] = "מהודרת",
+        [KameleonStrings.Catalog.Static] = "סטטית",
+        [KameleonStrings.Catalog.WhoCanUse] = "מי יכול להשתמש ב-{0}",
+        [KameleonStrings.Catalog.EverySite] = "כל אתר",
+        [KameleonStrings.Catalog.SelectedSites] = "אתרים נבחרים",
+        [KameleonStrings.Catalog.On] = "פועל",
+        [KameleonStrings.Catalog.Off] = "כבוי",
+        [KameleonStrings.Catalog.Sites] = "אתרים",
+        [KameleonStrings.Catalog.NeedsDirectory] = "בחירת אתרים דורשת רשימה שלהם: רשמו IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "טוען אתרים…",
+        [KameleonStrings.Catalog.NoSites] = "אין אתרים",
+        [KameleonStrings.Catalog.NoSitesBody] = "אין אתרים שאפשר להעניק להם ערכת נושא זו.",
+        [KameleonStrings.Catalog.Drawer] = "אתרים שיכולים להשתמש ב-{0}",
+        [KameleonStrings.Catalog.Reloaded] = "ערכות הנושא נטענו מחדש.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} מופעלת.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} מושבתת בכל אתר.",
+        [KameleonStrings.Catalog.ChangedWho] = "השיוך של מי שיכול להשתמש ב-{0} השתנה.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "לא ניתן לטעון את הגדרות ערכת הנושא.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "לא ניתן לטעון את קטלוג ערכות הנושא.",
+        [KameleonStrings.Errors.NoLayout] = "ל-{0} אין פריסה בשם זה.",
+        [KameleonStrings.Errors.IsDefault] = "{0} היא ערכת נושא ברירת המחדל. בחרו ברירת מחדל אחרת לפני הכיבוי.",
+        [KameleonStrings.Errors.SettingNotSaved] = "לא ניתן לשמור את ההגדרה.",
+        [KameleonStrings.Errors.NotAvailable] = "ערכת הנושא {0} אינה זמינה לאתר זה.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "לא ניתן לשמור את הגדרות ערכת הנושא.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "לא ניתן לטעון את הדיירים.",
+        [KameleonStrings.Errors.NotInstalled] = "ערכת הנושא {0} אינה מותקנת.",
+        [KameleonStrings.Errors.TenantNotFound] = "הדייר {0} לא נמצא.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "לא ניתן לשמור את השינוי.",
+        [KameleonStrings.Errors.IsFallback] = "{0} היא ערכת הנושא החלופית ולא ניתן להשבית אותה.",
+        [KameleonStrings.Errors.UnknownAvailability] = "זמינות לא ידועה.",
+        [KameleonStrings.Errors.NotOffered] = "ערכת נושא זו אינה מוצעת באתר זה.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "לא ניתן לשמור את ערכת הנושא שלך.",
+        [KameleonStrings.Errors.NoSetting] = "לערכת נושא זו אין הגדרה בשם זה.",
+        [KameleonStrings.Errors.MaxLength] = "{0} יכול להכיל {1} תווים לכל היותר.",
+        [KameleonStrings.Errors.NoControl] = "{0} אינו יכול להכיל מעברי שורה או תווי בקרה.",
+        [KameleonStrings.Errors.Hex] = "{0} חייב להיות צבע הקסדצימלי כגון #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} חייב להיות true או false.",
+        [KameleonStrings.Errors.Choice] = "{0} חייב להיות אחד מהערכים הבאים: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} חייב להיות נתיב שמתחיל ב-/ או כתובת http או https.",
+
+        [KameleonStrings.Sample.AccentColour] = "צבע הדגשה",
+        [KameleonStrings.Sample.FullWidthContent] = "תוכן ברוחב מלא",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "השתמשו ב-container-fluid במקום מיכל ברוחב קבוע.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "ה-navbar והקישורים.",
+        [KameleonStrings.Sample.Density] = "צפיפות",
+        [KameleonStrings.Sample.Comfortable] = "נוח",
+        [KameleonStrings.Sample.Compact] = "צפוף",
+        [KameleonStrings.Sample.Tagline] = "שורת תיוג",
+        [KameleonStrings.Sample.TaglineHelp] = "מוצגת מתחת לשם האתר.",
+        [KameleonStrings.Sample.RoundedCorners] = "פינות מעוגלות",
+        [KameleonStrings.Sample.SideNavigation] = "ניווט צד",
+        [KameleonStrings.Sample.WithSidebar] = "עם סרגל צד",
+        [KameleonStrings.Sample.FullWidth] = "רוחב מלא",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar וסרגל צד",
+        [KameleonStrings.Sample.AtlasDescription] = "ערכת נושא קומפקטית עם ניווט בצד שמאל וכרטיסי מאמר משלה.",
+        [KameleonStrings.Sample.AuroraDescription] = "ערכת נושא עריכתית ואוורירית עם כותרת עליונה וסרגל צד מימין.",
+        [KameleonStrings.Sample.BootstrapDescription] = "ערכת נושא Bootstrap 5: navbar, hero, סרגל צד בכרטיס והרשת הרגילה.",
+        [KameleonStrings.Sample.HarbourDescription] = "ערכת נושא כחולה כהה ורגועה שמעצבת מחדש את הפריסה של האתר עצמו. בלי קוד, רק CSS.",
+    };
+}

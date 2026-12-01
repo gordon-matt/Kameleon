@@ -13,6 +13,7 @@ public sealed class ThemeRegionRegistry(IReadOnlyDictionary<string, IReadOnlyLis
 {
     private readonly Lock sync = new();
     private readonly List<Entry> entries = [];
+
     private readonly IReadOnlyDictionary<string, IReadOnlyList<Type>> hostContent =
         hostContent ?? ReadOnlyDictionary<string, IReadOnlyList<Type>>.Empty;
 

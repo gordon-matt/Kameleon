@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Traditional Chinese text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackZhHant : ILanguagePack
+{
+    /// <summary>The Traditional Chinese strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "zh-Hant";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "主題",
+        [KameleonStrings.Nav.SiteThemes] = "網站主題",
+        [KameleonStrings.Nav.Catalog] = "主題目錄",
+        [KameleonStrings.Nav.Primary] = "主要",
+
+        [KameleonStrings.Picker.Theme] = "主題",
+        [KameleonStrings.Picker.SiteDefault] = "網站預設",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "網站預設 ({0})",
+
+        [KameleonStrings.Settings.Description] = "選擇訪客看到的主題、提供哪些主題，以及每個主題的設定。",
+        [KameleonStrings.Settings.Loading] = "正在載入主題…",
+        [KameleonStrings.Settings.CouldNotLoad] = "無法載入主題",
+        [KameleonStrings.Settings.DefaultUnavailable] = "預設主題已無法使用。",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "在選擇其他預設主題之前，訪客會看到{0}。",
+        [KameleonStrings.Settings.BuiltIn] = "網站的內建版面配置",
+        [KameleonStrings.Settings.AllowChoice] = "允許已登入的使用者選擇自己的主題",
+        [KameleonStrings.Settings.AllowChoiceBody] = "他們可以選擇下方已啟用的任何主題。尚未選擇的訪客會看到預設主題。",
+        [KameleonStrings.Settings.NoThemes] = "沒有可用的主題",
+        [KameleonStrings.Settings.NoThemesBody] = "此網站尚無可用的已安裝主題。",
+        [KameleonStrings.Settings.Default] = "預設",
+        [KameleonStrings.Settings.Version] = "版本 {0}",
+        [KameleonStrings.Settings.StylesOnly] = "僅樣式",
+        [KameleonStrings.Settings.Layout] = "版面配置",
+        [KameleonStrings.Settings.ThemeDefault] = "主題預設 ({0})",
+        [KameleonStrings.Settings.None] = "無",
+        [KameleonStrings.Settings.Offered] = "提供給訪客",
+        [KameleonStrings.Settings.MakeDefault] = "設為預設",
+        [KameleonStrings.Settings.SettingsButton] = "設定",
+        [KameleonStrings.Settings.PickColor] = "挑選{0}",
+        [KameleonStrings.Settings.Reset] = "重設為預設值",
+        [KameleonStrings.Settings.Cancel] = "取消",
+        [KameleonStrings.Settings.Save] = "儲存",
+        [KameleonStrings.Settings.Saving] = "正在儲存…",
+        [KameleonStrings.Settings.UsersCanChoose] = "使用者現在可以選擇自己的主題。",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "現在每個人都會看到預設主題。",
+        [KameleonStrings.Settings.NowOffered] = "現在已提供{0}。",
+        [KameleonStrings.Settings.NoLongerOffered] = "不再提供{0}。",
+        [KameleonStrings.Settings.NowDefault] = "{0}現在是預設主題。",
+        [KameleonStrings.Settings.LayoutChanged] = "版面配置已變更。",
+        [KameleonStrings.Settings.SavedSettings] = "已儲存{0}的設定。",
+        [KameleonStrings.Settings.Drawer] = "{0}設定",
+
+        [KameleonStrings.Catalog.Description] = "每個已安裝的主題。可以對所有人關閉某個主題，或只提供給你選擇的網站。",
+        [KameleonStrings.Catalog.Reload] = "重新載入主題",
+        [KameleonStrings.Catalog.Loading] = "正在載入主題…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "無法載入主題",
+        [KameleonStrings.Catalog.OneNotLoaded] = "有一個主題未載入",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "有 {0} 個主題未載入",
+        [KameleonStrings.Catalog.NoThemes] = "未安裝主題",
+        [KameleonStrings.Catalog.NoThemesBody] = "註冊一個已編譯的主題，或將包含 theme.json 的資料夾新增到主題資料夾。",
+        [KameleonStrings.Catalog.Theme] = "主題",
+        [KameleonStrings.Catalog.Kind] = "種類",
+        [KameleonStrings.Catalog.AvailableTo] = "可用於",
+        [KameleonStrings.Catalog.Enabled] = "已啟用",
+        [KameleonStrings.Catalog.Actions] = "動作",
+        [KameleonStrings.Catalog.Fallback] = "後援",
+        [KameleonStrings.Catalog.Compiled] = "已編譯",
+        [KameleonStrings.Catalog.Static] = "靜態",
+        [KameleonStrings.Catalog.WhoCanUse] = "誰可以使用{0}",
+        [KameleonStrings.Catalog.EverySite] = "每個網站",
+        [KameleonStrings.Catalog.SelectedSites] = "選取的網站",
+        [KameleonStrings.Catalog.On] = "開",
+        [KameleonStrings.Catalog.Off] = "關",
+        [KameleonStrings.Catalog.Sites] = "網站",
+        [KameleonStrings.Catalog.NeedsDirectory] = "選擇網站需要網站清單：請註冊 IThemeTenantDirectory。",
+        [KameleonStrings.Catalog.LoadingSites] = "正在載入網站…",
+        [KameleonStrings.Catalog.NoSites] = "沒有網站",
+        [KameleonStrings.Catalog.NoSitesBody] = "沒有可授與此主題的網站。",
+        [KameleonStrings.Catalog.Drawer] = "可以使用{0}的網站",
+        [KameleonStrings.Catalog.Reloaded] = "已重新載入主題。",
+        [KameleonStrings.Catalog.NowEnabled] = "已啟用{0}。",
+        [KameleonStrings.Catalog.NowDisabled] = "已對每個網站停用{0}。",
+        [KameleonStrings.Catalog.ChangedWho] = "已變更可以使用{0}的對象。",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "無法載入主題設定。",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "無法載入主題目錄。",
+        [KameleonStrings.Errors.NoLayout] = "{0}沒有該名稱的版面配置。",
+        [KameleonStrings.Errors.IsDefault] = "{0}是預設主題。請先選擇其他預設主題，然後再關閉它。",
+        [KameleonStrings.Errors.SettingNotSaved] = "無法儲存該設定。",
+        [KameleonStrings.Errors.NotAvailable] = "主題{0}無法在此網站使用。",
+        [KameleonStrings.Errors.SettingsNotSaved] = "無法儲存主題設定。",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "無法載入租用戶。",
+        [KameleonStrings.Errors.NotInstalled] = "未安裝主題{0}。",
+        [KameleonStrings.Errors.TenantNotFound] = "找不到租用戶{0}。",
+        [KameleonStrings.Errors.ChangeNotSaved] = "無法儲存變更。",
+        [KameleonStrings.Errors.IsFallback] = "{0}是後援主題，不能停用。",
+        [KameleonStrings.Errors.UnknownAvailability] = "未知的可用範圍。",
+        [KameleonStrings.Errors.NotOffered] = "此網站不提供該主題。",
+        [KameleonStrings.Errors.ThemeNotSaved] = "無法儲存你的主題。",
+        [KameleonStrings.Errors.NoSetting] = "此主題沒有該名稱的設定。",
+        [KameleonStrings.Errors.MaxLength] = "{0}最多只能包含 {1} 個字元。",
+        [KameleonStrings.Errors.NoControl] = "{0}不能包含換行或控制字元。",
+        [KameleonStrings.Errors.Hex] = "{0}必須是十六進位色彩，例如 #0f766e。",
+        [KameleonStrings.Errors.Bool] = "{0}必須為 true 或 false。",
+        [KameleonStrings.Errors.Choice] = "{0}必須是下列其中一項：{1}。",
+        [KameleonStrings.Errors.Url] = "{0}必須是以 / 開頭的路徑，或 http 或 https 位址。",
+
+        [KameleonStrings.Sample.AccentColour] = "強調色",
+        [KameleonStrings.Sample.FullWidthContent] = "全寬內容",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "用 container-fluid 代替固定寬度的容器。",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar 和連結。",
+        [KameleonStrings.Sample.Density] = "密度",
+        [KameleonStrings.Sample.Comfortable] = "寬鬆",
+        [KameleonStrings.Sample.Compact] = "緊湊",
+        [KameleonStrings.Sample.Tagline] = "標語",
+        [KameleonStrings.Sample.TaglineHelp] = "顯示在網站名稱下方。",
+        [KameleonStrings.Sample.RoundedCorners] = "圓角",
+        [KameleonStrings.Sample.SideNavigation] = "側邊導覽",
+        [KameleonStrings.Sample.WithSidebar] = "帶側欄",
+        [KameleonStrings.Sample.FullWidth] = "全寬",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar 和側欄",
+        [KameleonStrings.Sample.AtlasDescription] = "緊湊的主題，導覽在左側，並帶有自己的文章卡片。",
+        [KameleonStrings.Sample.AuroraDescription] = "疏朗的編輯主題，頂端是頁首，右側是側欄。",
+        [KameleonStrings.Sample.BootstrapDescription] = "Bootstrap 5 主題：navbar、hero、卡片側欄和標準網格。",
+        [KameleonStrings.Sample.HarbourDescription] = "沉穩的海軍藍主題，重新設定網站自身的版面。沒有程式碼，只有 CSS。",
+    };
+}

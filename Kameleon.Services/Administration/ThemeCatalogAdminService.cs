@@ -10,7 +10,8 @@ internal sealed class ThemeCatalogAdminService(
     IThemeSettingsStore store,
     ThemeSettingsCache cache,
     IEnumerable<IThemeTenantDirectory> directories,
-    IOptions<KameleonOptions> options) : IThemeCatalogAdminService
+    IOptions<KameleonOptions> options,
+    IStringLocalizer text) : IThemeCatalogAdminService
 {
     private IThemeTenantDirectory? Directory => directories.LastOrDefault();
 
@@ -42,26 +43,20 @@ internal sealed class ThemeCatalogAdminService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "The theme catalog settings could not be read");
-            return Result<ThemeCatalogDto>.Error("The theme catalog could not be loaded.");
+            return Result<ThemeCatalogDto>.Error(text[KameleonStrings.Errors.CatalogNotLoaded]);
         }
     }
 
     public Task<Result> SetEnabledAsync(string themeId, bool enabled, CancellationToken cancellationToken = default) =>
-        ChangeEntryAsync(themeId, cancellationToken, (theme, entry) =>
-        {
-            if (!enabled && theme.Id == options.Value.FallbackThemeId)
-            {
-                return Result<ThemeCatalogRecord>.Invalid(new ValidationError(nameof(themeId), $"{theme.Name} is the fallback theme and cannot be disabled."));
-            }
-
-            return entry with { IsEnabled = enabled };
-        });
+        ChangeEntryAsync(themeId, cancellationToken, (theme, entry) => !enabled && theme.Id == options.Value.FallbackThemeId
+                ? Result<ThemeCatalogRecord>.Invalid(new ValidationError(nameof(themeId), text[KameleonStrings.Errors.IsFallback, theme.Name]))
+                : (Result<ThemeCatalogRecord>)(entry with { IsEnabled = enabled }));
 
     public Task<Result> SetAvailabilityAsync(string themeId, ThemeAvailability availability, CancellationToken cancellationToken = default) =>
         ChangeEntryAsync(themeId, cancellationToken, (_, entry) =>
             Enum.IsDefined(availability)
                 ? entry with { Availability = availability }
-                : Result<ThemeCatalogRecord>.Invalid(new ValidationError(nameof(availability), "Unknown availability.")));
+                : Result<ThemeCatalogRecord>.Invalid(new ValidationError(nameof(availability), text[KameleonStrings.Errors.UnknownAvailability])));
 
     public async Task<Result<IReadOnlyList<ThemeTenantGrantDto>>> GetGrantsAsync(string themeId, CancellationToken cancellationToken = default)
     {
@@ -100,7 +95,7 @@ internal sealed class ThemeCatalogAdminService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "The tenants granted theme {ThemeId} could not be read", themeId);
-            return Result<IReadOnlyList<ThemeTenantGrantDto>>.Error("The tenants could not be loaded.");
+            return Result<IReadOnlyList<ThemeTenantGrantDto>>.Error(text[KameleonStrings.Errors.TenantsNotLoaded]);
         }
     }
 
@@ -113,7 +108,7 @@ internal sealed class ThemeCatalogAdminService(
 
         if (catalog.Find(themeId) is null)
         {
-            return Result.NotFound($"Theme {themeId} is not installed.");
+            return Result.NotFound(text[KameleonStrings.Errors.NotInstalled, themeId]);
         }
 
         string? userId = users.GetCurrentUserId();
@@ -121,7 +116,7 @@ internal sealed class ThemeCatalogAdminService(
         {
             if (Directory is { } directory && (await directory.ListAsync(cancellationToken)).All(tenant => tenant.Id != tenantId))
             {
-                return Result.NotFound($"Tenant {tenantId} was not found.");
+                return Result.NotFound(text[KameleonStrings.Errors.TenantNotFound, tenantId]);
             }
 
             var snapshot = await TenantThemeSnapshot.LoadAsync(store, tenantId, cancellationToken);
@@ -142,7 +137,7 @@ internal sealed class ThemeCatalogAdminService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "User {UserId} could not change the grant of theme {ThemeId} for tenant {TenantId}", userId, themeId, tenantId);
-            return Result.Error("The change could not be saved.");
+            return Result.Error(text[KameleonStrings.Errors.ChangeNotSaved]);
         }
     }
 
@@ -172,7 +167,7 @@ internal sealed class ThemeCatalogAdminService(
 
         if (catalog.Find(themeId) is not { } theme)
         {
-            return Result.NotFound($"Theme {themeId} is not installed.");
+            return Result.NotFound(text[KameleonStrings.Errors.NotInstalled, themeId]);
         }
 
         string? userId = users.GetCurrentUserId();
@@ -198,7 +193,7 @@ internal sealed class ThemeCatalogAdminService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "User {UserId} could not change theme {ThemeId}", userId, themeId);
-            return Result.Error("The change could not be saved.");
+            return Result.Error(text[KameleonStrings.Errors.ChangeNotSaved]);
         }
     }
 }

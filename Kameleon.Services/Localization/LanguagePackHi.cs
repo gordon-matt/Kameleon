@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Hindi text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackHi : ILanguagePack
+{
+    /// <summary>The Hindi strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "hi";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "थीम",
+        [KameleonStrings.Nav.SiteThemes] = "साइट थीम",
+        [KameleonStrings.Nav.Catalog] = "थीम कैटलॉग",
+        [KameleonStrings.Nav.Primary] = "प्राथमिक",
+
+        [KameleonStrings.Picker.Theme] = "थीम",
+        [KameleonStrings.Picker.SiteDefault] = "साइट डिफ़ॉल्ट",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "साइट डिफ़ॉल्ट ({0})",
+
+        [KameleonStrings.Settings.Description] = "चुनें कि आगंतुक कौन-सी थीम देखेंगे, कौन-सी थीम दी जाएँगी, और हर थीम की सेटिंग क्या होगी.",
+        [KameleonStrings.Settings.Loading] = "थीम लोड हो रही हैं…",
+        [KameleonStrings.Settings.CouldNotLoad] = "थीम लोड नहीं हो सकीं",
+        [KameleonStrings.Settings.DefaultUnavailable] = "डिफ़ॉल्ट थीम अब उपलब्ध नहीं है.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "जब तक कोई दूसरा डिफ़ॉल्ट नहीं चुना जाता, आगंतुक {0} देखते हैं.",
+        [KameleonStrings.Settings.BuiltIn] = "साइट का अंतर्निहित लेआउट",
+        [KameleonStrings.Settings.AllowChoice] = "साइन-इन उपयोगकर्ताओं को अपनी थीम चुनने दें",
+        [KameleonStrings.Settings.AllowChoiceBody] = "वे नीचे चालू किसी भी थीम को चुन सकते हैं. जिन्होंने नहीं चुना, वे डिफ़ॉल्ट देखते हैं.",
+        [KameleonStrings.Settings.NoThemes] = "कोई थीम उपलब्ध नहीं",
+        [KameleonStrings.Settings.NoThemesBody] = "इस साइट के लिए अभी कोई स्थापित थीम उपलब्ध नहीं है.",
+        [KameleonStrings.Settings.Default] = "डिफ़ॉल्ट",
+        [KameleonStrings.Settings.Version] = "संस्करण {0}",
+        [KameleonStrings.Settings.StylesOnly] = "केवल शैलियाँ",
+        [KameleonStrings.Settings.Layout] = "लेआउट",
+        [KameleonStrings.Settings.ThemeDefault] = "थीम डिफ़ॉल्ट ({0})",
+        [KameleonStrings.Settings.None] = "कोई नहीं",
+        [KameleonStrings.Settings.Offered] = "आगंतुकों को दी गई",
+        [KameleonStrings.Settings.MakeDefault] = "डिफ़ॉल्ट बनाएँ",
+        [KameleonStrings.Settings.SettingsButton] = "सेटिंग्स",
+        [KameleonStrings.Settings.PickColor] = "{0} चुनें",
+        [KameleonStrings.Settings.Reset] = "डिफ़ॉल्ट पर रीसेट करें",
+        [KameleonStrings.Settings.Cancel] = "रद्द करें",
+        [KameleonStrings.Settings.Save] = "सहेजें",
+        [KameleonStrings.Settings.Saving] = "सहेजा जा रहा है…",
+        [KameleonStrings.Settings.UsersCanChoose] = "उपयोगकर्ता अब अपनी थीम चुन सकते हैं.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "अब सभी डिफ़ॉल्ट थीम देखते हैं.",
+        [KameleonStrings.Settings.NowOffered] = "{0} अब दी जा रही है.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} अब नहीं दी जा रही.",
+        [KameleonStrings.Settings.NowDefault] = "{0} अब डिफ़ॉल्ट थीम है.",
+        [KameleonStrings.Settings.LayoutChanged] = "लेआउट बदल गया.",
+        [KameleonStrings.Settings.SavedSettings] = "{0} की सेटिंग सहेज दी गईं.",
+        [KameleonStrings.Settings.Drawer] = "{0} सेटिंग्स",
+
+        [KameleonStrings.Catalog.Description] = "हर स्थापित थीम. किसी थीम को सभी के लिए बंद करें, या केवल चुनी हुई साइटों के लिए उपलब्ध कराएँ.",
+        [KameleonStrings.Catalog.Reload] = "थीम फिर से लोड करें",
+        [KameleonStrings.Catalog.Loading] = "थीम लोड हो रही हैं…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "थीम लोड नहीं हो सकीं",
+        [KameleonStrings.Catalog.OneNotLoaded] = "एक थीम लोड नहीं हुई",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} थीम लोड नहीं हुईं",
+        [KameleonStrings.Catalog.NoThemes] = "कोई थीम स्थापित नहीं",
+        [KameleonStrings.Catalog.NoThemesBody] = "कोई कंपाइल की गई थीम पंजीकृत करें या थीम फ़ोल्डर में theme.json वाला फ़ोल्डर जोड़ें.",
+        [KameleonStrings.Catalog.Theme] = "थीम",
+        [KameleonStrings.Catalog.Kind] = "प्रकार",
+        [KameleonStrings.Catalog.AvailableTo] = "इनके लिए उपलब्ध",
+        [KameleonStrings.Catalog.Enabled] = "सक्षम",
+        [KameleonStrings.Catalog.Actions] = "क्रियाएँ",
+        [KameleonStrings.Catalog.Fallback] = "फ़ॉलबैक",
+        [KameleonStrings.Catalog.Compiled] = "कंपाइल की गई",
+        [KameleonStrings.Catalog.Static] = "स्थिर",
+        [KameleonStrings.Catalog.WhoCanUse] = "{0} कौन उपयोग कर सकता है",
+        [KameleonStrings.Catalog.EverySite] = "हर साइट",
+        [KameleonStrings.Catalog.SelectedSites] = "चयनित साइटें",
+        [KameleonStrings.Catalog.On] = "चालू",
+        [KameleonStrings.Catalog.Off] = "बंद",
+        [KameleonStrings.Catalog.Sites] = "साइटें",
+        [KameleonStrings.Catalog.NeedsDirectory] = "साइटें चुनने के लिए उनकी सूची चाहिए: IThemeTenantDirectory पंजीकृत करें.",
+        [KameleonStrings.Catalog.LoadingSites] = "साइटें लोड हो रही हैं…",
+        [KameleonStrings.Catalog.NoSites] = "कोई साइट नहीं",
+        [KameleonStrings.Catalog.NoSitesBody] = "इस थीम को देने के लिए कोई साइट नहीं है.",
+        [KameleonStrings.Catalog.Drawer] = "साइटें जो {0} का उपयोग कर सकती हैं",
+        [KameleonStrings.Catalog.Reloaded] = "थीम फिर से लोड हो गईं.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0} सक्षम है.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0} हर साइट के लिए अक्षम है.",
+        [KameleonStrings.Catalog.ChangedWho] = "यह बदल दिया गया कि {0} का उपयोग कौन कर सकता है.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "थीम सेटिंग लोड नहीं हो सकीं.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "थीम कैटलॉग लोड नहीं हो सका.",
+        [KameleonStrings.Errors.NoLayout] = "{0} में उस नाम का कोई लेआउट नहीं है.",
+        [KameleonStrings.Errors.IsDefault] = "{0} डिफ़ॉल्ट थीम है. इसे बंद करने से पहले कोई दूसरा डिफ़ॉल्ट चुनें.",
+        [KameleonStrings.Errors.SettingNotSaved] = "सेटिंग सहेजी नहीं जा सकी.",
+        [KameleonStrings.Errors.NotAvailable] = "थीम {0} इस साइट के लिए उपलब्ध नहीं है.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "थीम सेटिंग सहेजी नहीं जा सकीं.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "टेनेंट लोड नहीं हो सके.",
+        [KameleonStrings.Errors.NotInstalled] = "थीम {0} स्थापित नहीं है.",
+        [KameleonStrings.Errors.TenantNotFound] = "टेनेंट {0} नहीं मिला.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "परिवर्तन सहेजा नहीं जा सका.",
+        [KameleonStrings.Errors.IsFallback] = "{0} फ़ॉलबैक थीम है और इसे अक्षम नहीं किया जा सकता.",
+        [KameleonStrings.Errors.UnknownAvailability] = "अज्ञात उपलब्धता.",
+        [KameleonStrings.Errors.NotOffered] = "वह थीम इस साइट पर नहीं दी जा रही.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "आपकी थीम सहेजी नहीं जा सकी.",
+        [KameleonStrings.Errors.NoSetting] = "इस थीम में उस नाम की कोई सेटिंग नहीं है.",
+        [KameleonStrings.Errors.MaxLength] = "{0} अधिकतम {1} वर्ण का हो सकता है.",
+        [KameleonStrings.Errors.NoControl] = "{0} में पंक्ति विराम या नियंत्रण वर्ण नहीं हो सकते.",
+        [KameleonStrings.Errors.Hex] = "{0} एक हेक्स रंग होना चाहिए, जैसे #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} true या false होना चाहिए.",
+        [KameleonStrings.Errors.Choice] = "{0} इनमें से एक होना चाहिए: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} ऐसा पथ होना चाहिए जो / से शुरू हो, या http अथवा https पता.",
+
+        [KameleonStrings.Sample.AccentColour] = "एक्सेंट रंग",
+        [KameleonStrings.Sample.FullWidthContent] = "पूरी चौड़ाई की सामग्री",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "निश्चित चौड़ाई वाले कंटेनर की जगह container-fluid का उपयोग करें.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar और लिंक.",
+        [KameleonStrings.Sample.Density] = "घनत्व",
+        [KameleonStrings.Sample.Comfortable] = "आरामदायक",
+        [KameleonStrings.Sample.Compact] = "सघन",
+        [KameleonStrings.Sample.Tagline] = "टैगलाइन",
+        [KameleonStrings.Sample.TaglineHelp] = "साइट के नाम के नीचे दिखती है.",
+        [KameleonStrings.Sample.RoundedCorners] = "गोलाकार कोने",
+        [KameleonStrings.Sample.SideNavigation] = "साइड नेविगेशन",
+        [KameleonStrings.Sample.WithSidebar] = "साइडबार के साथ",
+        [KameleonStrings.Sample.FullWidth] = "पूरी चौड़ाई",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar और साइडबार",
+        [KameleonStrings.Sample.AtlasDescription] = "बाएँ नेविगेशन और अपने लेख कार्डों वाली एक सघन थीम.",
+        [KameleonStrings.Sample.AuroraDescription] = "ऊपरी हेडर और दाईं ओर साइडबार वाली एक हल्की संपादकीय थीम.",
+        [KameleonStrings.Sample.BootstrapDescription] = "एक Bootstrap 5 थीम: navbar, hero, कार्ड साइडबार और मानक ग्रिड.",
+        [KameleonStrings.Sample.HarbourDescription] = "एक शांत नेवी थीम जो साइट के अपने लेआउट को फिर से सजाती है. कोई कोड नहीं, केवल CSS.",
+    };
+}

@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Vietnamese text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackVi : ILanguagePack
+{
+    /// <summary>The Vietnamese strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "vi";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "Chủ đề",
+        [KameleonStrings.Nav.SiteThemes] = "Chủ đề của trang",
+        [KameleonStrings.Nav.Catalog] = "Danh mục chủ đề",
+        [KameleonStrings.Nav.Primary] = "Chính",
+
+        [KameleonStrings.Picker.Theme] = "Chủ đề",
+        [KameleonStrings.Picker.SiteDefault] = "Mặc định của trang",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "Mặc định của trang ({0})",
+
+        [KameleonStrings.Settings.Description] = "Chọn chủ đề khách xem, các chủ đề được cung cấp và cài đặt của từng chủ đề.",
+        [KameleonStrings.Settings.Loading] = "Đang tải chủ đề…",
+        [KameleonStrings.Settings.CouldNotLoad] = "Không tải được chủ đề",
+        [KameleonStrings.Settings.DefaultUnavailable] = "Chủ đề mặc định không còn dùng được.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "Khách thấy {0} cho đến khi chọn mặc định khác.",
+        [KameleonStrings.Settings.BuiltIn] = "bố cục tích hợp của trang",
+        [KameleonStrings.Settings.AllowChoice] = "Cho phép người dùng đã đăng nhập chọn chủ đề riêng",
+        [KameleonStrings.Settings.AllowChoiceBody] = "Họ có thể chọn bất kỳ chủ đề nào được bật bên dưới. Khách chưa chọn sẽ thấy mặc định.",
+        [KameleonStrings.Settings.NoThemes] = "Không có chủ đề",
+        [KameleonStrings.Settings.NoThemesBody] = "Chưa có chủ đề đã cài nào dùng được cho trang này.",
+        [KameleonStrings.Settings.Default] = "Mặc định",
+        [KameleonStrings.Settings.Version] = "Phiên bản {0}",
+        [KameleonStrings.Settings.StylesOnly] = "Chỉ kiểu",
+        [KameleonStrings.Settings.Layout] = "Bố cục",
+        [KameleonStrings.Settings.ThemeDefault] = "Mặc định của chủ đề ({0})",
+        [KameleonStrings.Settings.None] = "không",
+        [KameleonStrings.Settings.Offered] = "Cung cấp cho khách",
+        [KameleonStrings.Settings.MakeDefault] = "Đặt làm mặc định",
+        [KameleonStrings.Settings.SettingsButton] = "Cài đặt",
+        [KameleonStrings.Settings.PickColor] = "Chọn {0}",
+        [KameleonStrings.Settings.Reset] = "Đặt lại về mặc định",
+        [KameleonStrings.Settings.Cancel] = "Hủy",
+        [KameleonStrings.Settings.Save] = "Lưu",
+        [KameleonStrings.Settings.Saving] = "Đang lưu…",
+        [KameleonStrings.Settings.UsersCanChoose] = "Người dùng giờ có thể chọn chủ đề riêng.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "Mọi người giờ thấy chủ đề mặc định.",
+        [KameleonStrings.Settings.NowOffered] = "{0} hiện được cung cấp.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0} không còn được cung cấp.",
+        [KameleonStrings.Settings.NowDefault] = "{0} hiện là chủ đề mặc định.",
+        [KameleonStrings.Settings.LayoutChanged] = "Đã đổi bố cục.",
+        [KameleonStrings.Settings.SavedSettings] = "Đã lưu cài đặt của {0}.",
+        [KameleonStrings.Settings.Drawer] = "Cài đặt {0}",
+
+        [KameleonStrings.Catalog.Description] = "Mọi chủ đề đã cài. Tắt một chủ đề với mọi người, hoặc chỉ cung cấp cho các trang bạn chọn.",
+        [KameleonStrings.Catalog.Reload] = "Tải lại chủ đề",
+        [KameleonStrings.Catalog.Loading] = "Đang tải chủ đề…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "Không tải được chủ đề",
+        [KameleonStrings.Catalog.OneNotLoaded] = "Một chủ đề không được tải",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "{0} chủ đề không được tải",
+        [KameleonStrings.Catalog.NoThemes] = "Chưa cài chủ đề",
+        [KameleonStrings.Catalog.NoThemesBody] = "Đăng ký một chủ đề đã biên dịch hoặc thêm thư mục có theme.json vào thư mục chủ đề.",
+        [KameleonStrings.Catalog.Theme] = "Chủ đề",
+        [KameleonStrings.Catalog.Kind] = "Loại",
+        [KameleonStrings.Catalog.AvailableTo] = "Dùng được cho",
+        [KameleonStrings.Catalog.Enabled] = "Đã bật",
+        [KameleonStrings.Catalog.Actions] = "Thao tác",
+        [KameleonStrings.Catalog.Fallback] = "Dự phòng",
+        [KameleonStrings.Catalog.Compiled] = "Đã biên dịch",
+        [KameleonStrings.Catalog.Static] = "Tĩnh",
+        [KameleonStrings.Catalog.WhoCanUse] = "Ai có thể dùng {0}",
+        [KameleonStrings.Catalog.EverySite] = "Mọi trang",
+        [KameleonStrings.Catalog.SelectedSites] = "Trang đã chọn",
+        [KameleonStrings.Catalog.On] = "Bật",
+        [KameleonStrings.Catalog.Off] = "Tắt",
+        [KameleonStrings.Catalog.Sites] = "Trang",
+        [KameleonStrings.Catalog.NeedsDirectory] = "Chọn trang cần một danh sách: hãy đăng ký IThemeTenantDirectory.",
+        [KameleonStrings.Catalog.LoadingSites] = "Đang tải trang…",
+        [KameleonStrings.Catalog.NoSites] = "Không có trang",
+        [KameleonStrings.Catalog.NoSitesBody] = "Không có trang để cấp chủ đề này.",
+        [KameleonStrings.Catalog.Drawer] = "Trang có thể dùng {0}",
+        [KameleonStrings.Catalog.Reloaded] = "Đã tải lại chủ đề.",
+        [KameleonStrings.Catalog.NowEnabled] = "Đã bật {0}.",
+        [KameleonStrings.Catalog.NowDisabled] = "Đã tắt {0} trên mọi trang.",
+        [KameleonStrings.Catalog.ChangedWho] = "Đã đổi người có thể dùng {0}.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "Không tải được cài đặt chủ đề.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "Không tải được danh mục chủ đề.",
+        [KameleonStrings.Errors.NoLayout] = "{0} không có bố cục với tên đó.",
+        [KameleonStrings.Errors.IsDefault] = "{0} là chủ đề mặc định. Hãy chọn mặc định khác trước khi tắt.",
+        [KameleonStrings.Errors.SettingNotSaved] = "Không lưu được cài đặt.",
+        [KameleonStrings.Errors.NotAvailable] = "Chủ đề {0} không dùng được trên trang này.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "Không lưu được cài đặt chủ đề.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "Không tải được đối tượng thuê.",
+        [KameleonStrings.Errors.NotInstalled] = "Chủ đề {0} chưa được cài.",
+        [KameleonStrings.Errors.TenantNotFound] = "Không tìm thấy đối tượng thuê {0}.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "Không lưu được thay đổi.",
+        [KameleonStrings.Errors.IsFallback] = "{0} là chủ đề dự phòng và không thể tắt.",
+        [KameleonStrings.Errors.UnknownAvailability] = "Mức sẵn có không xác định.",
+        [KameleonStrings.Errors.NotOffered] = "Chủ đề đó không được cung cấp trên trang này.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "Không lưu được chủ đề của bạn.",
+        [KameleonStrings.Errors.NoSetting] = "Chủ đề này không có cài đặt với tên đó.",
+        [KameleonStrings.Errors.MaxLength] = "{0} được có nhiều nhất {1} ký tự.",
+        [KameleonStrings.Errors.NoControl] = "{0} không được chứa ngắt dòng hoặc ký tự điều khiển.",
+        [KameleonStrings.Errors.Hex] = "{0} phải là màu thập lục phân, ví dụ #0f766e.",
+        [KameleonStrings.Errors.Bool] = "{0} phải là true hoặc false.",
+        [KameleonStrings.Errors.Choice] = "{0} phải là một trong các giá trị: {1}.",
+        [KameleonStrings.Errors.Url] = "{0} phải là đường dẫn bắt đầu bằng / hoặc địa chỉ http hay https.",
+
+        [KameleonStrings.Sample.AccentColour] = "Màu nhấn",
+        [KameleonStrings.Sample.FullWidthContent] = "Nội dung toàn chiều rộng",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "Dùng container-fluid thay cho vùng chứa có chiều rộng cố định.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar và các liên kết.",
+        [KameleonStrings.Sample.Density] = "Mật độ",
+        [KameleonStrings.Sample.Comfortable] = "thoáng",
+        [KameleonStrings.Sample.Compact] = "gọn",
+        [KameleonStrings.Sample.Tagline] = "Khẩu hiệu",
+        [KameleonStrings.Sample.TaglineHelp] = "Hiển thị dưới tên trang.",
+        [KameleonStrings.Sample.RoundedCorners] = "Góc bo tròn",
+        [KameleonStrings.Sample.SideNavigation] = "Điều hướng bên",
+        [KameleonStrings.Sample.WithSidebar] = "Có thanh bên",
+        [KameleonStrings.Sample.FullWidth] = "Toàn chiều rộng",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar và thanh bên",
+        [KameleonStrings.Sample.AtlasDescription] = "Giao diện gọn, điều hướng bên trái và thẻ bài viết riêng.",
+        [KameleonStrings.Sample.AuroraDescription] = "Giao diện biên tập thoáng, đầu trang ở trên và thanh bên ở bên phải.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Giao diện Bootstrap 5: navbar, hero, thanh bên trong thẻ và lưới chuẩn.",
+        [KameleonStrings.Sample.HarbourDescription] = "Giao diện xanh navy điềm tĩnh, trình bày lại bố cục của chính trang. Không có mã, chỉ CSS.",
+    };
+}

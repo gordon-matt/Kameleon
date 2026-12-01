@@ -10,7 +10,8 @@ internal sealed class ThemeAdminService(
     IThemeCatalog catalog,
     IThemeSettingsStore store,
     ThemeSettingsCache cache,
-    IOptions<KameleonOptions> options) : IThemeAdminService
+    IOptions<KameleonOptions> options,
+    IStringLocalizer text) : IThemeAdminService
 {
     public async Task<Result<TenantThemesDto>> GetAsync(CancellationToken cancellationToken = default)
     {
@@ -52,7 +53,7 @@ internal sealed class ThemeAdminService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "The theme settings of tenant {TenantId} could not be read", tenantId);
-            return Result<TenantThemesDto>.Error("The theme settings could not be loaded.");
+            return Result<TenantThemesDto>.Error(text[KameleonStrings.Errors.SettingsNotLoaded]);
         }
     }
 
@@ -61,7 +62,7 @@ internal sealed class ThemeAdminService(
         {
             if (request.LayoutId is not null && theme.FindLayout(request.LayoutId) is null)
             {
-                return Result.Invalid(new ValidationError(nameof(request.LayoutId), $"{theme.Name} has no layout by that name."));
+                return Result.Invalid(new ValidationError(nameof(request.LayoutId), text[KameleonStrings.Errors.NoLayout, theme.Name]));
             }
 
             await store.SaveTenantSettingsAsync(
@@ -79,7 +80,7 @@ internal sealed class ThemeAdminService(
         {
             if (!enabled && ThemeEligibility.Default(snapshot, options.Value).ThemeId == theme.Id)
             {
-                return Result.Invalid(new ValidationError(nameof(themeId), $"{theme.Name} is the default theme. Choose another default before turning it off."));
+                return Result.Invalid(new ValidationError(nameof(themeId), text[KameleonStrings.Errors.IsDefault, theme.Name]));
             }
 
             await store.SaveTenantThemeAsync(Current(tenantId, theme.Id, snapshot) with { IsEnabled = enabled }, userId, cancellationToken);
@@ -111,14 +112,14 @@ internal sealed class ThemeAdminService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "User {UserId} could not change user theme choice for tenant {TenantId}", userId, tenantId);
-            return Result.Error("The setting could not be saved.");
+            return Result.Error(text[KameleonStrings.Errors.SettingNotSaved]);
         }
     }
 
     public Task<Result> SaveSettingsAsync(SaveThemeSettingsRequest request, CancellationToken cancellationToken = default) =>
         ChangeAsync(request.ThemeId, cancellationToken, async (tenantId, theme, snapshot, userId) =>
         {
-            var normalized = ThemeSettingValues.Normalize(theme.Settings, request.Values);
+            var normalized = ThemeSettingValues.Normalize(theme.Settings, request.Values, text);
             if (!normalized.IsSuccess)
             {
                 return Result.Invalid(normalized.ValidationErrors);
@@ -151,7 +152,7 @@ internal sealed class ThemeAdminService(
             var snapshot = await TenantThemeSnapshot.LoadAsync(store, tenantId, cancellationToken);
             if (catalog.Find(themeId) is not { } theme || !ThemeEligibility.IsGranted(theme, snapshot, options.Value))
             {
-                return Result.NotFound($"Theme {themeId} is not available to this site.");
+                return Result.NotFound(text[KameleonStrings.Errors.NotAvailable, themeId]);
             }
 
             var result = await change(tenantId, theme, snapshot, userId);
@@ -165,7 +166,7 @@ internal sealed class ThemeAdminService(
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             logger.LogError(exception, "User {UserId} could not change theme {ThemeId} for tenant {TenantId}", userId, themeId, tenantId);
-            return Result.Error("The theme settings could not be saved.");
+            return Result.Error(text[KameleonStrings.Errors.SettingsNotSaved]);
         }
     }
 

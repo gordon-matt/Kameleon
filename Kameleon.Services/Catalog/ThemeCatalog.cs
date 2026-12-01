@@ -11,7 +11,6 @@ internal sealed class ThemeCatalog(
     ILogger<ThemeCatalog> logger) : IThemeCatalog
 {
     private readonly Lock sync = new();
-    private Snapshot? snapshot;
 
     public IReadOnlyList<ThemeInfo> Themes => Current.Themes;
 
@@ -21,7 +20,7 @@ internal sealed class ThemeCatalog(
     {
         get
         {
-            var current = Volatile.Read(ref snapshot);
+            var current = Volatile.Read(ref field);
             if (current is not null)
             {
                 return current;
@@ -29,9 +28,11 @@ internal sealed class ThemeCatalog(
 
             lock (sync)
             {
-                return snapshot ??= Build();
+                return field ??= Build();
             }
         }
+
+        set;
     }
 
     public ThemeInfo? Find(string? themeId) =>
@@ -44,7 +45,7 @@ internal sealed class ThemeCatalog(
         var built = Build();
         lock (sync)
         {
-            snapshot = built;
+            Current = built;
         }
     }
 

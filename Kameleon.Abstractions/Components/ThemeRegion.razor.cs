@@ -48,30 +48,21 @@ public partial class ThemeRegion : IDisposable
             }
 
             var host = Registry.GetHostContent(Name);
-            if (host.Count > 0)
-            {
-                return builder =>
+            return host.Count > 0
+                ? (builder =>
                 {
                     foreach (var type in host)
                     {
                         builder.OpenComponent(1, type);
                         builder.CloseComponent();
                     }
-                };
-            }
-
-            return null;
+                })
+                : null;
         }
     }
 
     /// <summary>Stops listening for changes to this region's content.</summary>
-    public void Dispose()
-    {
-        if (subscribed is not null)
-        {
-            subscribed.ContentChanged -= OnContentChanged;
-        }
-    }
+    public void Dispose() => subscribed?.ContentChanged -= OnContentChanged;
 
     /// <inheritdoc/>
     protected override void OnParametersSet()
@@ -83,10 +74,7 @@ public partial class ThemeRegion : IDisposable
 
         Dispose();
         subscribed = Registry;
-        if (subscribed is not null)
-        {
-            subscribed.ContentChanged += OnContentChanged;
-        }
+        subscribed?.ContentChanged += OnContentChanged;
     }
 
     private void OnContentChanged(string region)

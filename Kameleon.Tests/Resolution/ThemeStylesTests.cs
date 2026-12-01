@@ -33,8 +33,5 @@ public sealed class ThemeStylesTests
     }
 
     [Fact]
-    public void BuildRootVariables_NoTheme_ReturnsNull()
-    {
-        Assert.Null(ThemeStyles.BuildRootVariables(ThemeContext.None(string.Empty, null)));
-    }
+    public void BuildRootVariables_NoTheme_ReturnsNull() => Assert.Null(ThemeStyles.BuildRootVariables(ThemeContext.None(string.Empty, null)));
 }

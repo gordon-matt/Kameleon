@@ -1,0 +1,136 @@
+namespace Kameleon.Localization;
+
+/// <summary>
+/// Korean text shipped with Kameleon.
+/// </summary>
+[LocalizePack]
+public sealed class LanguagePackKo : ILanguagePack
+{
+    /// <summary>The Korean strings.</summary>
+    internal static IReadOnlyDictionary<string, string> Text { get; } = Build();
+
+    /// <inheritdoc />
+    public string? CultureCode => "ko";
+
+    /// <inheritdoc />
+    public IDictionary<string, string> LocalizedStrings { get; } = new Dictionary<string, string>(Text, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> Build() => new(StringComparer.Ordinal)
+    {
+        [KameleonStrings.Nav.Themes] = "테마",
+        [KameleonStrings.Nav.SiteThemes] = "사이트 테마",
+        [KameleonStrings.Nav.Catalog] = "테마 카탈로그",
+        [KameleonStrings.Nav.Primary] = "주요",
+
+        [KameleonStrings.Picker.Theme] = "테마",
+        [KameleonStrings.Picker.SiteDefault] = "사이트 기본값",
+        [KameleonStrings.Picker.SiteDefaultNamed] = "사이트 기본값({0})",
+
+        [KameleonStrings.Settings.Description] = "방문자가 볼 테마, 제공할 테마, 각 테마의 설정을 선택합니다.",
+        [KameleonStrings.Settings.Loading] = "테마를 불러오는 중…",
+        [KameleonStrings.Settings.CouldNotLoad] = "테마를 불러오지 못했습니다",
+        [KameleonStrings.Settings.DefaultUnavailable] = "기본 테마를 더 이상 사용할 수 없습니다.",
+        [KameleonStrings.Settings.DefaultUnavailableBody] = "다른 기본 테마를 선택할 때까지 방문자에게 {0}이 표시됩니다.",
+        [KameleonStrings.Settings.BuiltIn] = "사이트의 기본 제공 레이아웃",
+        [KameleonStrings.Settings.AllowChoice] = "로그인한 사용자가 자신의 테마를 선택하도록 허용",
+        [KameleonStrings.Settings.AllowChoiceBody] = "아래에서 켠 테마 중 하나를 고를 수 있습니다. 선택하지 않은 방문자에게는 기본 테마가 표시됩니다.",
+        [KameleonStrings.Settings.NoThemes] = "사용할 수 있는 테마 없음",
+        [KameleonStrings.Settings.NoThemesBody] = "이 사이트에서 사용할 수 있는 설치된 테마가 아직 없습니다.",
+        [KameleonStrings.Settings.Default] = "기본값",
+        [KameleonStrings.Settings.Version] = "버전 {0}",
+        [KameleonStrings.Settings.StylesOnly] = "스타일만",
+        [KameleonStrings.Settings.Layout] = "레이아웃",
+        [KameleonStrings.Settings.ThemeDefault] = "테마 기본값({0})",
+        [KameleonStrings.Settings.None] = "없음",
+        [KameleonStrings.Settings.Offered] = "방문자에게 제공",
+        [KameleonStrings.Settings.MakeDefault] = "기본값으로 설정",
+        [KameleonStrings.Settings.SettingsButton] = "설정",
+        [KameleonStrings.Settings.PickColor] = "{0} 선택",
+        [KameleonStrings.Settings.Reset] = "기본값으로 다시 설정",
+        [KameleonStrings.Settings.Cancel] = "취소",
+        [KameleonStrings.Settings.Save] = "저장",
+        [KameleonStrings.Settings.Saving] = "저장하는 중…",
+        [KameleonStrings.Settings.UsersCanChoose] = "이제 사용자가 자신의 테마를 선택할 수 있습니다.",
+        [KameleonStrings.Settings.EveryoneSeesDefault] = "이제 모든 사람에게 기본 테마가 표시됩니다.",
+        [KameleonStrings.Settings.NowOffered] = "이제 {0}이(가) 제공됩니다.",
+        [KameleonStrings.Settings.NoLongerOffered] = "{0}은(는) 더 이상 제공되지 않습니다.",
+        [KameleonStrings.Settings.NowDefault] = "{0}이(가) 이제 기본 테마입니다.",
+        [KameleonStrings.Settings.LayoutChanged] = "레이아웃이 변경되었습니다.",
+        [KameleonStrings.Settings.SavedSettings] = "{0}의 설정을 저장했습니다.",
+        [KameleonStrings.Settings.Drawer] = "{0} 설정",
+
+        [KameleonStrings.Catalog.Description] = "설치된 모든 테마입니다. 테마를 모든 사람에게서 끄거나, 선택한 사이트에서만 사용할 수 있게 합니다.",
+        [KameleonStrings.Catalog.Reload] = "테마 다시 불러오기",
+        [KameleonStrings.Catalog.Loading] = "테마를 불러오는 중…",
+        [KameleonStrings.Catalog.CouldNotLoad] = "테마를 불러오지 못했습니다",
+        [KameleonStrings.Catalog.OneNotLoaded] = "테마 하나를 불러오지 못했습니다",
+        [KameleonStrings.Catalog.ManyNotLoaded] = "테마 {0}개를 불러오지 못했습니다",
+        [KameleonStrings.Catalog.NoThemes] = "설치된 테마 없음",
+        [KameleonStrings.Catalog.NoThemesBody] = "컴파일된 테마를 등록하거나 theme.json이 있는 폴더를 테마 폴더에 추가하세요.",
+        [KameleonStrings.Catalog.Theme] = "테마",
+        [KameleonStrings.Catalog.Kind] = "종류",
+        [KameleonStrings.Catalog.AvailableTo] = "사용 대상",
+        [KameleonStrings.Catalog.Enabled] = "사용함",
+        [KameleonStrings.Catalog.Actions] = "작업",
+        [KameleonStrings.Catalog.Fallback] = "대체",
+        [KameleonStrings.Catalog.Compiled] = "컴파일됨",
+        [KameleonStrings.Catalog.Static] = "정적",
+        [KameleonStrings.Catalog.WhoCanUse] = "{0}을(를) 사용할 수 있는 사용자",
+        [KameleonStrings.Catalog.EverySite] = "모든 사이트",
+        [KameleonStrings.Catalog.SelectedSites] = "선택한 사이트",
+        [KameleonStrings.Catalog.On] = "켜짐",
+        [KameleonStrings.Catalog.Off] = "꺼짐",
+        [KameleonStrings.Catalog.Sites] = "사이트",
+        [KameleonStrings.Catalog.NeedsDirectory] = "사이트를 선택하려면 목록이 필요합니다. IThemeTenantDirectory를 등록하세요.",
+        [KameleonStrings.Catalog.LoadingSites] = "사이트를 불러오는 중…",
+        [KameleonStrings.Catalog.NoSites] = "사이트 없음",
+        [KameleonStrings.Catalog.NoSitesBody] = "이 테마를 부여할 사이트가 없습니다.",
+        [KameleonStrings.Catalog.Drawer] = "{0}을(를) 사용할 수 있는 사이트",
+        [KameleonStrings.Catalog.Reloaded] = "테마를 다시 불러왔습니다.",
+        [KameleonStrings.Catalog.NowEnabled] = "{0}을(를) 사용하도록 설정했습니다.",
+        [KameleonStrings.Catalog.NowDisabled] = "{0}을(를) 모든 사이트에서 사용하지 않도록 설정했습니다.",
+        [KameleonStrings.Catalog.ChangedWho] = "{0}을(를) 사용할 수 있는 대상을 변경했습니다.",
+
+        [KameleonStrings.Errors.SettingsNotLoaded] = "테마 설정을 불러오지 못했습니다.",
+        [KameleonStrings.Errors.CatalogNotLoaded] = "테마 카탈로그를 불러오지 못했습니다.",
+        [KameleonStrings.Errors.NoLayout] = "{0}에 해당 이름의 레이아웃이 없습니다.",
+        [KameleonStrings.Errors.IsDefault] = "{0}은(는) 기본 테마입니다. 끄기 전에 다른 기본 테마를 선택하세요.",
+        [KameleonStrings.Errors.SettingNotSaved] = "설정을 저장하지 못했습니다.",
+        [KameleonStrings.Errors.NotAvailable] = "테마 {0}은(는) 이 사이트에서 사용할 수 없습니다.",
+        [KameleonStrings.Errors.SettingsNotSaved] = "테마 설정을 저장하지 못했습니다.",
+        [KameleonStrings.Errors.TenantsNotLoaded] = "테넌트를 불러오지 못했습니다.",
+        [KameleonStrings.Errors.NotInstalled] = "테마 {0}이(가) 설치되어 있지 않습니다.",
+        [KameleonStrings.Errors.TenantNotFound] = "테넌트 {0}을(를) 찾지 못했습니다.",
+        [KameleonStrings.Errors.ChangeNotSaved] = "변경 내용을 저장하지 못했습니다.",
+        [KameleonStrings.Errors.IsFallback] = "{0}은(는) 대체 테마이므로 사용하지 않도록 설정할 수 없습니다.",
+        [KameleonStrings.Errors.UnknownAvailability] = "알 수 없는 사용 범위입니다.",
+        [KameleonStrings.Errors.NotOffered] = "해당 테마는 이 사이트에서 제공되지 않습니다.",
+        [KameleonStrings.Errors.ThemeNotSaved] = "테마를 저장하지 못했습니다.",
+        [KameleonStrings.Errors.NoSetting] = "이 테마에는 해당 이름의 설정이 없습니다.",
+        [KameleonStrings.Errors.MaxLength] = "{0}은(는) 최대 {1}자까지 입력할 수 있습니다.",
+        [KameleonStrings.Errors.NoControl] = "{0}에는 줄 바꿈이나 제어 문자를 포함할 수 없습니다.",
+        [KameleonStrings.Errors.Hex] = "{0}은(는) #0f766e와 같은 16진수 색이어야 합니다.",
+        [KameleonStrings.Errors.Bool] = "{0}은(는) true 또는 false여야 합니다.",
+        [KameleonStrings.Errors.Choice] = "{0}은(는) 다음 중 하나여야 합니다: {1}.",
+        [KameleonStrings.Errors.Url] = "{0}은(는) /로 시작하는 경로이거나 http 또는 https 주소여야 합니다.",
+
+        [KameleonStrings.Sample.AccentColour] = "강조색",
+        [KameleonStrings.Sample.FullWidthContent] = "전체 너비 콘텐츠",
+        [KameleonStrings.Sample.FullWidthContentHelp] = "고정 너비 컨테이너 대신 container-fluid를 사용합니다.",
+        [KameleonStrings.Sample.NavbarAndLinks] = "navbar와 링크입니다.",
+        [KameleonStrings.Sample.Density] = "밀도",
+        [KameleonStrings.Sample.Comfortable] = "여유 있게",
+        [KameleonStrings.Sample.Compact] = "조밀하게",
+        [KameleonStrings.Sample.Tagline] = "태그라인",
+        [KameleonStrings.Sample.TaglineHelp] = "사이트 이름 아래에 표시됩니다.",
+        [KameleonStrings.Sample.RoundedCorners] = "둥근 모서리",
+        [KameleonStrings.Sample.SideNavigation] = "옆 탐색",
+        [KameleonStrings.Sample.WithSidebar] = "사이드바 포함",
+        [KameleonStrings.Sample.FullWidth] = "전체 너비",
+        [KameleonStrings.Sample.NavbarAndSidebar] = "navbar와 사이드바",
+        [KameleonStrings.Sample.AtlasDescription] = "왼쪽에 탐색이 있고 자체 글 카드를 가진 촘촘한 테마입니다.",
+        [KameleonStrings.Sample.AuroraDescription] = "위쪽에 머리글이 있고 오른쪽에 사이드바가 있는 널찍한 편집 테마입니다.",
+        [KameleonStrings.Sample.BootstrapDescription] = "Bootstrap 5 테마입니다. navbar, hero, 카드 사이드바, 표준 그리드를 사용합니다.",
+        [KameleonStrings.Sample.HarbourDescription] = "차분한 남색 테마로, 사이트 자체의 레이아웃을 다시 꾸밉니다. 코드는 없고 CSS만 있습니다.",
+    };
+}

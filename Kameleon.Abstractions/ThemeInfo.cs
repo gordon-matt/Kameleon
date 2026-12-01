@@ -62,20 +62,11 @@ public sealed record ThemeInfo
     /// The URL of one of the theme's assets, such as <c>images/logo.svg</c>. An absolute <c>http</c> or
     /// <c>https</c> address is returned unchanged.
     /// </summary>
-    public string Asset(string path)
-    {
-        if (string.IsNullOrWhiteSpace(path))
-        {
-            return AssetBasePath;
-        }
-
-        if (Uri.TryCreate(path, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp))
-        {
-            return path;
-        }
-
-        return AssetBasePath + path.TrimStart('/');
-    }
+    public string Asset(string path) => string.IsNullOrWhiteSpace(path)
+            ? AssetBasePath
+            : Uri.TryCreate(path, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp)
+            ? path
+            : AssetBasePath + path.TrimStart('/');
 
     /// <summary>The layout with this id, or null when the theme has none by that id.</summary>
     public ThemeLayoutInfo? FindLayout(string? layoutId) =>

@@ -11,9 +11,11 @@ public partial class ThemePicker
     private UserThemeChoicesDto? choices;
     private bool saving;
 
-    /// <summary>The text shown beside the picker. The default is Theme.</summary>
+    /// <summary>The text shown beside the picker. <see langword="null"/> uses the translated word Theme.</summary>
     [Parameter]
-    public string Label { get; set; } = "Theme";
+    public string? Label { get; set; }
+
+    private string Caption => string.IsNullOrWhiteSpace(Label) ? T[KameleonStrings.Picker.Theme] : Label;
 
     /// <summary>A CSS class added to the picker. <see langword="null"/> adds none.</summary>
     [Parameter]
@@ -30,7 +32,7 @@ public partial class ThemePicker
         get
         {
             string? name = choices?.Themes.FirstOrDefault(theme => theme.Id == choices.DefaultThemeId)?.Name;
-            return name is null ? "Site default" : $"Site default ({name})";
+            return name is null ? T[KameleonStrings.Picker.SiteDefault] : T[KameleonStrings.Picker.SiteDefaultNamed, name];
         }
     }
 

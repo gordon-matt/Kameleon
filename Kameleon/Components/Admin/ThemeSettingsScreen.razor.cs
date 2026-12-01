@@ -16,15 +16,19 @@ public partial class ThemeSettingsScreen
     private Dictionary<string, string?> values = new(StringComparer.Ordinal);
     private IReadOnlyList<ValidationError> errors = [];
 
-    /// <summary>The heading shown above the tenant's themes. The default is Themes.</summary>
+    /// <summary>The heading shown above the tenant's themes. <see langword="null"/> uses the translated title Themes.</summary>
     [Parameter]
-    public string Title { get; set; } = "Themes";
+    public string? Title { get; set; }
+
+    private string Heading => string.IsNullOrWhiteSpace(Title) ? T[KameleonStrings.Nav.Themes] : Title;
 
     [Inject]
     private IThemeAdminService Themes { get; set; } = default!;
 
     [Inject]
     private ToastService Toasts { get; set; } = default!;
+
+    private string DrawerTitle => editing is null ? "" : T[KameleonStrings.Settings.Drawer, T[editing.Theme.Name]];
 
     private string? FallbackName =>
         data?.FallbackThemeId is { } id ? data.Themes.FirstOrDefault(theme => theme.Theme.Id == id)?.Theme.Name ?? id : null;
@@ -40,20 +44,20 @@ public partial class ThemeSettingsScreen
     }
 
     private Task SetAllowUserOverrideAsync(bool allow) =>
-        RunAsync(() => Themes.SetAllowUserOverrideAsync(allow), allow ? "Users can now choose their own theme." : "Everyone now sees the default theme.");
+        RunAsync(() => Themes.SetAllowUserOverrideAsync(allow), allow ? T[KameleonStrings.Settings.UsersCanChoose] : T[KameleonStrings.Settings.EveryoneSeesDefault]);
 
     private Task SetEnabledAsync(TenantThemeDto item, bool enabled) =>
-        RunAsync(() => Themes.SetEnabledAsync(item.Theme.Id, enabled), enabled ? $"{item.Theme.Name} is now offered." : $"{item.Theme.Name} is no longer offered.");
+        RunAsync(() => Themes.SetEnabledAsync(item.Theme.Id, enabled), enabled ? T[KameleonStrings.Settings.NowOffered, T[item.Theme.Name]] : T[KameleonStrings.Settings.NoLongerOffered, T[item.Theme.Name]]);
 
     private Task SetDefaultAsync(TenantThemeDto item) =>
-        RunAsync(() => Themes.SetDefaultAsync(new SetDefaultThemeRequest { ThemeId = item.Theme.Id }), $"{item.Theme.Name} is now the default theme.");
+        RunAsync(() => Themes.SetDefaultAsync(new SetDefaultThemeRequest { ThemeId = item.Theme.Id }), T[KameleonStrings.Settings.NowDefault, T[item.Theme.Name]]);
 
     private Task SetLayoutAsync(TenantThemeDto item, ChangeEventArgs args)
     {
         string? layoutId = args.Value?.ToString();
         return RunAsync(
             () => Themes.SetDefaultAsync(new SetDefaultThemeRequest { ThemeId = item.Theme.Id, LayoutId = string.IsNullOrEmpty(layoutId) ? null : layoutId }),
-            "Layout changed.");
+            T[KameleonStrings.Settings.LayoutChanged]);
     }
 
     private void OpenSettings(TenantThemeDto item)
@@ -101,7 +105,7 @@ public partial class ThemeSettingsScreen
             return;
         }
 
-        Toasts.Success($"Saved the settings of {editing.Theme.Name}.");
+        Toasts.Success(T[KameleonStrings.Settings.SavedSettings, T[editing.Theme.Name]]);
         editing = null;
         await LoadAsync();
     }
@@ -148,6 +152,9 @@ public partial class ThemeSettingsScreen
     private string? ErrorFor(string key) =>
         errors.FirstOrDefault(error => string.Equals(error.Identifier, key, StringComparison.Ordinal))?.ErrorMessage;
 
-    private static string DefaultLayoutName(TenantThemeDto item) =>
-        item.Theme.Layouts.FirstOrDefault(layout => layout.Id == item.Theme.DefaultLayoutId)?.Name ?? item.Theme.DefaultLayoutId ?? "none";
+    private string DefaultLayoutName(TenantThemeDto item)
+    {
+        string? name = item.Theme.Layouts.FirstOrDefault(layout => layout.Id == item.Theme.DefaultLayoutId)?.Name;
+        return name is null ? item.Theme.DefaultLayoutId ?? T[KameleonStrings.Settings.None] : T[name];
+    }
 }

@@ -15,9 +15,11 @@ public partial class ThemeCatalogScreen
     private CatalogThemeDto? granting;
     private IReadOnlyList<ThemeTenantGrantDto>? grants;
 
-    /// <summary>The heading shown above the catalog. The default is Theme catalog.</summary>
+    /// <summary>The heading shown above the catalog. <see langword="null"/> uses the translated title Theme catalog.</summary>
     [Parameter]
-    public string Title { get; set; } = "Theme catalog";
+    public string? Title { get; set; }
+
+    private string Heading => string.IsNullOrWhiteSpace(Title) ? T[KameleonStrings.Nav.Catalog] : Title;
 
     [Inject]
     private IThemeCatalogAdminService Catalog { get; set; } = default!;
@@ -35,14 +37,14 @@ public partial class ThemeCatalogScreen
         loadError = found.IsSuccess ? null : found.GetDisplayMessage();
     }
 
-    private Task ReloadAsync() => RunAsync(() => Catalog.ReloadAsync(), "Themes reloaded.");
+    private Task ReloadAsync() => RunAsync(() => Catalog.ReloadAsync(), T[KameleonStrings.Catalog.Reloaded]);
 
     private Task SetEnabledAsync(CatalogThemeDto item, bool enabled) =>
-        RunAsync(() => Catalog.SetEnabledAsync(item.Theme.Id, enabled), enabled ? $"{item.Theme.Name} is enabled." : $"{item.Theme.Name} is disabled for every site.");
+        RunAsync(() => Catalog.SetEnabledAsync(item.Theme.Id, enabled), enabled ? T[KameleonStrings.Catalog.NowEnabled, item.Theme.Name] : T[KameleonStrings.Catalog.NowDisabled, item.Theme.Name]);
 
     private Task SetAvailabilityAsync(CatalogThemeDto item, ChangeEventArgs args) =>
         Enum.TryParse(args.Value?.ToString(), out ThemeAvailability availability)
-            ? RunAsync(() => Catalog.SetAvailabilityAsync(item.Theme.Id, availability), $"Changed who can use {item.Theme.Name}.")
+            ? RunAsync(() => Catalog.SetAvailabilityAsync(item.Theme.Id, availability), T[KameleonStrings.Catalog.ChangedWho, item.Theme.Name])
             : Task.CompletedTask;
 
     private async Task OpenGrantsAsync(CatalogThemeDto item)

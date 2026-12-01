@@ -8,8 +8,10 @@ public static class ThemeRegions
 {
     /// <summary>The page header. The value is <c>Header</c>.</summary>
     public const string Header = "Header";
+
     /// <summary>The site's main menu. The value is <c>PrimaryNavigation</c>.</summary>
     public const string PrimaryNavigation = "PrimaryNavigation";
+
     /// <summary>The breadcrumb trail. The value is <c>Breadcrumbs</c>.</summary>
     public const string Breadcrumbs = "Breadcrumbs";
 
