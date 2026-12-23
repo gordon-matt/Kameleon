@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
-using MySql.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
@@ -12,14 +12,14 @@ public partial class InitialCreate : Migration
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.AlterDatabase()
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Kameleon_CatalogEntries",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 ThemeId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 IsEnabled = table.Column<bool>(type: "tinyint(1)", nullable: false),
                 Availability = table.Column<int>(type: "int", nullable: false),
@@ -27,14 +27,14 @@ public partial class InitialCreate : Migration
                 UpdatedBy = table.Column<string>(type: "varchar(128)", maxLength: 128, nullable: true)
             },
             constraints: table => table.PrimaryKey("PK_Kameleon_CatalogEntries", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Kameleon_TenantSettings",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 DefaultThemeId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: true),
                 DefaultLayoutId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: true),
@@ -43,14 +43,14 @@ public partial class InitialCreate : Migration
                 UpdatedBy = table.Column<string>(type: "varchar(128)", maxLength: 128, nullable: true)
             },
             constraints: table => table.PrimaryKey("PK_Kameleon_TenantSettings", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Kameleon_TenantThemes",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 ThemeId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 IsGranted = table.Column<bool>(type: "tinyint(1)", nullable: false),
@@ -60,21 +60,21 @@ public partial class InitialCreate : Migration
                 UpdatedBy = table.Column<string>(type: "varchar(128)", maxLength: 128, nullable: true)
             },
             constraints: table => table.PrimaryKey("PK_Kameleon_TenantThemes", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Kameleon_UserPreferences",
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 TenantId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 UserId = table.Column<string>(type: "varchar(128)", maxLength: 128, nullable: false),
                 ThemeId = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 UpdatedAtUtc = table.Column<DateTime>(type: "datetime(6)", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Kameleon_UserPreferences", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateIndex(
             name: "IX_Kameleon_CatalogEntries_ThemeId",

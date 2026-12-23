@@ -1,5 +1,12 @@
 <Solution>
-  <Folder Name="/Solution Items/">
+  <Folder Name="/Data/">
+    <Project Path="Kameleon.Data.MySql/Kameleon.Data.MySql.csproj" />
+    <Project Path="Kameleon.Data.Npgsql/Kameleon.Data.Npgsql.csproj" />
+    <Project Path="Kameleon.Data.Sql/Kameleon.Data.Sql.csproj" />
+    <Project Path="Kameleon.Data.Sqlite/Kameleon.Data.Sqlite.csproj" />
+    <Project Path="Kameleon.Data/Kameleon.Data.csproj" />
+  </Folder>
+  <Folder Name="/_Solution Items/">
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
@@ -9,11 +16,6 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="Kameleon.Abstractions/Kameleon.Abstractions.csproj" />
-  <Project Path="Kameleon.Data.MySql/Kameleon.Data.MySql.csproj" />
-  <Project Path="Kameleon.Data.Npgsql/Kameleon.Data.Npgsql.csproj" />
-  <Project Path="Kameleon.Data.Sql/Kameleon.Data.Sql.csproj" />
-  <Project Path="Kameleon.Data.Sqlite/Kameleon.Data.Sqlite.csproj" />
-  <Project Path="Kameleon.Data/Kameleon.Data.csproj" />
   <Project Path="Kameleon.Demo.Themes/Kameleon.Demo.Themes.csproj" />
   <Project Path="Kameleon.Demo/Kameleon.Demo.csproj" />
   <Project Path="Kameleon.Services/Kameleon.Services.csproj" />

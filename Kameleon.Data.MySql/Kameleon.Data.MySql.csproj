@@ -6,7 +6,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="MySql.EntityFrameworkCore" />
+		<PackageReference Include="Heroicsoft.NetForge.Data.MySql" />
+		<PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -16,5 +17,4 @@
 	<ItemGroup>
 		<ProjectReference Include="..\Kameleon.Data\Kameleon.Data.csproj" />
 	</ItemGroup>
-
 </Project>
